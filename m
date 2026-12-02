@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795798636;
-	b=k+deQm6spbpekNrClYo0b4KG8hEzz5u5HgCtSoLlYm8Afp3r6/1980RB14zFb9rf0xWW
-	 CAxLKnlJYjbAn/XYltHH/d/RzEHUbAKpGK0a0wSqJV2G6pO/hgpp8mA25SDPCKOetSWbp
-	 +0km81etxGMy1iI/SlS+lRheFOPi4xnF0GlNJgZRPp4y9uKYiFlRavqncMlC3cjuGR+np
-	 nvFR7RzusbyQ1Rp1xtJXYQUHoeVjusnC3U1FJ7ZeNoDSLLuO4UMODulTyyGdrq2waCvUE
-	 H48EUOgOoETIYNzdTYtMJPgV7FnSrz7y+gqvUJtu46BxcjEMoQe1OR7rCCXWe63UDnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795798636;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2Ua/bbBhiBpwOqFmN+8H2DJaeVPS+kvwmr+FcD0EhAg=;
-	b=lM+r9fS6FEX/debnz5Y97zU5JNPXSdaHBdS+ySnRWCZw/l3TGlhbRlK2AQOfWt0mn5HS
-	 U3DBr3krl13vj0jUTnIVpxdQwULma9euJRSN+j/Yqqj/CoIGeS5WdAaVdyTIgH0w8O/ea
-	 slw/JXR+/qUw+dmzx+XCqQo4BiON85AUTOXE9xSIf0o9J3FgEn55nXaLTA/e4hpA6HR0R
-	 vuQRxvcUXK99DoxjmA9tiJ6akSQ4BdJ/aoXEvb4kAgIH+x6vnkZfaJKAemwcIfTOR1nlU
-	 sLWgs3iCnbXyus8QLpO6h31RZiiX3vL7BJI//QOy2Axh5dRPB00pgSXvkI65qVvWx9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Vr/egv5p";
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796195365;
+	b=kioqoMuQAm1cxRTYqA5wkdmE1cQF2oh1qazcjkRxduGO4W9pk349t7Xy7KDR7Go1+bL2
+	 PHZ3MdRg89YmAUf2z+9OhPbSqFCY+mTRwC6djTyrwNQGMkzQBOUATAKHuY+86ZN0zkIb4
+	 dMQCZpfAc8ztrytASxa1fRM4/uuD7QRTggHpEtKCh1E4g9ROY+5hB3P8IIDawgs7xcqJh
+	 GSnwkHi4L3c5S4X/Glvbo+tOzv7E2rMlYCE0ywVKsTPOCmE6jLH7iAySp+d15VTgZ0bm2
+	 94kIp7sytWgSbTyRvgZIVcnRmD23eh9K0dfp8TD4JaGnLsCB7YcFnQWNLT/5ruv7ipg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195365;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ufJQugrx74CK5g0zW0ajaUXJFiStUiiBfpls/tHrnLw=;
+	b=wulMemYWSfy6YYO17lLHgmT2y+FdDbM1ffXFww+Lzcs1mR8Ln3DJK53YaZhtv7PGp5cg
+	 f/0oLZBZggHlvHw9FKmkaEs8qNLwYESKBuWD7pTYTGbaE528hifz28B6d4Tj3lf+R3fVQ
+	 0CsoYK8b1svRyqokX2REOadPt4Wysie1yJaja4Jf8Rk2JyKLowqnU5OflNn/p2j7kNntB
+	 98CPT7pQO3ifSi1sBXF46q5L9gsjdIhcl2cENYNQc1lmj6qLMopCTy53esSq20aLkqjnU
+	 w7afRAW8gZxwxyFzppkpWUioW/SiztxGqN/noapriGpa46KmzCn6pKLgFMeHxY6JP8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLtDvOVQ;
+	arc=fail smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30DA7606A322;
+	Wed,  2 Dec 2026 07:09:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLtDvOVQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796195364;
+	b=FsAsACiiReFIUTsQ5vqPhgRjNrkYFXR7CTUvCiK6XFFm6c2NluRLKoE6iQdUUGCSDM6m
+	 Grg3CiD8YjUU4vOYenqbg6mgdo4ePEAOn1tPkRu3r9fNfxqmdn+AKADaZmcx76WPJvvSn
+	 P/BR02vyP6YTS5e+UzaZGU5fmowP1Lx32T5TURT2pPUMSZFHuWltYwxW8BHnjMIqgKabm
+	 aaKV5mvm2CS8C69R8HT15IyY18YbTGtnsfC00eR5563vUa2cz1uVnn5WppUhCSXfaLiB3
+	 u7gBK348KtTFTVopI+Onf9pE62CcOwlctIaqujswGhlpu3LqtNgKI0IAOT+b7Q6+Fdw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796195364;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ufJQugrx74CK5g0zW0ajaUXJFiStUiiBfpls/tHrnLw=;
+	b=tEovtVGCu1W0LJC2e1PPbXq9ZKxpzaXLhnSfvrH6sZwYCX711vtpyKL0+jSMDTBlZKFH
+	 E4Lr6FA8+/E0QyIC6l8FRmOQbfKtsQ5UV/98+4I9rDmgfCe2y77ibyD4wL8PoGWGQgK3e
+	 HGNJZsppPko00yRCPgo6PnaTdYxAjT7Ja+r88X3oHQJUjlPEjLFiXv4LECDlaq/ccu3FF
+	 uqPIgAt/AzPOLjX4RTHkCuHPvvEJ+D+w8Mf14qT+P2zrHWNUyB341whf+bpbsEJomK0KO
+	 kxwxf6LY/BTqL2D9A1fT4VEO6bFymeGTITyJ68UXlzrQgf1jSnSAqBPbuNUK465RqbA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FB7606A686
-	for <linux-alpha@vger.kernel.org>; Fri, 27 Nov 2026 16:57:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FB7606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vr/egv5p
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso77436811fa.3
-        for <linux-alpha@vger.kernel.org>; Fri, 27 Nov 2026 08:57:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795798633; x=1796403433; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2Ua/bbBhiBpwOqFmN+8H2DJaeVPS+kvwmr+FcD0EhAg=;
-        b=Vr/egv5piUaccOKckDsRGs7H6hBXOwrPmOCTzKnH1MTngUNxv32RrO0g/lYoID9stu
-         rw0TNZKjeusxJjvjVa18oQf3hVNAa5H82Jl4bwknNG3acyLL4+tPUiBwTT2sKjffbJMN
-         a1cmPK0Hcx+U9PG7RRxyhqd2EUdvMZZdPbQD8MbbHrJjHevNWlyIcYtIawXSk1ldH/Kj
-         OQhXidNsAcqTgnIWHsTX9C3OsOhUI4cQGRqYt7Km960i6Pt9/Xs8beIMwPgdRkFe1YPW
-         C1BziZt1mpmt8wF88oL3anOEe8btlJ3op9SUanK+nlGSvSdQ/JZSCSKi2NCsfYhrExvc
-         kEFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795798633; x=1796403433;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2Ua/bbBhiBpwOqFmN+8H2DJaeVPS+kvwmr+FcD0EhAg=;
-        b=Df6wd6jNnVaCaBKf/tFDozbFIMgF+CsRAlzKtSvUWqwCe5VluvJHbQTL6RRgAgINHs
-         jcW8wni9BDDBd0eNvG1lrpFDmtkuh351LGzCwMw+5uy7ITpWNKmsbxxhFJI+fddIkLyv
-         b/1/bkoWMC699B1kLwLA2Yn5/p+GugcuCEop8O7NUuN691HQNtCu9+m80ReO4jh6tjFh
-         4gRiVIk+qAmAGnaJmOzmep/zM+1IX5PXS/MdxWV38AtLNllq3Xpy8TRFGxHRHT0vidIf
-         I8dRoP+qtHk93QmtdhQ4xN6fCIjEoL9F86zxYZ+ctDiwL54YD7X6bd4U4vDORKTcK5M9
-         l8rg==
-X-Forwarded-Encrypted: i=1; AL+hErFXkS6jI1MSlea/3m0BQqtfOzYoP08LahavAVIEptokLer0JXSzPAodvza937ovaRNkFsTUSO3HoHT2Vw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+g54TDVsr9z8Ug6SdkmSToyMmEyxWt44NuY0JWfD95aS4RH+l1
-	KIQ93a0gB9bYvdIkd3s6VDTkTZdIsvk8XCbFRaxajf05jbqlyQ9CtQFF
-X-Gm-Gg: AZFdTZfce84Iy8IPYP6emgGmfiY/lqC1C/rHGnth+jhXMiGHxTreMBDMLsiziEUAsTS
-	OmNwg3It+RF84D0VNF9/MBs3T/R2YStKVw9jIoAz963D9RSQuDkskyj7qewnPD5e7mkxjdrfAr3
-	gO3sT+epj5KxeiTLRj57bHEG3Rx0G1t/S16gOvP9FO0MdnuM0mUPMOzHXsneXrkhTrhXpf2ilqp
-	bBcd/OO4i/NUaR7x9Qo6cm0J4lr5lRqON77ESJdQYCqNj1Vg146dOuazfKWbASTu1hgZL1a2utc
-	3i4nNdNmyF1KlXkOqVVtZVuidMuFh4bXu8uMdbXf2F921XIIt20vLYTXUPO+0O78f0yA7Nq1Krs
-	d3/odp3ufSfS1yN7gjDEn5KnwQZKfcHlv27gHBz0x5KQHdGjYNYmQ5b9nkyYxMP0C7DOXmINBEr
-	bj6ZJxYHkykBEvakPbeeS1K3SJ1DQ9y2HXFRfgjNqpmWttgwaVxlHMNKrwPYfwhmMQu2EDR926O
-	0YCx4f4GaHDMpzUPwUNfdT4NUh+/iFrFlkgcv0sUb/iipxVtYKBTRCt8sWV1k20P4LBJRh+/HOl
-	L5wurmQMQXRm8HTfdL4uVK+tlkI9A46m9+LP6p70TQE9CIzMpvaSpuOGpUY/5M3AdPnftyw=
-X-Received: by 2002:a05:6512:6618:b0:5c1:5a43:6291 with SMTP id 2adb3069b0e04-5c3411d0a32mr270887e87.20.1795798633460;
-        Fri, 27 Nov 2026 08:57:13 -0800 (PST)
-Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd04096asm6045081e87.47.2026.11.27.08.57.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 27 Nov 2026 08:57:12 -0800 (PST)
-From: Magnus Lindholm <linmag7@gmail.com>
-To: richard.henderson@linaro.org,
-	mattst88@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-alpha@vger.kernel.org
-Cc: linmag7@gmail.com,
-	m.szyprowski@samsung.com,
-	kuba@kernel.org,
-	u.kleine-koenig@baylibre.com
-Subject: [PATCH v4 2/2] alpha: enable contiguous memory allocation for coherent DMA
-Date: Fri, 27 Nov 2026 17:55:50 +0100
-Message-ID: <20261127165626.1352471-3-linmag7@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261127165626.1352471-1-linmag7@gmail.com>
-References: <20261127165626.1352471-1-linmag7@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1A6CD1F00896;
+	Wed,  2 Dec 2026 07:09:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796195364;
+	bh=ufJQugrx74CK5g0zW0ajaUXJFiStUiiBfpls/tHrnLw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=KLtDvOVQfIWsZidPQ5vuStQAXPvOAxGhQWMEkCOJWHFgO+7+C3DE1wIbbN6SdwjpC
+	 oY0ki2AmQFLVfbLoHu6vscd8vGz6XRb27/CwZXvsTCq/ICBDVDLfJTqPYA6isVw/te
+	 GCPbZbqfuwKQFNILSCJzrc/m8liEX0SaePGJHxTjaMfgSiiz4dMuIQIBk6jsAhTVUn
+	 7SmoCmi/W3g1Jfdm7h35+pcAQ/Di8o7HYCFIGTGpLEI0Fp8OVu+sbyFYa5fkQ2oYxq
+	 9TDBa7f0yR844NlTmJ954tQVErSBAhDPQE3hdzPFBYGyABfyYzzaJmBCA4JAqnr3VE
+	 I27gTS+pKq9UA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9A4C04F2C2;
+	Wed,  2 Dec 2026 07:09:23 +0000 (UTC)
+From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
+Date: Wed, 02 Dec 2026 12:39:17 +0530
+Subject: [PATCH RFC net-next 1/2] af_unix: Add SO_MAX_DGRAM_QLEN for
+ per-socket datagram queue length
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -102,133 +83,204 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-af-unix-dgram-qlen-v1-1-043723f83d6d@brar.si>
+References: <20261202-af-unix-dgram-qlen-v1-0-043723f83d6d@brar.si>
+In-Reply-To: <20261202-af-unix-dgram-qlen-v1-0-043723f83d6d@brar.si>
+To: Richard Henderson <richard.henderson@linaro.org>, 
+ Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Helge Deller <deller@gmx.de>, "David S. Miller" <davem@davemloft.net>, 
+ Andreas Larsson <andreas@gaisler.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Kuniyuki Iwashima <kuniyu@google.com>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org, 
+ linux-parisc@vger.kernel.org, sparclinux@vger.kernel.org, 
+ linux-arch@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Christian Brauner <brauner@kernel.org>, Ishu Brar <patches@brar.si>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796195361; l=5384;
+ i=patches@brar.si; h=from:subject:message-id;
+ bh=EvaeW8mhO0UXmqLNUjFMlUKMNHCi76d7pLL7r3xBah0=;
+ b=4Lfu5owOphW6GYSqmHp7n/K3nlCwzQB9rvV1UXprmN3kC3UwMuVolAEGRzHc5yK8rPCiYk5EI
+ OfESwQ0Jn2HD25/xrEeqaul04po1931e6Mnl5K7gzNHTmC6AvEzF0Rt
+X-Developer-Key: i=patches@brar.si; a=ed25519;
+ pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
+X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
+ auth_id=1189
+X-Original-From: Ishu Brar <patches@brar.si>
+Reply-To: patches@brar.si
+Content-Transfer-Encoding: 7bit
 
-Select HAVE_DMA_CONTIGUOUS and reserve a default CMA area after the
-machine has initialized its DMA windows. Prefer top-down placement
-below the direct-map and usable RAM limits. Skip the default reservation
-when no direct-map window exists. Explicit cma= ranges retain their
-generic override semantics; top-down placement is a preference, not a
-hard lower bound excluding the first 16 MiB.
+From: Ishu Brar <patches@brar.si>
 
-Use dma_alloc_contiguous(), which rejects non-blocking callers, before
-falling back to alloc_pages_exact(). Pair both paths with
-dma_free_contiguous(), whose buddy fallback uses free_pages_exact().
-Skip CMA on the GFP_DMA retry after a mapping failure so it cannot
-return the same unsuitable CMA pages. Retain zeroing for CMA memory.
+Datagram queue length of AF_UNIX socket is sk_max_ack_backlog, copied
+from net.unix.max_dgram_qlen at creation, can't be changed after,
+listen() is refused on datagram sockets.
 
-Round the size up to a page boundary in both allocation and free. CMA
-allocates size >> PAGE_SHIFT pages, so an unaligned size could otherwise
-allocate too few pages and overrun the allocation during zeroing. Keep
-the mapping and unmapping lengths consistent with the aligned size.
+This hurts long-lived sockets created early in boot, like journald's
+/dev/log. PID 1 creates it before sysctl.d is applied, keeps it across
+journald restarts, so admin's value never reaches it. All syslog(3)
+callers share that queue, when it's full, blocking senders stall,
+non-blocking ones drop messages. Only way today is changing sysctl
+globally before socket is created, which hits every other socket created
+meanwhile too.
 
-With CONFIG_DMA_CMA=y, the default CMA_SIZE_MBYTES setting reserves
-16 MiB without a cma= argument. cma=0 disables the default area.
+SO_RCVBUF doesn't help, AF_UNIX datagram sockets never check receiver's
+sk_rcvbuf, so queue length is only limit receiver has.
 
-Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
-Reviewed-by: Matt Turner <mattst88@gmail.com>
+Add SO_MAX_DGRAM_QLEN to set it per socket:
+
+ - SOCK_DGRAM only, -ENOPROTOOPT otherwise.
+ - negative value gives -EINVAL, same as sysctl.
+ - going above sysctl needs CAP_NET_ADMIN in user ns owning socket's
+   netns, sysctl itself can be set there.
+ - same meaning as sysctl, queue is full when it holds more than that
+   many datagrams.
+ - lowering keeps what's already queued.
+ - raising wakes all senders blocked in sendmsg() or waiting in poll(),
+   no recvmsg() will do it for them.
+
+sk_max_ack_backlog is now written while senders read it without lock in
+unix_recvq_full_lockless(), so annotate both sides.
+
+Idea is KF.71 on UAPI group kernel wishlist.
+
+Link: https://github.com/uapi-group/kernel-features
+Link: https://github.com/systemd/systemd/issues/45144
+Signed-off-by: Ishu Brar <patches@brar.si>
 ---
- .../io/dma-contiguous/arch-support.txt        |  2 +-
- arch/alpha/Kconfig                            |  1 +
- arch/alpha/kernel/pci_iommu.c                 | 20 +++++++++++++------
- arch/alpha/kernel/setup.c                     | 15 ++++++++++++++
- 4 files changed, 31 insertions(+), 7 deletions(-)
+ arch/alpha/include/uapi/asm/socket.h  |  2 ++
+ arch/mips/include/uapi/asm/socket.h   |  2 ++
+ arch/parisc/include/uapi/asm/socket.h |  2 ++
+ arch/sparc/include/uapi/asm/socket.h  |  2 ++
+ include/uapi/asm-generic/socket.h     |  2 ++
+ net/unix/af_unix.c                    | 27 ++++++++++++++++++++++++++-
+ 6 files changed, 36 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/features/io/dma-contiguous/arch-support.txt b/Documentation/features/io/dma-contiguous/arch-support.txt
-index 3c6ce35d704f..6cd205a991f6 100644
---- a/Documentation/features/io/dma-contiguous/arch-support.txt
-+++ b/Documentation/features/io/dma-contiguous/arch-support.txt
-@@ -7,5 +7,5 @@
-     |         arch |status|
-     -----------------------
--    |       alpha: | TODO |
-+    |       alpha: |  ok  |
-     |         arc: | TODO |
-     |         arm: |  ok  |
-diff --git a/arch/alpha/Kconfig b/arch/alpha/Kconfig
-index e7e7cb37d670..79700e350603 100644
---- a/arch/alpha/Kconfig
-+++ b/arch/alpha/Kconfig
-@@ -32,4 +32,5 @@ config ALPHA
- 	select HAVE_ASM_MODVERSIONS
- 	select HAVE_DEBUG_KMEMLEAK
-+	select HAVE_DMA_CONTIGUOUS
- 	select HAVE_GUP_FAST
- 	select HAVE_KERNEL_BZIP2
-diff --git a/arch/alpha/kernel/pci_iommu.c b/arch/alpha/kernel/pci_iommu.c
-index 955b6ca61627..6298618aa7e1 100644
---- a/arch/alpha/kernel/pci_iommu.c
-+++ b/arch/alpha/kernel/pci_iommu.c
-@@ -409,13 +409,19 @@ static void *alpha_pci_alloc_coherent(struct device *dev, size_t size,
- 	struct pci_dev *pdev = alpha_gendev_to_pci(dev);
- 	void *cpu_addr;
--	long order = get_order(size);
-+	struct page *page;
+diff --git a/arch/alpha/include/uapi/asm/socket.h b/arch/alpha/include/uapi/asm/socket.h
+index 430ef65e51ea..189acf751a66 100644
+--- a/arch/alpha/include/uapi/asm/socket.h
++++ b/arch/alpha/include/uapi/asm/socket.h
+@@ -163,6 +163,8 @@
  
-+	size = PAGE_ALIGN(size);
- 	gfp &= ~GFP_DMA;
+ #define SO_PASSCRED_THREAD     88
  
- try_again:
--	cpu_addr = (void *)__get_free_pages(gfp | __GFP_ZERO, order);
-+	/* A low-memory retry must not return the same unsuitable CMA pages. */
-+	page = (gfp & GFP_DMA) ? NULL :
-+		dma_alloc_contiguous(dev, size, gfp, dev_to_node(dev));
-+	if (page)
-+		cpu_addr = page_address(page);
-+	else
-+		cpu_addr = alloc_pages_exact(size, gfp | __GFP_ZERO);
- 	if (! cpu_addr) {
--		printk(KERN_INFO "pci_alloc_consistent: "
--		       "get_free_pages failed from %ps\n",
-+		pr_info("pci_alloc_consistent: allocation failed from %ps\n",
- 			__builtin_return_address(0));
- 		/* ??? Really atomic allocation?  Otherwise we could play
-@@ -427,5 +433,5 @@ static void *alpha_pci_alloc_coherent(struct device *dev, size_t size,
- 	*dma_addrp = pci_map_single_1(pdev, virt_to_phys(cpu_addr), size, 0);
- 	if (*dma_addrp == DMA_MAPPING_ERROR) {
--		free_pages((unsigned long)cpu_addr, order);
-+		dma_free_contiguous(dev, virt_to_page(cpu_addr), size);
- 		if (alpha_mv.mv_pci_tbi || (gfp & GFP_DMA))
- 			return NULL;
-@@ -453,6 +459,8 @@ static void alpha_pci_free_coherent(struct device *dev, size_t size,
++#define SO_MAX_DGRAM_QLEN     89
++
+ #if !defined(__KERNEL__)
+ 
+ #if __BITS_PER_LONG == 64
+diff --git a/arch/mips/include/uapi/asm/socket.h b/arch/mips/include/uapi/asm/socket.h
+index 7e49b24170d2..93e5a056e6d1 100644
+--- a/arch/mips/include/uapi/asm/socket.h
++++ b/arch/mips/include/uapi/asm/socket.h
+@@ -174,6 +174,8 @@
+ 
+ #define SO_PASSCRED_THREAD     88
+ 
++#define SO_MAX_DGRAM_QLEN     89
++
+ #if !defined(__KERNEL__)
+ 
+ #if __BITS_PER_LONG == 64
+diff --git a/arch/parisc/include/uapi/asm/socket.h b/arch/parisc/include/uapi/asm/socket.h
+index e414c2397224..f79087bfbf4f 100644
+--- a/arch/parisc/include/uapi/asm/socket.h
++++ b/arch/parisc/include/uapi/asm/socket.h
+@@ -155,6 +155,8 @@
+ 
+ #define SO_PASSCRED_THREAD	0x4056
+ 
++#define SO_MAX_DGRAM_QLEN	0x4057
++
+ #if !defined(__KERNEL__)
+ 
+ #if __BITS_PER_LONG == 64
+diff --git a/arch/sparc/include/uapi/asm/socket.h b/arch/sparc/include/uapi/asm/socket.h
+index 9ca7ec9ba450..fee3b12313b7 100644
+--- a/arch/sparc/include/uapi/asm/socket.h
++++ b/arch/sparc/include/uapi/asm/socket.h
+@@ -156,6 +156,8 @@
+ 
+ #define SO_PASSCRED_THREAD       0x0061
+ 
++#define SO_MAX_DGRAM_QLEN       0x0062
++
+ #if !defined(__KERNEL__)
+ 
+ 
+diff --git a/include/uapi/asm-generic/socket.h b/include/uapi/asm-generic/socket.h
+index 2e5d9db1c9fa..0b392c252307 100644
+--- a/include/uapi/asm-generic/socket.h
++++ b/include/uapi/asm-generic/socket.h
+@@ -158,6 +158,8 @@
+ 
+ #define SO_PASSCRED_THREAD	88
+ 
++#define SO_MAX_DGRAM_QLEN	89
++
+ #if !defined(__KERNEL__)
+ 
+ #if __BITS_PER_LONG == 64 || (defined(__x86_64__) && defined(__ILP32__))
+diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
+index 53a5553bfb66..2afa958c8e2b 100644
+--- a/net/unix/af_unix.c
++++ b/net/unix/af_unix.c
+@@ -287,7 +287,8 @@ static inline int unix_may_send(struct sock *sk, struct sock *osk)
+ 
+ static inline int unix_recvq_full_lockless(const struct sock *sk)
  {
- 	struct pci_dev *pdev = alpha_gendev_to_pci(dev);
-+
-+	size = PAGE_ALIGN(size);
- 	dma_unmap_single(&pdev->dev, dma_addr, size, DMA_BIDIRECTIONAL);
--	free_pages((unsigned long)cpu_addr, get_order(size));
-+	dma_free_contiguous(dev, virt_to_page(cpu_addr), size);
+-	return skb_queue_len_lockless(&sk->sk_receive_queue) > sk->sk_max_ack_backlog;
++	return skb_queue_len_lockless(&sk->sk_receive_queue) >
++	       READ_ONCE(sk->sk_max_ack_backlog);
+ }
  
- 	DBGA2("pci_free_consistent: [%llx,%zx] from %ps\n",
-diff --git a/arch/alpha/kernel/setup.c b/arch/alpha/kernel/setup.c
-index f21a7c8f5213..f40a87b30a7c 100644
---- a/arch/alpha/kernel/setup.c
-+++ b/arch/alpha/kernel/setup.c
-@@ -32,4 +32,5 @@
- #include <linux/platform_device.h>
- #include <linux/memblock.h>
-+#include <linux/dma-map-ops.h>
- #include <linux/pci.h>
- #include <linux/seq_file.h>
-@@ -585,4 +586,18 @@ setup_arch(char **cmdline_p)
- 	parse_early_param();
+ struct sock *unix_peer_get(struct sock *s)
+@@ -945,6 +946,7 @@ static bool unix_custom_sockopt(int optname)
+ 	switch (optname) {
+ 	case SO_INQ:
+ 	case SO_RIGHTS_NOTRUNC:
++	case SO_MAX_DGRAM_QLEN:
+ 		return true;
+ 	default:
+ 		return false;
+@@ -988,6 +990,29 @@ static int unix_setsockopt(struct socket *sock, int level, int optname,
+ 		WRITE_ONCE(u->scm_rights_notrunc, val);
+ 		break;
  
-+	/*
-+	 * Prefer higher memory within the direct-map window, rather than
-+	 * consuming scarce low memory with a bottom-up CMA reservation.
-+	 * Explicit cma= ranges retain the generic command-line semantics.
-+	 */
-+	if (__direct_map_size) {
-+		bool bottom_up = memblock_bottom_up();
++	case SO_MAX_DGRAM_QLEN: {
++		struct net *net = sock_net(sk);
++		u32 old;
 +
-+		memblock_set_bottom_up(false);
-+		dma_contiguous_reserve(min_t(phys_addr_t, __direct_map_size,
-+					     PFN_PHYS(max_low_pfn)));
-+		memblock_set_bottom_up(bottom_up);
++		if (sk->sk_type != SOCK_DGRAM)
++			return -ENOPROTOOPT;
++
++		if (val < 0)
++			return -EINVAL;
++
++		if (val > READ_ONCE(net->unx.sysctl_max_dgram_qlen) &&
++		    !sockopt_ns_capable(net->user_ns, CAP_NET_ADMIN))
++			return -EPERM;
++
++		old = READ_ONCE(sk->sk_max_ack_backlog);
++		WRITE_ONCE(sk->sk_max_ack_backlog, val);
++
++		/* Raising frees slots without a read: wake all senders. */
++		if (val > old)
++			wake_up_interruptible_all(&u->peer_wait);
++		break;
 +	}
 +
- 	/* Reserve standard resources.  */
- 	reserve_std_resources();
+ 	default:
+ 		return -ENOPROTOOPT;
+ 	}
+
 -- 
-2.43.0
+2.56.1
+
 
