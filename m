@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796399062;
-	b=2kuO1z59knxIdM1OEkiYi+aQmr33ZJKkmrYC/rfZZQhPAPSF8b7/rZbdJKNkM9MrnCgT
-	 9S2cKclpytjOB8lEqnzbxE/aJjlkc4GoUI3Ztd/uUHeZWRGOb2EEG4spQtYmKBP7mDcN1
-	 rZVZ2hahVGQcQzK08URJjMVKlaQT/3Cc92QmJuDpdaGNUcj931VEMlEVO9rjSzz/TBn98
-	 T2MfUgK1oMP2QrqJDVk1BMCAeD9cG9tI76UGgdZsgicNypIoTJiuvUsu7AYfXywb4vRPk
-	 drD+IKFzDvapxkqf34Z29o6HnncualO6CjWZ3IRCQhGJ77MuwcIGfuf04sLt4kPeKgQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399062;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796436725;
+	b=DsnyZH954ilmwUs62+n2wB+wK9E/hDblkD6QxCYedWHShTXk0IrlN77NGfyVJ9JqcZmJ
+	 Y6k8dP/ljXLaeHIj9qnqYXSWfXKDJrjOvJk7vy5aF60YkjGsliw/BwC3HSOgM7CqPOMw/
+	 8DqvdIWiTMItgBq46ohn4SeqTIBoLOt7g6W+uiyC924mCX6T+oSw07+hibV+U0tkMDqJ+
+	 l3UbvCVa/Pvtiv/1h14HCN8buPSFI1yqB0Pf2Bd7m5WMoNITRlpmC6JZ23RO8qstoC1mo
+	 Ug514cnoklgUC+K60+C5xkmjmNZAXAFHRdpoIetENvzBPqlo3404E/96AADvEtrxvPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796436725;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zuv0Q0lUOi58380B2c8QHHiHY5bNWSxlK6UQz9cd+YI=;
-	b=ghLMY0d+nC76WMZ/PtWRoaq3338tYfHVaOFkEzdu4sPMm92TIvISjLTr/uh5FoEwHXAh
-	 u1rOsj7VQBjuNjH0dwkWdLNepe2exmE828g4ptD6KDtVGEf/HEYGbnR2NZ/r24sEPO5pK
-	 RwAK4CIsJL3vFpK7EN5FjVjAb7bTGT7qyPPUsxDq0wJQYgu5d611YYvDlLvXgRdfuuRp1
-	 mV1YgMWLEH6VX7d8uDXod+mU8F8BJAzM+lE50+tHwacFn0hi3jHq27y5G5BksAdA+rYGH
-	 uky1oD5aP1oB2ljiHZOhQdxyDErEKhxWxrLrsV+0RXk4Ua3Hq2Dfk28KzDIKK/RCv7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MHax5o4TeJvatw1XpVvjNUaMUx9ngViQIaAYUAqc+vo=;
+	b=2ZDQNy67QRX3N5eNiJibQ7SNEZOf7yzyG641GMO/fLyYGnLQ5pEoPL0oS6eRgPtMviu3
+	 UeOFa1MmSqp0dPyBYy+u6iC4Hnk1UC/3pZbaw4E7RwpxLG/nEidzp43EGf4kRaOeYcPph
+	 RsUXc4QHsHIRVY8ahJ3DFVOSjzbZtfeT2uWO1ad0N65+yWD/G7TyJghZBhcZ3VxWFVdhM
+	 KoEHS12SJ9qijUcZg2dQxTIczxwBmfpCwhZAUA72uSpITrfXebaeAsKL1Ure7dGNLVwn4
+	 fM261HvgmoPx+ROh0L1opUxLjYO4AW2rbLp92S0n2s0LBaNzIXDum1gy35cOrIk2m/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=woHmWsaZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q1xDse6M;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452C8606A32C
-	for <linux-alpha@vger.kernel.org>; Fri,  4 Dec 2026 15:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 452C8606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAB1606A32C
+	for <linux-alpha@vger.kernel.org>; Sat,  5 Dec 2026 02:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAB1606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=woHmWsaZ
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c52760864dbso36671266b.3
-        for <linux-alpha@vger.kernel.org>; Fri, 04 Dec 2026 07:44:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796399060; cv=none;
-        d=google.com; s=arc-20260327;
-        b=A5P3WoWNrNQVS9gNe/uxU3H20iE7mAEc1aBoRmOvYh8C1FYVS5PapdsaUmXmepeDmc
-         q+esGhnk+2s0fkFkCSFZdaMc+8PQe2YK68kRFl1ExNejE4JztkJsKRpMHH2YoucCg0Zk
-         EzvMUfm7pzrkA8ZBF6IFhvCZb0x2jk7GDWrnfzI5HMQ350ctCINB82oR7xb2Yhoy7GBp
-         jGnqoSOgSzkFiC3BtSrzmkyNv3DZ0TaS4arjQrQlr3aSkluxien2uKJGaBA+pJ3U0rMQ
-         1nY/Aie47u5Kh9yd6cmrKlbQLiwrBCkzWn1q8nyzpk1LFXBW+u0TKz+TPyBn2x6Kmr6X
-         eFGQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zuv0Q0lUOi58380B2c8QHHiHY5bNWSxlK6UQz9cd+YI=;
-        fh=F1oGslSj6MizaHk7SxFkBcYoHyt+0YH6Uru03Tpj77I=;
-        b=Yv5rkt6xjFVca7h5oEk7iNbAIfzQE6E0ZAOlIC/sdFSz+9Rve7mbaUvUwqj02i+P0A
-         lAYwuCvGheRkT8/RsJGqlNSeN5q50n2SjOMeFbd1hUYHCIcmAh3M0+HINDvHjVoPDXxO
-         bMNBUJy7jZs20eAicRiG1cJa3C229ianf3c+XPslw8AtTnjIv+2YeIyAzvgHCJClKV8Y
-         FrcMxXSZ8ikTFodSBl5sKhhnoAp5DzItlGD04s3vOEtmh7KkdOiLSDRU5V9uYrCYEfkr
-         9ChCL25pbKOXYNx2Lze5Ho3y4Ft2PeyPWH3enKqivQu9gmRZxCbZvy0DDdZB5LyTYqqH
-         9Fog==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q1xDse6M
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so1321435f8f.0
+        for <linux-alpha@vger.kernel.org>; Fri, 04 Dec 2026 18:12:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796399060; x=1797003860; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zuv0Q0lUOi58380B2c8QHHiHY5bNWSxlK6UQz9cd+YI=;
-        b=woHmWsaZhgu96OZdkiDoxTVaSGGXUMXDxWoBnOSjWZ4qMuQh4BQ6l6Bg3awZq9vRxk
-         7b98VO3R/34UT125e9gQnc7N0MPCSHFNasZTbjy++AoxFMuY5o2EVa8OI7wkdbavE53T
-         TJJr/1cNsLbNZRpraztaVdyN5CdaT89B9n3htkB3/WqoUP6m8DBvoPvY9GvnY10mn0ol
-         w66OrsouotnHPrPE3kL5EVos8D8IBnVHcw8fQI6vDp+nnUIO3LnRwsRUl8a0FmA4TGZg
-         trY0THC5EA+XEBmse4tiKOQYfyMEHNEQgsYWsWTNFEk4Oc9DfA8UxbzT0rYk90Dx1R7c
-         ZaJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399060; x=1797003860;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796436723; x=1797041523; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zuv0Q0lUOi58380B2c8QHHiHY5bNWSxlK6UQz9cd+YI=;
-        b=O589J3JaYV/Co0UH+8T6BZsVcX0h/jzJym5MW/qf8IxfXEYFmDQxsJ6wNmSvrvEZB6
-         AtBBpHPjkd6UhWB9OFHN04XPtA2WL+Z25BOEQlRiUU/lwzZYpQRA4suJ793VTs3SHEQM
-         OIhnt6UZHekp/hfONQpRplqP7e3Kn6D2zoC9OURKDVIKhBOp5LCcXtb4TL3YAWz7lVV3
-         eTswhsVTfKsjPLx5+ONSfsYSS6gIdO9IHfhotaDr6LkzH7nLmn7UQywOiOY3jchFUsE1
-         xz8nCxk2nmY0+S8LihlQaF6vgBEpaJQliv2n1rOunFmAEHvVZ5tbhRvzetKQw2f1rv1O
-         G+hQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6xVmi3caawbp4fhY3XlB+v0mgj/ailq0kfp/htgapJJI8Ns2HrqrlYggdaffCyV9jmT1igx4JlGgdDg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HNFW1a9sWOkNYCOJ8Gy9pZmyD4PX6UMQD7i76C32s8dy6I+lf
-	Azyz18WjuRwV10bxU6oYJIpXDnNcW52NehmvU3kb88idizAGDXj6SYJevx3sRgbjJlkOBaBb4LY
-	xHOvVvW5VONhuzwBRREHTjd1XKgZgAZw=
-X-Gm-Gg: AZFdTZeQOM9Xnwiwu7jqNfyKJbVCChpTe+J7Kx+8IU00iqYPjssqXKNFWgRm4IoK9ob
-	5rYsXNmxE01q1RkHMFwFn1rhjuwOxjP/Medd43PYvuU/9Lij5SKncdprSEHG9x0wxuDjBcolkCb
-	uDfn1bCQr/Zc6PpTEbAVPADSfZbsQzu2Oa1s6QJfArS9hHk+BObwwiF27TcnQxaS7kJpMYSA1Do
-	MM+IC+dE/DdLlJI5IH4dQhWwKYV5RYQpmVGyIkGd4gIoR6dL8VdvOveYwxD0LXzdAk+wxJwHIai
-	syKNay2qEYcJrDCN7pPq4YHTvnFoXm9l/9qf52aTiUC4Xn8br30TVN/Czp+sHisHfEY/5JFhLm8
-	cuOVtwzTKR9E0gi1PbdXO7YVLDle+oz194pghV+rWL77IpA3dBOqWEi2XrpTNPQU2bA8Qw+r5Oy
-	5tnCmRfOYAGPVq7HMA0mss8Aw=
-X-Received: by 2002:a17:906:c3a4:b0:c52:6623:b572 with SMTP id
- a640c23a62f3a-c526624004emr111548266b.36.1796399059448; Fri, 04 Dec 2026
- 07:44:19 -0800 (PST)
+        bh=MHax5o4TeJvatw1XpVvjNUaMUx9ngViQIaAYUAqc+vo=;
+        b=Q1xDse6MIo+zke1UP3dFBwMGfyQaIK5RampAyiWehYCozGwubI0LKzA9/f/oeK4Fk1
+         gZv37e7H3+xpfbpAsh+sae/8rj4iXViA3tNvpCiegaXQ+qFY6DcZciM1rGeHd+SCCqvn
+         VCDBZejgLLonxxzqOHsV6KiHoCFiaDj6vZReMTl/GKSVrv+T33rJtQ8oySd1/yLRzqf1
+         RCqzx7MWrITN6o+A8/iBo50jcik2NyPIQwB5fDKOPfxhs1JO3Z4ETJTfuEfBNgQ3SJIc
+         amx5F4XJ9GvXKvSYB2vPN1joNXfSUw0ud0XXGErqovRJtHcTfqRuHWwUqQvIIej928bI
+         BAYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796436723; x=1797041523;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MHax5o4TeJvatw1XpVvjNUaMUx9ngViQIaAYUAqc+vo=;
+        b=F03UXHMFVa1YdVlnA7LnxZs8lN76fm9wSnMYa7YhjpUkylKA9In6uvtTc1hbQE7OAO
+         I2dRfJauzlZRBNLD7NtmKFdJIdwuYiTAfKEGcXHFxmXbQoqQzVo8eEoAvqdQSBVZixnD
+         maLi+Vx2W/pcEYRWJGMR0jHFZvXtwA0qFAm6ZuXkOXWzMTgEUMc7topXnHil2GStK3aI
+         otbvd4Jik5HUouKHParfa1r0zNzALlXZj5J+BVyKG6xwpFimWkJDjemKUBPppa3NCIe7
+         B3JsNYvQAWx2woHDYeP7LTl5kd8Ck33u7gaz0WXYhWvdL6xVnoJVajwUR7WnKkhskhpy
+         THjw==
+X-Gm-Message-State: AB4q+uF/yEwQU0LbkojhpZFPvBFWiMDquqBfNevARbj1p5lojvlePSII
+	Dz1BoTM6/zEk6qexthsJRH/yXGuQsaVCuYybcszyb8vdnxFgbWPIgjUV
+X-Gm-Gg: AZFdTZd1mQdZVH+opYpzkoOyfaWQXrCkvVRR3JqtgYA5P0sDF07Omvqga+fXhv1ASl7
+	uMGdXcQQB0+sWPiXMrcIX4YbQ81EgO5c7DgyHgr4mcOoMXWFnI7BQU15gE7ZH3CGuLfboDOErnP
+	t9V1yCdsVLdBTNIUtTvAkHHmKCOzUq2kFdfFi1CP5zLAysLYtKWD+4W6fYjMeDmpmkAKsD+EyYr
+	Nktd3JW4ZP1nQ0nQadCKySYkR999HGZWARyECqBokNjIyvYblGc9lO8Mx4FzKKW6xSRCMgN8J9L
+	1RwGHpR5w9Ef124xzt02g7i6DM2UWQCm/jBGBK4gPCR3KJ9ygwp7v9k51BkLI8aAFsP21IiVpCT
+	ZCa/FzBk7xO0QOWgmNwYMqwdLorCTckHS80/vK9iZaSC8Mg1yfpSxr/WnY27mbiCoPIfWkM/WHv
+	fdn31gJE0F0fnOWljJapZxACOZmPFR9rndr2ocEPCYnblNgHolJI1zBaTrs1B3bTS+0X357SY9F
+	lc98yiKiQWJo7Jt4+DUcA7noXh0gRSE9FJ+efUG/X7NylGRRzQENSQF2tnAQv7P3c/KEuBN2g5e
+	tKsBSCb1NzA6bvXe76SkyKebnR3Fpb67rSfr3NnCMaxay3uG6z5Df7EMZ3VIwvzk7Qhix+agrI8
+	kYw4zXvSXjJz1hpI=
+X-Received: by 2002:a5d:6f13:0:b0:490:a3e7:8af3 with SMTP id ffacd0b85a97d-4d1ea1d5fc3mr6827799f8f.35.1796436722861;
+        Fri, 04 Dec 2026 18:12:02 -0800 (PST)
+Received: from nixos-office (bl22-190-205.dsl.telepac.pt. [2.83.190.205])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8aadsm8458831f8f.18.2026.12.04.18.12.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 18:12:02 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+From: Julian Braha <julianbraha@gmail.com>
+To: richard.henderson@linaro.org,
+	mattst88@gmail.com,
+	linmag7@gmail.com
+Cc: linux-alpha@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Julian Braha <julianbraha@gmail.com>
+Subject: [PATCH] alpha: cleanup obsolete stack debugging code from lib/
+Date: Sat,  5 Dec 2026 02:11:59 +0000
+Message-ID: <20261205021159.1048305-1-julianbraha@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -105,197 +99,217 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203165851.2505535-1-julianbraha@gmail.com>
-In-Reply-To: <20261203165851.2505535-1-julianbraha@gmail.com>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Fri, 4 Dec 2026 16:44:08 +0100
-X-Gm-Features: Aa3M54otSngAfk1VFFv3ASSSPBNgVgNonikWZPg8aOkos_qEQGg2oK7kKZWwZ8U
-Message-ID: <CA+=Fv5SxmxO-ymETUPU6__HX5GZ=YomV-U5Z3yahpvgs8BgYnQ@mail.gmail.com>
-Subject: Re: [PATCH v2] alpha: cleanup dead ALPHA_LARGE_VMALLOC
-To: Julian Braha <julianbraha@gmail.com>
-Cc: richard.henderson@linaro.org, qi.zheng@linux.dev, 
-	akpm@linux-foundation.org, viro@zeniv.linux.org.uk, geert@linux-m68k.org, 
-	catalin.marinas@arm.com, rppt@kernel.org, joao@joaoff.com, 
-	linux-alpha@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	kernel-janitors@vger.kernel.org, Matt Turner <mattst88@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Julian
+The 3 files stacktrace.c, dbg_stackkill.S, and dbg_stackcheck.S are
+currently dead code. No Makefile references them, no other C file
+includes them, and they can't be built manually.
 
-On Thu, Dec 3, 2026 at 5:58=E2=80=AFPM Julian Braha <julianbraha@gmail.com>=
- wrote:
->
-> Currently, the ALPHA_LARGE_VMALLOC config option can never be enabled,
-> meaning that all references to it are dead code.
->
-> As Al explained [1], the code for a larger vmalloc area set up only the
-> first PGD slot at boot. It added PGD entries on demand and relied on the
-> page fault handler to copy a missing entry into the faulting address
-> space. That synchronization was racy.
->
-> The 8 GiB vmalloc area fits in one PGD slot. callback_init() sets up that
-> entry at boot, and pgd_alloc() copies it into each new address space.
-> Later vmalloc updates use the lower-level page tables that all address
-> spaces share.
->
-> Let's remove this dead option and its associated code.
->
-> This dead code was found by kconfirm, a static analysis tool for Kconfig.
->
-> Link: https://lore.kernel.org/all/20251130030146.GN3538@ZenIV/ [1]
-> Signed-off-by: Julian Braha <julianbraha@gmail.com>
-> ---
-> Changes since v1:
-> - add Al's rationale and link to RFC (Magnus)
-> - clarify comment in callback_init() (Magnus)
->
-> Link to v1:
-> https://lore.kernel.org/all/20260816143835.1068971-1-julianbraha@gmail.co=
-m/
-> ---
->  arch/alpha/Kconfig               | 15 ---------------
->  arch/alpha/include/asm/pgtable.h |  4 ----
->  arch/alpha/mm/fault.c            | 24 ------------------------
->  arch/alpha/mm/init.c             | 10 ++--------
->  4 files changed, 2 insertions(+), 51 deletions(-)
->
-> diff --git a/arch/alpha/Kconfig b/arch/alpha/Kconfig
-> index 79700e350603..e78174c8d990 100644
-> --- a/arch/alpha/Kconfig
-> +++ b/arch/alpha/Kconfig
-> @@ -520,21 +520,6 @@ config ALPHA_WTINT
->
->           If unsure, say N.
->
-> -# LARGE_VMALLOC is racy, if you *really* need it then fix it first
-> -config ALPHA_LARGE_VMALLOC
-> -       bool
-> -       help
-> -         Process creation and other aspects of virtual memory management=
- can
-> -         be streamlined if we restrict the kernel to one PGD for all vma=
-lloc
-> -         allocations.  This equates to about 8GB.
-> -
-> -         Under normal circumstances, this is so far and above what is ne=
-eded
-> -         as to be laughable.  However, there are certain applications (s=
-uch
-> -         as benchmark-grade in-kernel web serving) that can make use of =
-as
-> -         much vmalloc space as is available.
-> -
-> -         Say N unless you know you need gobs and gobs of vmalloc space.
-> -
->  config VERBOSE_MCHECK
->         bool "Verbose Machine Checks"
->
-> diff --git a/arch/alpha/include/asm/pgtable.h b/arch/alpha/include/asm/pg=
-table.h
-> index e96fcafc3f00..afedfda13543 100644
-> --- a/arch/alpha/include/asm/pgtable.h
-> +++ b/arch/alpha/include/asm/pgtable.h
-> @@ -50,11 +50,7 @@ struct vm_area_struct;
->  /* Number of pointers that fit on a page:  this will go away. */
->  #define PTRS_PER_PAGE  (1UL << (PAGE_SHIFT-3))
->
-> -#ifdef CONFIG_ALPHA_LARGE_VMALLOC
-> -#define VMALLOC_START          0xfffffe0000000000
-> -#else
->  #define VMALLOC_START          (-2*PGDIR_SIZE)
-> -#endif
->  #define VMALLOC_END            (-PGDIR_SIZE)
->
->  /*
-> diff --git a/arch/alpha/mm/fault.c b/arch/alpha/mm/fault.c
-> index a46553b5e7d9..1d49776333d6 100644
-> --- a/arch/alpha/mm/fault.c
-> +++ b/arch/alpha/mm/fault.c
-> @@ -153,10 +153,6 @@ handle_page_fault(unsigned long address, unsigned lo=
-ng mmcsr,
->         if (!mm || faulthandler_disabled())
->                 goto no_context;
->
-> -#ifdef CONFIG_ALPHA_LARGE_VMALLOC
-> -       if (address >=3D TASK_SIZE)
-> -               goto vmalloc_fault;
-> -#endif
->         if (user_mode(regs))
->                 flags |=3D FAULT_FLAG_USER;
->         perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, address);
-> @@ -289,26 +285,6 @@ handle_page_fault(unsigned long address, unsigned lo=
-ng mmcsr,
->                                                : "access violation");
->         force_sig_fault(SIGSEGV, si_code, (void __user *) address);
->         return;
-> -
-> -#ifdef CONFIG_ALPHA_LARGE_VMALLOC
-> - vmalloc_fault:
-> -       if (user_mode(regs))
-> -               goto do_sigsegv;
-> -       else {
-> -               /* Synchronize this task's top level page-table
-> -                  with the "reference" page table from init.  */
-> -               long index =3D pgd_index(address);
-> -               pgd_t *pgd, *pgd_k;
-> -
-> -               pgd =3D current->active_mm->pgd + index;
-> -               pgd_k =3D swapper_pg_dir + index;
-> -               if (!pgd_present(*pgd) && pgd_present(*pgd_k)) {
-> -                       pgd_val(*pgd) =3D pgd_val(*pgd_k);
-> -                       return;
-> -               }
-> -               goto no_context;
-> -       }
-> -#endif
->  }
->
->  asmlinkage noinstr void
-> diff --git a/arch/alpha/mm/init.c b/arch/alpha/mm/init.c
-> index 6c28947d6e2d..d6b9b8418543 100644
-> --- a/arch/alpha/mm/init.c
-> +++ b/arch/alpha/mm/init.c
-> @@ -45,12 +45,7 @@ pgd_alloc(struct mm_struct *mm)
->         ret =3D __pgd_alloc(mm, 0);
->         init =3D pgd_offset(&init_mm, 0UL);
->         if (ret) {
-> -#ifdef CONFIG_ALPHA_LARGE_VMALLOC
-> -               memcpy (ret + USER_PTRS_PER_PGD, init + USER_PTRS_PER_PGD=
-,
-> -                       (PTRS_PER_PGD - USER_PTRS_PER_PGD - 1)*sizeof(pgd=
-_t));
-> -#else
->                 pgd_val(ret[PTRS_PER_PGD-2]) =3D pgd_val(init[PTRS_PER_PG=
-D-2]);
-> -#endif
->
->                 /* The last PGD entry is the VPTB self-map.  */
->                 pgd_val(ret[PTRS_PER_PGD-1])
-> @@ -147,9 +142,8 @@ callback_init(void * kernel_end)
->            On systems with larger consoles, additional pages will be
->            allocated as needed during the mapping process.
->
-> -          In the case of not SRM, but not CONFIG_ALPHA_LARGE_VMALLOC,
-> -          we need to allocate the PGD we use for vmalloc before we start
-> -          forking other tasks.  */
-> +          With or without SRM, the vmalloc PGD entry must be set up earl=
-y
-> +          so pgd_alloc() can copy it into each new address space.  */
->
->         two_pages =3D (void *)
->           (((unsigned long)kernel_end + ~PAGE_MASK) & PAGE_MASK);
-> --
-> 2.56.0
->
+stacktrace.c has failed to build since commit ec2212088c42 ("Disintegrate
+asm/system.h for Alpha") moved START_ADDR from <asm/system.h> to
+<asm/setup.h>, and stackcheck.S failed to assemble and stackkill.S failed
+to link since pre-git commit 374eeee8a8a5 ("Update Alpha UP for
+thread_info and scheduler changes.") [1] because the offset generator
+stopped emitting TASK_SIZE and STACK_SIZE.
 
-Thanks for the update. Built and boot-tested on my three-CPU ES40.
-A vmalloc/fork stress test passed across all three CPUs: 3,300 forked
-processes and 13,200 allocation/check/free cycles, checking mappings
-created before and after fork. No failures or new kernel errors.
+Let's clean up this dead code.
 
-Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
-Tested-by: Magnus Lindholm <linmag7@gmail.com>
+Link: https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git/commit/?id=374eeee8a8a50e12278dfa37021df7b6efe506c3 [1]
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
+---
+ arch/alpha/lib/dbg_stackcheck.S |  28 ---------
+ arch/alpha/lib/dbg_stackkill.S  |  36 -----------
+ arch/alpha/lib/stacktrace.c     | 103 --------------------------------
+ 3 files changed, 167 deletions(-)
+ delete mode 100644 arch/alpha/lib/dbg_stackcheck.S
+ delete mode 100644 arch/alpha/lib/dbg_stackkill.S
+ delete mode 100644 arch/alpha/lib/stacktrace.c
 
-Thanks,
-Magnus
+diff --git a/arch/alpha/lib/dbg_stackcheck.S b/arch/alpha/lib/dbg_stackcheck.S
+deleted file mode 100644
+index b3b6fc94f7f3..000000000000
+--- a/arch/alpha/lib/dbg_stackcheck.S
++++ /dev/null
+@@ -1,28 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-/*
+- * arch/alpha/lib/dbg_stackcheck.S
+- * Contributed by Richard Henderson (rth@tamu.edu)
+- *
+- * Verify that we have not overflowed the stack.  Oops if we have.
+- */
+-
+-#include <asm/asm-offsets.h>
+-
+-	.text
+-	.set noat
+-
+-	.align 3
+-	.globl _mcount
+-	.ent _mcount
+-_mcount:
+-	.frame $30, 0, $28, 0
+-	.prologue 0
+-
+-	lda	$0, TASK_SIZE($8)
+-	cmpult	$30, $0, $0
+-	bne	$0, 1f
+-	ret	($28)
+-1:	stq	$31, -8($31)	# oops me, damn it.
+-	br	1b
+-
+-	.end _mcount
+diff --git a/arch/alpha/lib/dbg_stackkill.S b/arch/alpha/lib/dbg_stackkill.S
+deleted file mode 100644
+index 6d9197e52a42..000000000000
+--- a/arch/alpha/lib/dbg_stackkill.S
++++ /dev/null
+@@ -1,36 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-/*
+- * arch/alpha/lib/dbg_stackkill.S
+- * Contributed by Richard Henderson (rth@cygnus.com)
+- *
+- * Clobber the balance of the kernel stack, hoping to catch
+- * uninitialized local variables in the act.
+- */
+-
+-#include <asm/asm-offsets.h>
+-
+-	.text
+-	.set noat
+-
+-	.align 5
+-	.globl _mcount
+-	.ent _mcount
+-_mcount:
+-	.frame $30, 0, $28, 0
+-	.prologue 0
+-
+-	ldi	$0, 0xdeadbeef
+-	lda	$2, -STACK_SIZE
+-	sll	$0, 32, $1
+-	and	$30, $2, $2
+-	or	$0, $1, $0
+-	lda	$2, TASK_SIZE($2)
+-	cmpult	$2, $30, $1
+-	beq	$1, 2f
+-1:	stq	$0, 0($2)
+-	addq	$2, 8, $2
+-	cmpult	$2, $30, $1
+-	bne	$1, 1b
+-2:	ret	($28)
+-
+-	.end _mcount
+diff --git a/arch/alpha/lib/stacktrace.c b/arch/alpha/lib/stacktrace.c
+deleted file mode 100644
+index 2b1176dd5174..000000000000
+--- a/arch/alpha/lib/stacktrace.c
++++ /dev/null
+@@ -1,103 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
+-#include <linux/kernel.h>
+-
+-typedef unsigned int instr;
+-
+-#define MAJOR_OP	0xfc000000
+-#define LDA_OP		0x20000000
+-#define STQ_OP		0xb4000000
+-#define BR_OP		0xc0000000
+-
+-#define STK_ALLOC_1	0x23de8000 /* lda $30,-X($30) */
+-#define STK_ALLOC_1M	0xffff8000
+-#define STK_ALLOC_2	0x43c0153e /* subq $30,X,$30 */
+-#define STK_ALLOC_2M	0xffe01fff
+-
+-#define MEM_REG		0x03e00000
+-#define MEM_BASE	0x001f0000
+-#define MEM_OFF		0x0000ffff
+-#define MEM_OFF_SIGN	0x00008000
+-#define	BASE_SP		0x001e0000
+-
+-#define STK_ALLOC_MATCH(INSTR)			\
+-  (((INSTR) & STK_ALLOC_1M) == STK_ALLOC_1	\
+-   || ((INSTR) & STK_ALLOC_2M) == STK_ALLOC_2)
+-#define STK_PUSH_MATCH(INSTR) \
+-  (((INSTR) & (MAJOR_OP | MEM_BASE | MEM_OFF_SIGN)) == (STQ_OP | BASE_SP))
+-#define MEM_OP_OFFSET(INSTR) \
+-  (((long)((INSTR) & MEM_OFF) << 48) >> 48)
+-#define MEM_OP_REG(INSTR) \
+-  (((INSTR) & MEM_REG) >> 22)
+-
+-/* Branches, jumps, PAL calls, and illegal opcodes end a basic block. */
+-#define BB_END(INSTR)						\
+-  (((instr)(INSTR) >= BR_OP) | ((instr)(INSTR) < LDA_OP) |	\
+-   ((((instr)(INSTR) ^ 0x60000000) < 0x20000000) &		\
+-    (((instr)(INSTR) & 0x0c000000) != 0)))
+-
+-#define IS_KERNEL_TEXT(PC) ((unsigned long)(PC) > START_ADDR)
+-
+-static char reg_name[][4] = {
+-	"v0 ", "t0 ", "t1 ", "t2 ", "t3 ", "t4 ", "t5 ", "t6 ", "t7 ",
+-	"s0 ", "s1 ", "s2 ", "s3 ", "s4 ", "s5 ", "s6 ", "a0 ", "a1 ",
+-	"a2 ", "a3 ", "a4 ", "a5 ", "t8 ", "t9 ", "t10", "t11", "ra ",
+-	"pv ", "at ", "gp ", "sp ", "0"
+-};
+-
+-
+-static instr *
+-display_stored_regs(instr * pro_pc, unsigned char * sp)
+-{
+-	instr * ret_pc = 0;
+-	int reg;
+-	unsigned long value;
+-
+-	printk("Prologue [<%p>], Frame %p:\n", pro_pc, sp);
+-	while (!BB_END(*pro_pc))
+-		if (STK_PUSH_MATCH(*pro_pc)) {
+-			reg = (*pro_pc & MEM_REG) >> 21;
+-			value = *(unsigned long *)(sp + (*pro_pc & MEM_OFF));
+-			if (reg == 26)
+-				ret_pc = (instr *)value;
+-			printk("\t\t%s / 0x%016lx\n", reg_name[reg], value);
+-		}
+-	return ret_pc;
+-}
+-
+-static instr *
+-seek_prologue(instr * pc)
+-{
+-	while (!STK_ALLOC_MATCH(*pc))
+-		--pc;
+-	while (!BB_END(*(pc - 1)))
+-		--pc;
+-	return pc;
+-}
+-
+-static long
+-stack_increment(instr * prologue_pc)
+-{
+-	while (!STK_ALLOC_MATCH(*prologue_pc))
+-		++prologue_pc;
+-
+-	/* Count the bytes allocated. */
+-	if ((*prologue_pc & STK_ALLOC_1M) == STK_ALLOC_1M)
+-		return -(((long)(*prologue_pc) << 48) >> 48);
+-	else
+-		return (*prologue_pc >> 13) & 0xff;
+-}
+-
+-void
+-stacktrace(void)
+-{
+-	instr * ret_pc;
+-	instr * prologue = (instr *)stacktrace;
+-	unsigned char *sp = (unsigned char *)current_stack_pointer;
+-
+-	printk("\tstack trace:\n");
+-	do {
+-		ret_pc = display_stored_regs(prologue, sp);
+-		sp += stack_increment(prologue);
+-		prologue = seek_prologue(ret_pc);
+-	} while (IS_KERNEL_TEXT(ret_pc));
+-}
+-- 
+2.56.1
+
