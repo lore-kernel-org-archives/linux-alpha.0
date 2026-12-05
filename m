@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796477710;
-	b=1ePx7ne9hMj/8+wGQLTh/BZZ8a0ZgqenFEVhHGfIRXEI2fhT1gfP7x93VyrrgF2BFuHv
-	 0svRx6MjWvdfOa0DQ+vRlcNOhTBbIY7CTUWtAoVPPxraHBF2lAOzjtwIUWWMf6oncNFxD
-	 yKbwswoAdXzHCnKNDFqLzhIpq/Rn7HWlY1THJZbGEVB5FBmecZwyDiJw7OJXoR2vhsRAe
-	 yzjkW30DTszOJK6QZICB4tBIQOh8cWkkcxjjsVZPHxv2v/wBx1oLVrnd9EKg7dg57rZM3
-	 PICgs46jkqHDz3UIoiEVH7jRznzK1StZwrkYpsPczIJ2bM+EBLaP8jhokVlZSrm5YkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796477710;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796503134;
+	b=nXjQGw85IzDZSjm00FXkthWmTWKO5wzTLeGFq2oilthgvyx985j5vOcgh9KRnpsioZEH
+	 0yX1XIGVUosKtVG3kLNDAdfc4ae0XVwo4XWngKow0wUfzDpshN6ntjaFgTT2yqDAO1Dx8
+	 vrc0S90qcTJeV6JkHGaB3jbt8ITwQWPJgGXOkspWHjUqQigkOvUWCM5U8PH7cGYce4Bxs
+	 Ezz7aarZCI0KOtKNESjAovXDCiwEqGtvDKsKMOs3tomWX4nI+EYATpySGx4DtqRy3Zmau
+	 orCy1Z3sdHCwXrSuVDYTMSy0eRF/DrjYuFXnSH6vZ/4G0UpspMeqWp0+K5T6D/5QQzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796503134;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9dLIFxSF9Vudnu2edqw939/mNlRqhdIcMIP1QM5A5pI=;
-	b=dx8M715ko1JHNwF1TOzM2OOSZsisMNthLQAAJMa9RvIgW8PukYjFY+l/3lfqAqGCtNZO
-	 DXx+7rZClsFuphrz/qWzuDpfmjtQV8btZZQMkdpl+FkVvBh2NpcKbWe+MRwyC/Fk/fQj4
-	 fp4BtXJONg5stMMglIci2PZgdyvxnF+qxb/D9vYTDIMPsAMtdQrlbHPpbrudDVJvWedwx
-	 p2MT896jZH3HMqsCzA9SP8tP4pks7DcavPMCp1YTNz8TqzXCn3+8jJjFAOpCLrU47RaOH
-	 VgguYc5cnV2YobtyvP2cvnQT+W3JcrbUd6t4FN8M2QeVdf35D3TJNY2Fz9ojDOyCO4A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=rkcpNlDBaa59+EtFoRMDSeGVHyoIo/e4fsBCWTBMcpY=;
+	b=gYxHdIF9gifWDg4GRAFbzAVBkMdRPWtRfuEUc881h77gk1KKw1UvQCF/1i3LBetPpeSE
+	 OwpXN4iC8eP11qJkMMyV2rotnXoBCUFPmhvX94MuZAyQTl9YLhVijEWk94IiW7vmeHrSS
+	 0sNaZQAjQrBZ+aP/wuPYD3eUzDCf4QsOZoFm/WHO6Ow5z1l8NOs2ufWuTEXZ6rJiQrAN4
+	 mOGYBDZFRng2n5oDMjNgUhE9gSwlEyBl/OLsK8fllXXDgrtMEfd4Yc1p04wWM8fEn5TId
+	 15yS1LbF/jpziScnnia0Wy31NJHwv+2q+CJqioCDxNdV2nkqDZowd/LW9/6cxe566Ng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOr0r9CP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mfZVdeEE;
+	arc=none smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B48606A322
-	for <linux-alpha@vger.kernel.org>; Sat,  5 Dec 2026 13:35:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B48606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4F2606A322
+	for <linux-alpha@vger.kernel.org>; Sat,  5 Dec 2026 20:38:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C4F2606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dOr0r9CP
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5273da69b9so170191566b.0
-        for <linux-alpha@vger.kernel.org>; Sat, 05 Dec 2026 05:35:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796477708; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VJWVry5wZjnOofmMIkdPCvJv7QCFzrkz5J5MqcfpE1Ds9oJvzGFvB7jwnVW+26NkIf
-         2epMDN36kqFAzedbkS1ioZE4/m4fXf5k06txpuNsIHpOsAcbQ2Fap47BNioNCI6m3ElC
-         Nak22Vws+RBGxb3wu2LNgL1WynnkI1pXWiwZwS6MUpzY0yUwN7AyLtpONZ/DSV8eSTDi
-         hCthBEj3P0ppBObFcHO07ty0uzDSeuT9QseTn9UdyaKBHIl+iFyGHXhtGB4QXvycUKgu
-         2K9+0/ogJXXWqgncgpT9s8PjLSxd8vMDbzC08ooMwxXIIs64HUZL9rNPkJ7YxOKbIJB6
-         vChw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9dLIFxSF9Vudnu2edqw939/mNlRqhdIcMIP1QM5A5pI=;
-        fh=GirSJBMxJFOW8omMZfxVTeuukpEEwFHETg7J+OWi/ro=;
-        b=K5yDzAVIjhYka93tOhuL+97ox6Pzny1r0jj6D4AMEPDz0NN3yNARLqZt+Am2o6kYG5
-         mRiQOBgHfvkjZv1YlQrQ4tlQwgSTvbudVchH4kZr29XgAJ9K6B7OtYM2Z+YD6CaV9GW1
-         Ou4arUaGby5lNDzC/0ordfH0MVlKlquEiRlYGJKw+byYq6PUTRsSOQYNmAWYwGJXyN9R
-         Fp6G3E94KS/WuJdCGVhGNWDzwssvju5aXGc6sYDMo1BuWiHwhhk5u70IsC0bP/dNPOb4
-         hfY89VGT3TmpeDLsSOqoQ9IgNNFmjVQMG7w+iJeR9qSkU5ErwpbNDEf94Idybsf0KACp
-         LN7Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mfZVdeEE
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b3402105b9so13832347b3.0
+        for <linux-alpha@vger.kernel.org>; Sat, 05 Dec 2026 12:38:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796477708; x=1797082508; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796503132; x=1797107932; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=9dLIFxSF9Vudnu2edqw939/mNlRqhdIcMIP1QM5A5pI=;
-        b=dOr0r9CPkoG81q5mMIuqSOcRblGiBcxUuzGXChK6krSDq4/z1wmAOCsZGYn4xPyJEK
-         stYZHdm4eHYyIpdWccGYNkD4iwmeEpzL+GnHpG4XgpgeCDDJ+HNA8H13OfxToNX4+E8W
-         7xUhWIguiN8O4Ebz9Z6GzwUNWz6FVtVaQuzOZJzJCYWjuTFYh8W/8zLSbe0NW4Ijl6+7
-         XcZMpipsh70gLeVlINWcUxtPSiNzzW5dJL5WjYWBQlTJrXcFFAU5BqPExk6o8QcFvWwU
-         RG0cawp0uDkZlUPsuynzQRgbidGlg6e4mnYqcbB6FU4rBk/6WBOTU0yuXKmXlAqisBq9
-         W1Sg==
+        bh=rkcpNlDBaa59+EtFoRMDSeGVHyoIo/e4fsBCWTBMcpY=;
+        b=mfZVdeEEYfuxi7vz9BqooBA0g+E4rTTjVoL7ePvT2MYVLFBfgjwCrYcE9qck7a+PpM
+         NoP6BB7kVC6h0LyfoOyZvgMIPzRNfMpcYaNfVKaX5eBjAUMYxQMtVKRqS8Xt8FBNOcuv
+         ZtPwdQ07ZiEUouhWzvFBu6ww1Mz5lzikYdnFLYOy6jYg5PLDxJp07ftDJ93k+m8QexPw
+         zGkn5BYMMy5XeveqMoXncq1Bq9ZXf3zb8jMYffJka5ANwc9+EzIWbJsLYXA9bRMjlNaa
+         +po3J1lC2aaNXxnKxhhqh2tqOBXAO2znPJtjr9MQ3HYsH/DAe69968XRoFCTjL7zQYYF
+         5yGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796477708; x=1797082508;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796503132; x=1797107932;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9dLIFxSF9Vudnu2edqw939/mNlRqhdIcMIP1QM5A5pI=;
-        b=15B/lNPHrMHKQo5iFeboh6CCCIkBN0CC10u0INrDxIXEX/L8RNiHXVLyoMXtwa9xJO
-         SV2f6qsSnPOAPlALC+HmbO2nJlb/WwGpUascWCj8LG74EqECTkWQ9uf/K8xhi+D49igO
-         w9IchiZbFaSlmgWdQqJwixudCN+K2wM/zgK2lByTEQmnCJV69JwrplkKMdVOkTGSDKRT
-         F9/Rybbi6NF0D3y1p/GriWMQAwNG0giiF6R2UumKZYZImlqHXJpVlN3lzT3QIbbOFoOP
-         eeftHV6dlUAfGLG6QLVyXNA8zBMEag+NYVIUswg79MI2XJ8p45CyL8nU6LZeFHblHP2A
-         1d0w==
-X-Forwarded-Encrypted: i=1; AL+hErGjhw3qRpwFeeF66c922KMtjA75aorLMeelJFjONKiqozNUzOUJhhLWGBGBh4ewTeOyPMW1XdL+qJA9Wg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8m+/4Mn1Oc6AJR76JBXPu46exhGsGOnt8xVSfD3GRWdT6/oc5a
-	yze65BA8dA8LiBW0sra1ShzrX028PBVlLQpfR9MqgdD5RLMSwM951aLqjTv926wnBnacWzwyxE3
-	FEHAKPAkI2a0AtgzveweJFnRcVH9Ykq67rbRRdPzfrg==
-X-Gm-Gg: AZFdTZeA1BCBAhPNdjeMk3BuO+0qi1OA7nJB4wB9PrzjLkn+cOXcYh5v/zyM7RUF+Zr
-	RFCqJtSAWl4uF8lXVs+DDQO981ylXcocuawwba+WjetgSJEKb3VdbsgjObuZ+KXftqY2PNIjLZZ
-	1LvVvoPof3WfvECS10LFEQs2vOIHs9TbZvzSmYr+gHTXER14K5DVA/NFO4d5iQwuZobktWutlHk
-	WN7u7q58A6FGg9WPk3dDF5r5EsvYk9YYdV1LL1D3AjYDvy7BUWSIqomOSox37fYRIfT0jrTmiTW
-	topXK6Oe9eE+MPFdmJflzzKPnoFJhB41pskmPEkrWZXPeG6aSiVMHukhmypjI09RDwK7SlSme69
-	5z04FxIJu3FAF7dHL454tpIvGysznWJWOETtJFdMfCkvVvy5aUkC4LQe+dOSrEc+iWc8tZdoI0j
-	049RqYZOkzvGkW79eBO7S1kkcL
-X-Received: by 2002:a17:906:99c4:b0:c50:95a4:d2d9 with SMTP id
- a640c23a62f3a-c5262522241mr307596166b.49.1796477707922; Sat, 05 Dec 2026
- 05:35:07 -0800 (PST)
+        bh=rkcpNlDBaa59+EtFoRMDSeGVHyoIo/e4fsBCWTBMcpY=;
+        b=A/ynrQfTDBEyt00QoUd3O2IuKCt7uW6nPhq2piT6Dz2mvnwld1Y1cVE3x2RaYzRsMG
+         ak/Tb8IbpKeUYhupbQ+1T0N37ypXHsUydLLJZ5fo6ZNPG3j146y99CWdSmvhTchPgWpi
+         1ZR6uc+6mVckzYSC5afZlneNKPnTS5U/nIyszL9JWcdKvjFcdCFMrXT7EK1o0ISBajRq
+         99d+jE4uPybu1Hhj265H+kcDBh5yoYasVKDqyYu/AtYKpiaoft6b+OF2CzGDO3fiT5Jl
+         QIOaAaL34D3GHgk/D+GkDdo6WOgW9N0pouMON9mYYaER7aGgrshomdxdy9Qq784iaSVf
+         qpxg==
+X-Gm-Message-State: AB4q+uFsiW2LpgUnFBGeyQKQafc1oAcrfVmNoorEyEBGfebNDWC90ZSD
+	UTbCUzrUklyXBFYV2OPVyrUJDy/qKJPGmfD5ji1zZH/O6fTnR+ij39JLikRwJr8k
+X-Gm-Gg: AZFdTZeQ4KgETMECSP8xHd7VltFC8pRPL7o3c/DU4519RMN9e864MV2vVAQ2MG66mz6
+	4YUhOiYUKbtkl2Q5hpIFyvbVJGtPJoNvvKR9zHourw5NAfeqlqVXR1BIU/19IKHh61ei0zRei0i
+	IIEpDTUWch6XLhpGUCD+WKADjBVNoasstOQUX7LaOiiRwEtVB/IMjWcBBFMDiGJqWKOOtuhx76x
+	QwesXBhGKeIEpJjRRvuT2EZ2z3SQjuedadvFBA8CXx1i5RWbhQAsZGXeku3mg8Z/ml2S6WY4h40
+	4B9XOsDSPt2axVl+6zeCRWv1nu9bXFDCCpfm6zhN7QwoBJpkOQXevHBiFX0c1cOvicR/AJ2ZOLK
+	vMGsmofFqh5L5YVkOWKfPSaHoLNLLQIJvnb6o0SwtAxXKyJRZTbFCAFZQT0qTd97Hn7n3DUcFyN
+	l/FCjN88UNgkwHPmXTjAy6DSwCGqotKKGeBnwDncw6/BOmuDUkqFiVEo8dZb15YCKJLZ86WZzGi
+	jQxyF6KmFSbI6wAqfxrmBjPSFYKU72Ee0S1oSdeXcVQo565iOPVC1FiteWoTxuhfxxazg9GCxpF
+	1mqfVOM+CQEkL3DR7FoX/s/sTqHfsQuoNukXuaRFvSBi8kQi8ReuO4H1Vras0btYGtEDqWl2UlU
+	ftK2hKRSiy1oNoP+N6DTb+BQuw+6rHl0l9Nlik40at2lEa8KWB92Yv17ZY8FGFI6V/Gf47LZuDJ
+	fOjl2y9xhrw2E00bVpcg==
+X-Received: by 2002:a05:690c:d20:b0:8b4:d2c9:6e31 with SMTP id 00721157ae682-8b660e1214amr20494497b3.109.1796503132148;
+        Sat, 05 Dec 2026 12:38:52 -0800 (PST)
+Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net. [107.220.129.194])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd06396sm2706721d50.11.2026.12.05.12.38.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 12:38:51 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+To: Richard Henderson <richard.henderson@linaro.org>,
+	Magnus Lindholm <linmag7@gmail.com>
+Cc: linux-alpha@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] alpha: Use rpcc when WTINT is configured but not implemented
+Date: Sat,  5 Dec 2026 15:38:48 -0500
+Message-ID: <20261205-alpha-rpcc-smp-v1-1-aae5b79e7bac@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205-alpha-rpcc-smp-v1-0-084c39baee43@gmail.com>
+References: <20261205-alpha-rpcc-smp-v1-0-084c39baee43@gmail.com>
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -105,248 +101,150 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205021159.1048305-1-julianbraha@gmail.com>
-In-Reply-To: <20261205021159.1048305-1-julianbraha@gmail.com>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Sat, 5 Dec 2026 14:34:56 +0100
-X-Gm-Features: Aa3M54qVEEQ7j1KkS_vkVzc_vgV15pTIz3MUpL0PEtMg-RkfpRV937tc8mTtCzQ
-Message-ID: <CA+=Fv5Rfb9Rn_hWKUij9LKMbFd_A3ou-GK2d2ZUb=1A-tyJQ5w@mail.gmail.com>
-Subject: Re: [PATCH] alpha: cleanup obsolete stack debugging code from lib/
-To: Julian Braha <julianbraha@gmail.com>
-Cc: richard.henderson@linaro.org, mattst88@gmail.com, 
-	linux-alpha@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4808; i=mattst88@gmail.com; h=from:subject:message-id; bh=q0Jb8P1J/eEhCIrjakxsf2ouNeIN30Zy56ij6LJB6/0=; b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLJFyhyKF7xxLeJo4DtdeXRKyc2KVQvvhxuaLJ8uqCyx8 MTeXjWXjo8sDGJcDDPFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP EMjQMYqHyOkxaGQWF5emFummFRQ55OWXJJZk5ucV6+UXpOYVpBfopWWmlWRk5BcVpwKN0MtLLTF 1dXQzMjQwsXS0MHOycDQ1cXZ2MnRyc3R0dnUysjQ3MXC2dDRxtTRn4OIUgLlmrT7Df+9Kloe/58 38tfhv8Ydmp1UKE7fOOMaxTUhbQJv910ePcAmGP7y5EtylB0x/vtjYovu8MC0lo+mM/YyZ2oYJJ w/ItiwKZQcA
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp; fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
+Content-Transfer-Encoding: 8bit
 
-Hi Julian,
+With CONFIG_ALPHA_WTINT, which most SMP configurations enable, the
+rpcc clocksource is compiled out: CALL_PAL WTINT may slow or stop the
+cycle counter while the CPU waits for an interrupt. But not every PALcode
+implements WTINT. Where it does not, the call raises an OPCDEC fault
+and do_entIF() patches it into a no-op, so the counter keeps running
+and the kernel is left on the jiffies clocksource for no reason.
 
-On Sat, Dec 5, 2026 at 3:12=E2=80=AFAM Julian Braha <julianbraha@gmail.com>=
- wrote:
->
-> The 3 files stacktrace.c, dbg_stackkill.S, and dbg_stackcheck.S are
-> currently dead code. No Makefile references them, no other C file
-> includes them, and they can't be built manually.
->
-> stacktrace.c has failed to build since commit ec2212088c42 ("Disintegrate
-> asm/system.h for Alpha") moved START_ADDR from <asm/system.h> to
-> <asm/setup.h>, and stackcheck.S failed to assemble and stackkill.S failed
-> to link since pre-git commit 374eeee8a8a5 ("Update Alpha UP for
-> thread_info and scheduler changes.") [1] because the offset generator
-> stopped emitting TASK_SIZE and STACK_SIZE.
->
-> Let's clean up this dead code.
->
-> Link: https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git/co=
-mmit/?id=3D374eeee8a8a50e12278dfa37021df7b6efe506c3 [1]
-> Signed-off-by: Julian Braha <julianbraha@gmail.com>
-> ---
->  arch/alpha/lib/dbg_stackcheck.S |  28 ---------
->  arch/alpha/lib/dbg_stackkill.S  |  36 -----------
->  arch/alpha/lib/stacktrace.c     | 103 --------------------------------
->  3 files changed, 167 deletions(-)
->  delete mode 100644 arch/alpha/lib/dbg_stackcheck.S
->  delete mode 100644 arch/alpha/lib/dbg_stackkill.S
->  delete mode 100644 arch/alpha/lib/stacktrace.c
->
-> diff --git a/arch/alpha/lib/dbg_stackcheck.S b/arch/alpha/lib/dbg_stackch=
-eck.S
-> deleted file mode 100644
-> index b3b6fc94f7f3..000000000000
-> --- a/arch/alpha/lib/dbg_stackcheck.S
-> +++ /dev/null
-> @@ -1,28 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 */
-> -/*
-> - * arch/alpha/lib/dbg_stackcheck.S
-> - * Contributed by Richard Henderson (rth@tamu.edu)
-> - *
-> - * Verify that we have not overflowed the stack.  Oops if we have.
-> - */
-> -
-> -#include <asm/asm-offsets.h>
-> -
-> -       .text
-> -       .set noat
-> -
-> -       .align 3
-> -       .globl _mcount
-> -       .ent _mcount
-> -_mcount:
-> -       .frame $30, 0, $28, 0
-> -       .prologue 0
-> -
-> -       lda     $0, TASK_SIZE($8)
-> -       cmpult  $30, $0, $0
-> -       bne     $0, 1f
-> -       ret     ($28)
-> -1:     stq     $31, -8($31)    # oops me, damn it.
-> -       br      1b
-> -
-> -       .end _mcount
-> diff --git a/arch/alpha/lib/dbg_stackkill.S b/arch/alpha/lib/dbg_stackkil=
-l.S
-> deleted file mode 100644
-> index 6d9197e52a42..000000000000
-> --- a/arch/alpha/lib/dbg_stackkill.S
-> +++ /dev/null
-> @@ -1,36 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 */
-> -/*
-> - * arch/alpha/lib/dbg_stackkill.S
-> - * Contributed by Richard Henderson (rth@cygnus.com)
-> - *
-> - * Clobber the balance of the kernel stack, hoping to catch
-> - * uninitialized local variables in the act.
-> - */
-> -
-> -#include <asm/asm-offsets.h>
-> -
-> -       .text
-> -       .set noat
-> -
-> -       .align 5
-> -       .globl _mcount
-> -       .ent _mcount
-> -_mcount:
-> -       .frame $30, 0, $28, 0
-> -       .prologue 0
-> -
-> -       ldi     $0, 0xdeadbeef
-> -       lda     $2, -STACK_SIZE
-> -       sll     $0, 32, $1
-> -       and     $30, $2, $2
-> -       or      $0, $1, $0
-> -       lda     $2, TASK_SIZE($2)
-> -       cmpult  $2, $30, $1
-> -       beq     $1, 2f
-> -1:     stq     $0, 0($2)
-> -       addq    $2, 8, $2
-> -       cmpult  $2, $30, $1
-> -       bne     $1, 1b
-> -2:     ret     ($28)
-> -
-> -       .end _mcount
-> diff --git a/arch/alpha/lib/stacktrace.c b/arch/alpha/lib/stacktrace.c
-> deleted file mode 100644
-> index 2b1176dd5174..000000000000
-> --- a/arch/alpha/lib/stacktrace.c
-> +++ /dev/null
-> @@ -1,103 +0,0 @@
-> -// SPDX-License-Identifier: GPL-2.0
-> -#include <linux/kernel.h>
-> -
-> -typedef unsigned int instr;
-> -
-> -#define MAJOR_OP       0xfc000000
-> -#define LDA_OP         0x20000000
-> -#define STQ_OP         0xb4000000
-> -#define BR_OP          0xc0000000
-> -
-> -#define STK_ALLOC_1    0x23de8000 /* lda $30,-X($30) */
-> -#define STK_ALLOC_1M   0xffff8000
-> -#define STK_ALLOC_2    0x43c0153e /* subq $30,X,$30 */
-> -#define STK_ALLOC_2M   0xffe01fff
-> -
-> -#define MEM_REG                0x03e00000
-> -#define MEM_BASE       0x001f0000
-> -#define MEM_OFF                0x0000ffff
-> -#define MEM_OFF_SIGN   0x00008000
-> -#define        BASE_SP         0x001e0000
-> -
-> -#define STK_ALLOC_MATCH(INSTR)                 \
-> -  (((INSTR) & STK_ALLOC_1M) =3D=3D STK_ALLOC_1     \
-> -   || ((INSTR) & STK_ALLOC_2M) =3D=3D STK_ALLOC_2)
-> -#define STK_PUSH_MATCH(INSTR) \
-> -  (((INSTR) & (MAJOR_OP | MEM_BASE | MEM_OFF_SIGN)) =3D=3D (STQ_OP | BAS=
-E_SP))
-> -#define MEM_OP_OFFSET(INSTR) \
-> -  (((long)((INSTR) & MEM_OFF) << 48) >> 48)
-> -#define MEM_OP_REG(INSTR) \
-> -  (((INSTR) & MEM_REG) >> 22)
-> -
-> -/* Branches, jumps, PAL calls, and illegal opcodes end a basic block. */
-> -#define BB_END(INSTR)                                          \
-> -  (((instr)(INSTR) >=3D BR_OP) | ((instr)(INSTR) < LDA_OP) |     \
-> -   ((((instr)(INSTR) ^ 0x60000000) < 0x20000000) &             \
-> -    (((instr)(INSTR) & 0x0c000000) !=3D 0)))
-> -
-> -#define IS_KERNEL_TEXT(PC) ((unsigned long)(PC) > START_ADDR)
-> -
-> -static char reg_name[][4] =3D {
-> -       "v0 ", "t0 ", "t1 ", "t2 ", "t3 ", "t4 ", "t5 ", "t6 ", "t7 ",
-> -       "s0 ", "s1 ", "s2 ", "s3 ", "s4 ", "s5 ", "s6 ", "a0 ", "a1 ",
-> -       "a2 ", "a3 ", "a4 ", "a5 ", "t8 ", "t9 ", "t10", "t11", "ra ",
-> -       "pv ", "at ", "gp ", "sp ", "0"
-> -};
-> -
-> -
-> -static instr *
-> -display_stored_regs(instr * pro_pc, unsigned char * sp)
-> -{
-> -       instr * ret_pc =3D 0;
-> -       int reg;
-> -       unsigned long value;
-> -
-> -       printk("Prologue [<%p>], Frame %p:\n", pro_pc, sp);
-> -       while (!BB_END(*pro_pc))
-> -               if (STK_PUSH_MATCH(*pro_pc)) {
-> -                       reg =3D (*pro_pc & MEM_REG) >> 21;
-> -                       value =3D *(unsigned long *)(sp + (*pro_pc & MEM_=
-OFF));
-> -                       if (reg =3D=3D 26)
-> -                               ret_pc =3D (instr *)value;
-> -                       printk("\t\t%s / 0x%016lx\n", reg_name[reg], valu=
-e);
-> -               }
-> -       return ret_pc;
-> -}
-> -
-> -static instr *
-> -seek_prologue(instr * pc)
-> -{
-> -       while (!STK_ALLOC_MATCH(*pc))
-> -               --pc;
-> -       while (!BB_END(*(pc - 1)))
-> -               --pc;
-> -       return pc;
-> -}
-> -
-> -static long
-> -stack_increment(instr * prologue_pc)
-> -{
-> -       while (!STK_ALLOC_MATCH(*prologue_pc))
-> -               ++prologue_pc;
-> -
-> -       /* Count the bytes allocated. */
-> -       if ((*prologue_pc & STK_ALLOC_1M) =3D=3D STK_ALLOC_1M)
-> -               return -(((long)(*prologue_pc) << 48) >> 48);
-> -       else
-> -               return (*prologue_pc >> 13) & 0xff;
-> -}
-> -
-> -void
-> -stacktrace(void)
-> -{
-> -       instr * ret_pc;
-> -       instr * prologue =3D (instr *)stacktrace;
-> -       unsigned char *sp =3D (unsigned char *)current_stack_pointer;
-> -
-> -       printk("\tstack trace:\n");
-> -       do {
-> -               ret_pc =3D display_stored_regs(prologue, sp);
-> -               sp +=3D stack_increment(prologue);
-> -               prologue =3D seek_prologue(ret_pc);
-> -       } while (IS_KERNEL_TEXT(ret_pc));
-> -}
-> --
-> 2.56.1
->
+The Tru64 PALcode in the Marvel (ES47, GS1280) firmware is one of
+these: its WTINT entry is the same stub as its unassigned CALL_PAL
+functions, and on an ES47 the call traps.
 
-I checked this against my for-next. None of the three files is built,
-and the active Alpha stack trace code lives in arch/alpha/kernel/.
-Nice cleanup, thanks!
+Always build the rpcc clocksource and record in do_entIF() that WTINT
+had to be emulated. Register the clocksource from a device_initcall()
+instead of time_init(), which runs with interrupts disabled, and before
+that call WTINT once with interrupts enabled: where it is implemented
+it returns at the next interrupt, and where it is not, the emulation
+says so.
 
-One small nit in the changelog: the filenames in the second paragraph
-are dbg_stackcheck.S and dbg_stackkill.S.
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+---
+ arch/alpha/kernel/proto.h |  1 +
+ arch/alpha/kernel/time.c  | 40 ++++++++++++++++++++++++++++++++--------
+ arch/alpha/kernel/traps.c |  4 ++++
+ 3 files changed, 37 insertions(+), 8 deletions(-)
 
-Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
+diff --git a/arch/alpha/kernel/proto.h b/arch/alpha/kernel/proto.h
+index 7ece3b635e27..0226aa8281f0 100644
+--- a/arch/alpha/kernel/proto.h
++++ b/arch/alpha/kernel/proto.h
+@@ -190,6 +190,7 @@ extern void do_entDbg(struct pt_regs *);
+ struct allregs;
+ extern void do_entUna(void *, unsigned long, unsigned long, struct allregs *);
+ extern void do_entUnaUser(void __user *, unsigned long, unsigned long, struct pt_regs *);
++extern bool alpha_wtint_missing;
+ 
+ /* irq_alpha.c */
+ extern void notrace lockdep_on_restore(unsigned long ps, unsigned long ip);
+diff --git a/arch/alpha/kernel/time.c b/arch/alpha/kernel/time.c
+index 4d01c392ab14..7a5aa0ce5ac5 100644
+--- a/arch/alpha/kernel/time.c
++++ b/arch/alpha/kernel/time.c
+@@ -246,7 +246,6 @@ common_init_rtc(void)
+ }
+ 
+ 
+-#ifndef CONFIG_ALPHA_WTINT
+ /*
+  * The RPCC as a clocksource primitive.
+  *
+@@ -258,7 +257,7 @@ common_init_rtc(void)
+  *
+  * When using the WTINT PALcall, the RPCC may shift to a lower frequency,
+  * or stop altogether, while waiting for the interrupt.  Therefore we cannot
+- * use this method when WTINT is in use.
++ * use this method when the PALcode implements WTINT.
+  */
+ 
+ static u64 read_rpcc(struct clocksource *cs)
+@@ -273,7 +272,8 @@ static struct clocksource clocksource_rpcc = {
+ 	.mask                   = CLOCKSOURCE_MASK(32),
+ 	.flags                  = CLOCK_SOURCE_IS_CONTINUOUS
+ };
+-#endif /* ALPHA_WTINT */
++
++static unsigned long rpcc_freq __initdata;
+ 
+ 
+ /* Validate a computed cycle counter result against the known bounds for
+@@ -434,17 +434,41 @@ time_init(void)
+ 		       "and unable to estimate a proper value!\n");
+ 	}
+ 
+-	/* See above for restrictions on using clocksource_rpcc.  */
+-#ifndef CONFIG_ALPHA_WTINT
+-	if (hwrpb->nr_processors == 1)
+-		clocksource_register_hz(&clocksource_rpcc, cycle_freq);
+-#endif
++	/* Registered by init_rpcc_clocksource().  */
++	rpcc_freq = cycle_freq;
+ 
+ 	/* Startup the timer source. */
+ 	alpha_mv.init_rtc();
+ 	init_rtc_clockevent();
+ }
+ 
++/*
++ * Registered from an initcall rather than time_init(), which runs with
++ * interrupts disabled, too early to probe for WTINT.
++ */
++static int __init init_rpcc_clocksource(void)
++{
++	/* QEMU uses qemu_cs; time_init() leaves rpcc_freq unset.  */
++	if (alpha_using_qemu)
++		return 0;
++
++	/* See above for restrictions on using clocksource_rpcc.  */
++	if (hwrpb->nr_processors != 1)
++		return 0;
++
++	if (IS_ENABLED(CONFIG_ALPHA_WTINT)) {
++		/* Returns at the next interrupt, or traps if unimplemented. */
++		wtint(0);
++		if (!alpha_wtint_missing)
++			return 0;
++	}
++
++	clocksource_register_hz(&clocksource_rpcc, rpcc_freq);
++
++	return 0;
++}
++device_initcall(init_rpcc_clocksource);
++
+ /* Initialize the clock_event_device for secondary cpus.  */
+ #ifdef CONFIG_SMP
+ void __init
+diff --git a/arch/alpha/kernel/traps.c b/arch/alpha/kernel/traps.c
+index db6277b3bed0..b335928c8314 100644
+--- a/arch/alpha/kernel/traps.c
++++ b/arch/alpha/kernel/traps.c
+@@ -196,6 +196,9 @@ do_entArith(unsigned long summary, unsigned long write_mask,
+ 	send_sig_fault_trapno(SIGFPE, si_code, (void __user *) regs->pc, 0, current);
+ }
+ 
++/* Set once do_entIF() has had to emulate CALL_PAL WTINT. */
++bool alpha_wtint_missing;
++
+ asmlinkage void
+ do_entIF(unsigned long type, struct pt_regs *regs)
+ {
+@@ -234,6 +237,7 @@ do_entIF(unsigned long type, struct pt_regs *regs)
+ 				*pinsn = 0x47e01400; /* mov 0,$0 */
+ 				imb();
+ 				regs->r0 = 0;
++				alpha_wtint_missing = true;
+ 				return;
+ 			}
+ 		}
+
+-- 
+2.56.1
+
