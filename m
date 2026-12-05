@@ -1,95 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796436725;
-	b=DsnyZH954ilmwUs62+n2wB+wK9E/hDblkD6QxCYedWHShTXk0IrlN77NGfyVJ9JqcZmJ
-	 Y6k8dP/ljXLaeHIj9qnqYXSWfXKDJrjOvJk7vy5aF60YkjGsliw/BwC3HSOgM7CqPOMw/
-	 8DqvdIWiTMItgBq46ohn4SeqTIBoLOt7g6W+uiyC924mCX6T+oSw07+hibV+U0tkMDqJ+
-	 l3UbvCVa/Pvtiv/1h14HCN8buPSFI1yqB0Pf2Bd7m5WMoNITRlpmC6JZ23RO8qstoC1mo
-	 Ug514cnoklgUC+K60+C5xkmjmNZAXAFHRdpoIetENvzBPqlo3404E/96AADvEtrxvPw==
+	t=1796448788;
+	b=VtHEhTT6OrgPy3OtfS4bLjdzkm0hf4hKG9O73Nceel2gnT1cbPSQk8kxeHkQIEa5a6bv
+	 CT+n1r2hHbchOsL2xXiTnCLjYYv6sA8ZI3o86xBz+PIDmv7bjceQff78LgJjsU1FmHqpg
+	 PU+EiU+5ZrXDmtRRQPqeSic32bgtzmd9CgG5+9f/zdiAx2fJ+h/RCLfxaE4Jx425a9Mmo
+	 4M7zPxlX2mrRyQo5Lk6rs33OJlpxbcsmg3AllsUv4MfcwSnvmS6MaElNTCHNM1GkMgjBQ
+	 UchML3dBymYU+mxsqEnNXSCvilhbDyOkahxPehnqLcARl0apmgN6lqYVbyGzOBis6jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796436725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796448788;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MHax5o4TeJvatw1XpVvjNUaMUx9ngViQIaAYUAqc+vo=;
-	b=2ZDQNy67QRX3N5eNiJibQ7SNEZOf7yzyG641GMO/fLyYGnLQ5pEoPL0oS6eRgPtMviu3
-	 UeOFa1MmSqp0dPyBYy+u6iC4Hnk1UC/3pZbaw4E7RwpxLG/nEidzp43EGf4kRaOeYcPph
-	 RsUXc4QHsHIRVY8ahJ3DFVOSjzbZtfeT2uWO1ad0N65+yWD/G7TyJghZBhcZ3VxWFVdhM
-	 KoEHS12SJ9qijUcZg2dQxTIczxwBmfpCwhZAUA72uSpITrfXebaeAsKL1Ure7dGNLVwn4
-	 fM261HvgmoPx+ROh0L1opUxLjYO4AW2rbLp92S0n2s0LBaNzIXDum1gy35cOrIk2m/w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=y5yhg1whqnvGp+RsIHxuJmqRmHYht4FvMiUdpn+YTbE=;
+	b=DXpPKv8NrAY/IjVbpMD7l9dIag4+BVcEYp8+IhwLMeCgyDqqXH6EO1zYpWLT77GEWwfL
+	 U3eAsO2zlVYwmnpTkK5+1q0VmZjabkxEEpZ9cvbxhWy0W94D0gf1exiauzETETYxpS6C5
+	 F8toPoej/Yf5917PSkPyhA78lfecPYYXsmJqoaP4+HLygg4ooMA0ussBBEDgH4dDrr99c
+	 VZ8IS2K9VIDc+c3mDBOlWLUlsxoWHgkI2svifpe5witFwlnEZ9Cw37D/GLWXeDCz2m9Ok
+	 LTDxI3GiCU0tMj5GQZau1qIZQb8I1uu8L/jb7/WUEmn+Tctr13/51dRfDEm1wauPbSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q1xDse6M;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8fvGhN5;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAB1606A32C
-	for <linux-alpha@vger.kernel.org>; Sat,  5 Dec 2026 02:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAB1606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A4E606A322
+	for <linux-alpha@vger.kernel.org>; Sat,  5 Dec 2026 05:33:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A4E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q1xDse6M
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so1321435f8f.0
-        for <linux-alpha@vger.kernel.org>; Fri, 04 Dec 2026 18:12:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8fvGhN5
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4d5e645d1so9358897b3.1
+        for <linux-alpha@vger.kernel.org>; Fri, 04 Dec 2026 21:33:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796436723; x=1797041523; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MHax5o4TeJvatw1XpVvjNUaMUx9ngViQIaAYUAqc+vo=;
-        b=Q1xDse6MIo+zke1UP3dFBwMGfyQaIK5RampAyiWehYCozGwubI0LKzA9/f/oeK4Fk1
-         gZv37e7H3+xpfbpAsh+sae/8rj4iXViA3tNvpCiegaXQ+qFY6DcZciM1rGeHd+SCCqvn
-         VCDBZejgLLonxxzqOHsV6KiHoCFiaDj6vZReMTl/GKSVrv+T33rJtQ8oySd1/yLRzqf1
-         RCqzx7MWrITN6o+A8/iBo50jcik2NyPIQwB5fDKOPfxhs1JO3Z4ETJTfuEfBNgQ3SJIc
-         amx5F4XJ9GvXKvSYB2vPN1joNXfSUw0ud0XXGErqovRJtHcTfqRuHWwUqQvIIej928bI
-         BAYw==
+        d=gmail.com; s=20260707; t=1796448787; x=1797053587; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=y5yhg1whqnvGp+RsIHxuJmqRmHYht4FvMiUdpn+YTbE=;
+        b=E8fvGhN5eEoTuvRIKBaQYa8RaJxa1iJZoBGmJQx82jsWzARteegwZ1PXWwCEJWEsNb
+         AFB+XsqB+7/3EdhO5yT5/2Fak58x0W8Z1tgCh6n4ToQXj1Ig4joWNMg3pblPqM5Dn6mN
+         dvG2ENYmmwXa0/RKJif7wqKo/j2YysKzLk8m9nDU8kbVQDuDjM5QHg3wvZLX9Aq1g54D
+         fE8KBBmZSv/0s0awHa2m1vFp6D9UU1PuneQ1LgpfpT2rEyGWjYoPpim9JbAGP8fw513m
+         TfhqKczL5D0E2J8sybUV6ofdBKcsO+l0nmlRp8JtjHh4aLO1LisW0xhE8ugiMEHMkvFq
+         fqTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796436723; x=1797041523;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MHax5o4TeJvatw1XpVvjNUaMUx9ngViQIaAYUAqc+vo=;
-        b=F03UXHMFVa1YdVlnA7LnxZs8lN76fm9wSnMYa7YhjpUkylKA9In6uvtTc1hbQE7OAO
-         I2dRfJauzlZRBNLD7NtmKFdJIdwuYiTAfKEGcXHFxmXbQoqQzVo8eEoAvqdQSBVZixnD
-         maLi+Vx2W/pcEYRWJGMR0jHFZvXtwA0qFAm6ZuXkOXWzMTgEUMc7topXnHil2GStK3aI
-         otbvd4Jik5HUouKHParfa1r0zNzALlXZj5J+BVyKG6xwpFimWkJDjemKUBPppa3NCIe7
-         B3JsNYvQAWx2woHDYeP7LTl5kd8Ck33u7gaz0WXYhWvdL6xVnoJVajwUR7WnKkhskhpy
-         THjw==
-X-Gm-Message-State: AB4q+uF/yEwQU0LbkojhpZFPvBFWiMDquqBfNevARbj1p5lojvlePSII
-	Dz1BoTM6/zEk6qexthsJRH/yXGuQsaVCuYybcszyb8vdnxFgbWPIgjUV
-X-Gm-Gg: AZFdTZd1mQdZVH+opYpzkoOyfaWQXrCkvVRR3JqtgYA5P0sDF07Omvqga+fXhv1ASl7
-	uMGdXcQQB0+sWPiXMrcIX4YbQ81EgO5c7DgyHgr4mcOoMXWFnI7BQU15gE7ZH3CGuLfboDOErnP
-	t9V1yCdsVLdBTNIUtTvAkHHmKCOzUq2kFdfFi1CP5zLAysLYtKWD+4W6fYjMeDmpmkAKsD+EyYr
-	Nktd3JW4ZP1nQ0nQadCKySYkR999HGZWARyECqBokNjIyvYblGc9lO8Mx4FzKKW6xSRCMgN8J9L
-	1RwGHpR5w9Ef124xzt02g7i6DM2UWQCm/jBGBK4gPCR3KJ9ygwp7v9k51BkLI8aAFsP21IiVpCT
-	ZCa/FzBk7xO0QOWgmNwYMqwdLorCTckHS80/vK9iZaSC8Mg1yfpSxr/WnY27mbiCoPIfWkM/WHv
-	fdn31gJE0F0fnOWljJapZxACOZmPFR9rndr2ocEPCYnblNgHolJI1zBaTrs1B3bTS+0X357SY9F
-	lc98yiKiQWJo7Jt4+DUcA7noXh0gRSE9FJ+efUG/X7NylGRRzQENSQF2tnAQv7P3c/KEuBN2g5e
-	tKsBSCb1NzA6bvXe76SkyKebnR3Fpb67rSfr3NnCMaxay3uG6z5Df7EMZ3VIwvzk7Qhix+agrI8
-	kYw4zXvSXjJz1hpI=
-X-Received: by 2002:a5d:6f13:0:b0:490:a3e7:8af3 with SMTP id ffacd0b85a97d-4d1ea1d5fc3mr6827799f8f.35.1796436722861;
-        Fri, 04 Dec 2026 18:12:02 -0800 (PST)
-Received: from nixos-office (bl22-190-205.dsl.telepac.pt. [2.83.190.205])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8aadsm8458831f8f.18.2026.12.04.18.12.01
+        d=1e100.net; s=20260707; t=1796448787; x=1797053587;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=y5yhg1whqnvGp+RsIHxuJmqRmHYht4FvMiUdpn+YTbE=;
+        b=AQZ5djgT1kcQIrB98N3ilUR3PGxoqRZmR3v/jGFTctXbpUxj6ssSKs5M8d3E+1VsK0
+         qSiZ42yvdLeawB1Z2KWQTeIk8kAqDN4Eh/bp7qfoKlP1X8Yj+YjCPlibkuiTm/Edv7WW
+         PV3miWa8xggsgYr6k59+nxLbX2wTbgYd+Jn8ofVs1s8xAvzSITtiWdJbEDjVXBKegX4Y
+         Uw0L8rj0rnDQCu28TBOH/5UfyFXO8ClY79qZhjMhsW8odPmeP5fu5WScPwZblH2mPrxd
+         UzX8+dCRxVVNZXOjjPRiZBw2tCxsUjSVa8vyyaHBNoN9QA1NJBaOH17LY0qwgMnR7seN
+         r6jQ==
+X-Gm-Message-State: AB4q+uH1HRqvqubuiTZLXxPkBiboFk/EvNJ932QM+XVVrPdKrJT77/GI
+	7Nfhyg6k0NK1TbCzw83igZfN5pmiMPXV/+oKKf4yJNlIzLHVnE2X2s+/
+X-Gm-Gg: AZFdTZedRvTHjLwQf14MY7DpWkM9pWqRAkvAHAtInSNp+RNrkA9dnLhwYAtNcFIAc9u
+	/M7bioBL1Egy0olq+kNrSLKijOiwRvNqp7810SvenQ281uZa+ag3wW6FvcF0hQJ5y4sdPC9PPP7
+	ulQGQNB87iN/a1AqOypHs42qYNVWnwwF2UP3A6WlIYaQ3If2wwc09rBiggvIdlIVQXtf2T2onA7
+	kPnHw4NQYGngkz3OsNCHoD//rH5u5Ub1rdsPEdMHHhys5WfiyPDvjWeKO1hqdYJxZCDdAGJmeB+
+	JuGdrhy/qTc3qQ5XMjZTmrXPPEsQXLz5ej+efShwLPWeZpwY9FdbVO95FryO5wIxQF2JxeH1xJg
+	KCxQH1/MNdb71856PyZguhCe1y9+9xoG2ilRNeOiY4FKpDZva8u7/6k54hIw2scwcDzfdYwPD+3
+	QcwlG4bCKK8ytUtRbct2V6XLioSfY3PRI0mXZkXowKWb98PiNdbEgcOS8kyq9GgwA9tJiFiCYWx
+	zmGljbwf24q/PTZQRJ9lcFc2OjIf68K/fzLvM/IYt2hnPUzuaNeb0NuGjZ1LBiOaE5XpXx5GVr/
+	Jgn7Hl2Ifoi/bLzpV+EFN7HVbEMNBZJukPzv/Ift0vn1ZcMsNnXN3ac40P9KJnW50cP2yU/fpPk
+	ScfoTUu37sQzK3M//54nBWKJJjjhQ713zLJxcR3sNtxaKyJt4zztDWZCWVSaae0bDdQ7xjGt0dd
+	uKm5Ln8wM1JHFrIBeneQ==
+X-Received: by 2002:a05:690c:3010:b0:8b3:b358:f9fb with SMTP id 00721157ae682-8b66066fac8mr17301577b3.25.1796448786769;
+        Fri, 04 Dec 2026 21:33:06 -0800 (PST)
+Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net. [107.220.129.194])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660e10477sm18935807b3.43.2026.12.04.21.33.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 18:12:02 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-From: Julian Braha <julianbraha@gmail.com>
-To: richard.henderson@linaro.org,
-	mattst88@gmail.com,
-	linmag7@gmail.com
-Cc: linux-alpha@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH] alpha: cleanup obsolete stack debugging code from lib/
-Date: Sat,  5 Dec 2026 02:11:59 +0000
-Message-ID: <20261205021159.1048305-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Fri, 04 Dec 2026 21:33:06 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH 0/2] alpha: Use rpcc as the clocksource on SMP and without
+ WTINT
+Date: Sat, 05 Dec 2026 00:33:04 -0500
+Message-Id: <20261205-alpha-rpcc-smp-v1-0-084c39baee43@gmail.com>
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -99,217 +94,76 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB0wg1rsVcRFmox1Sqsho0UQ7
+ 27U5Vv8v4FyFFZ4ZhtE/ovKNCaYPAM32PHNKD4ZqKDaUFGi/YbBYgzOof4CVg013pfGk31AikL
+ kXtZr2Ha3dXl92M3nBfb9AEPfdcxyAAAA
+X-Change-ID: 20261204-alpha-rpcc-smp-5929dd41d2a7
+To: Richard Henderson <richard.henderson@linaro.org>, 
+ Magnus Lindholm <linmag7@gmail.com>
+Cc: linux-alpha@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Matt Turner <mattst88@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2093; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=jNf9SeMCsdzsuONU5X1lT+ulhembkKNP36keBDbW1Rs=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLKFFwme2/rxaJ7Auuh7Cvxpd4xOrn7On3ih8v1r8c85s
+ RUfdqcnd3xkYRDjYpgppsgSt16RZVbbjqU+p6V/wcxhZQIZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
+ hkCGjlE8RE6PQSOzuLg0tUg3raDIIS+/JLEkMz+vWC+/IDWvIL1ALy0zrSQjI7+oOBVohF5eaom
+ pq6ObkaGBiaWjhZmThaOpibOzk6GTm6Ojs6uTkaW5iYGzpaOJq6U5AxenAMw1ay4xMnTmvC5S2/
+ Nuzoxv3ht/mybPk2eIjNTT8ClzfMonn+PQ85mR4dnqbxXtUx9W7Px996PEGab1yTvNzn86lXWhW
+ FfzzeaHDowA
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-The 3 files stacktrace.c, dbg_stackkill.S, and dbg_stackcheck.S are
-currently dead code. No Makefile references them, no other C file
-includes them, and they can't be built manually.
+Alpha registers the rpcc clocksource only on uniprocessor machines and
+only without CONFIG_ALPHA_WTINT, which most SMP configurations enable.
+Every SMP machine other than QEMU therefore runs on the jiffies
+clocksource.
 
-stacktrace.c has failed to build since commit ec2212088c42 ("Disintegrate
-asm/system.h for Alpha") moved START_ADDR from <asm/system.h> to
-<asm/setup.h>, and stackcheck.S failed to assemble and stackkill.S failed
-to link since pre-git commit 374eeee8a8a5 ("Update Alpha UP for
-thread_info and scheduler changes.") [1] because the offset generator
-stopped emitting TASK_SIZE and STACK_SIZE.
+Patch 1 makes the WTINT restriction a runtime decision. Not all PALcode
+implements WTINT; where it does not, do_entIF() already turns the call
+into a no-op, so the counter never stops and rpcc is safe to use. The
+Marvel firmware's Tru64 PALcode is one of these.
 
-Let's clean up this dead code.
+Patch 2 lifts the uniprocessor restriction by measuring a per-CPU offset
+between the CPUs' cycle counters, as proposed for parisc's cr16 [1].
+Firmware zeroes each counter separately when the CPU starts and only
+PALcode can write it, so the counters cannot be aligned directly.
 
-Link: https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git/commit/?id=374eeee8a8a50e12278dfa37021df7b6efe506c3 [1]
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Tested on an ES47 (Marvel) with two 1.3 GHz EV7s, CONFIG_ALPHA_WTINT=y:
+
+  rpcc: CPU1 offset 607373602 cycles (reference CPU0, round trip 963 cycles)
+  clocksource: Switched to clocksource rpcc
+
+Two threads pinned to different CPUs, passing CLOCK_MONOTONIC readings
+back and forth, saw no backward step in 3 million round trips, both
+right after boot and after 21 minutes.
+
+A draft that remeasured the offsets every minute saw them move by at
+most 275 cycles over 20 minutes, with no trend, so the series measures
+only once, at boot.
+
+If the parisc patch lands too, the measurement could move into common
+code; I'm happy to do that as a follow-up.
+
+[1] https://patch.msgid.link/20261204-parisc-cr16-smp-v2-1-1e37fc62aae2@gmail.com
+
 ---
- arch/alpha/lib/dbg_stackcheck.S |  28 ---------
- arch/alpha/lib/dbg_stackkill.S  |  36 -----------
- arch/alpha/lib/stacktrace.c     | 103 --------------------------------
- 3 files changed, 167 deletions(-)
- delete mode 100644 arch/alpha/lib/dbg_stackcheck.S
- delete mode 100644 arch/alpha/lib/dbg_stackkill.S
- delete mode 100644 arch/alpha/lib/stacktrace.c
+Matt Turner (2):
+      alpha: Use rpcc when WTINT is configured but not implemented
+      alpha: Synchronize rpcc across CPUs on SMP
 
-diff --git a/arch/alpha/lib/dbg_stackcheck.S b/arch/alpha/lib/dbg_stackcheck.S
-deleted file mode 100644
-index b3b6fc94f7f3..000000000000
---- a/arch/alpha/lib/dbg_stackcheck.S
-+++ /dev/null
-@@ -1,28 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * arch/alpha/lib/dbg_stackcheck.S
-- * Contributed by Richard Henderson (rth@tamu.edu)
-- *
-- * Verify that we have not overflowed the stack.  Oops if we have.
-- */
--
--#include <asm/asm-offsets.h>
--
--	.text
--	.set noat
--
--	.align 3
--	.globl _mcount
--	.ent _mcount
--_mcount:
--	.frame $30, 0, $28, 0
--	.prologue 0
--
--	lda	$0, TASK_SIZE($8)
--	cmpult	$30, $0, $0
--	bne	$0, 1f
--	ret	($28)
--1:	stq	$31, -8($31)	# oops me, damn it.
--	br	1b
--
--	.end _mcount
-diff --git a/arch/alpha/lib/dbg_stackkill.S b/arch/alpha/lib/dbg_stackkill.S
-deleted file mode 100644
-index 6d9197e52a42..000000000000
---- a/arch/alpha/lib/dbg_stackkill.S
-+++ /dev/null
-@@ -1,36 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * arch/alpha/lib/dbg_stackkill.S
-- * Contributed by Richard Henderson (rth@cygnus.com)
-- *
-- * Clobber the balance of the kernel stack, hoping to catch
-- * uninitialized local variables in the act.
-- */
--
--#include <asm/asm-offsets.h>
--
--	.text
--	.set noat
--
--	.align 5
--	.globl _mcount
--	.ent _mcount
--_mcount:
--	.frame $30, 0, $28, 0
--	.prologue 0
--
--	ldi	$0, 0xdeadbeef
--	lda	$2, -STACK_SIZE
--	sll	$0, 32, $1
--	and	$30, $2, $2
--	or	$0, $1, $0
--	lda	$2, TASK_SIZE($2)
--	cmpult	$2, $30, $1
--	beq	$1, 2f
--1:	stq	$0, 0($2)
--	addq	$2, 8, $2
--	cmpult	$2, $30, $1
--	bne	$1, 1b
--2:	ret	($28)
--
--	.end _mcount
-diff --git a/arch/alpha/lib/stacktrace.c b/arch/alpha/lib/stacktrace.c
-deleted file mode 100644
-index 2b1176dd5174..000000000000
---- a/arch/alpha/lib/stacktrace.c
-+++ /dev/null
-@@ -1,103 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--#include <linux/kernel.h>
--
--typedef unsigned int instr;
--
--#define MAJOR_OP	0xfc000000
--#define LDA_OP		0x20000000
--#define STQ_OP		0xb4000000
--#define BR_OP		0xc0000000
--
--#define STK_ALLOC_1	0x23de8000 /* lda $30,-X($30) */
--#define STK_ALLOC_1M	0xffff8000
--#define STK_ALLOC_2	0x43c0153e /* subq $30,X,$30 */
--#define STK_ALLOC_2M	0xffe01fff
--
--#define MEM_REG		0x03e00000
--#define MEM_BASE	0x001f0000
--#define MEM_OFF		0x0000ffff
--#define MEM_OFF_SIGN	0x00008000
--#define	BASE_SP		0x001e0000
--
--#define STK_ALLOC_MATCH(INSTR)			\
--  (((INSTR) & STK_ALLOC_1M) == STK_ALLOC_1	\
--   || ((INSTR) & STK_ALLOC_2M) == STK_ALLOC_2)
--#define STK_PUSH_MATCH(INSTR) \
--  (((INSTR) & (MAJOR_OP | MEM_BASE | MEM_OFF_SIGN)) == (STQ_OP | BASE_SP))
--#define MEM_OP_OFFSET(INSTR) \
--  (((long)((INSTR) & MEM_OFF) << 48) >> 48)
--#define MEM_OP_REG(INSTR) \
--  (((INSTR) & MEM_REG) >> 22)
--
--/* Branches, jumps, PAL calls, and illegal opcodes end a basic block. */
--#define BB_END(INSTR)						\
--  (((instr)(INSTR) >= BR_OP) | ((instr)(INSTR) < LDA_OP) |	\
--   ((((instr)(INSTR) ^ 0x60000000) < 0x20000000) &		\
--    (((instr)(INSTR) & 0x0c000000) != 0)))
--
--#define IS_KERNEL_TEXT(PC) ((unsigned long)(PC) > START_ADDR)
--
--static char reg_name[][4] = {
--	"v0 ", "t0 ", "t1 ", "t2 ", "t3 ", "t4 ", "t5 ", "t6 ", "t7 ",
--	"s0 ", "s1 ", "s2 ", "s3 ", "s4 ", "s5 ", "s6 ", "a0 ", "a1 ",
--	"a2 ", "a3 ", "a4 ", "a5 ", "t8 ", "t9 ", "t10", "t11", "ra ",
--	"pv ", "at ", "gp ", "sp ", "0"
--};
--
--
--static instr *
--display_stored_regs(instr * pro_pc, unsigned char * sp)
--{
--	instr * ret_pc = 0;
--	int reg;
--	unsigned long value;
--
--	printk("Prologue [<%p>], Frame %p:\n", pro_pc, sp);
--	while (!BB_END(*pro_pc))
--		if (STK_PUSH_MATCH(*pro_pc)) {
--			reg = (*pro_pc & MEM_REG) >> 21;
--			value = *(unsigned long *)(sp + (*pro_pc & MEM_OFF));
--			if (reg == 26)
--				ret_pc = (instr *)value;
--			printk("\t\t%s / 0x%016lx\n", reg_name[reg], value);
--		}
--	return ret_pc;
--}
--
--static instr *
--seek_prologue(instr * pc)
--{
--	while (!STK_ALLOC_MATCH(*pc))
--		--pc;
--	while (!BB_END(*(pc - 1)))
--		--pc;
--	return pc;
--}
--
--static long
--stack_increment(instr * prologue_pc)
--{
--	while (!STK_ALLOC_MATCH(*prologue_pc))
--		++prologue_pc;
--
--	/* Count the bytes allocated. */
--	if ((*prologue_pc & STK_ALLOC_1M) == STK_ALLOC_1M)
--		return -(((long)(*prologue_pc) << 48) >> 48);
--	else
--		return (*prologue_pc >> 13) & 0xff;
--}
--
--void
--stacktrace(void)
--{
--	instr * ret_pc;
--	instr * prologue = (instr *)stacktrace;
--	unsigned char *sp = (unsigned char *)current_stack_pointer;
--
--	printk("\tstack trace:\n");
--	do {
--		ret_pc = display_stored_regs(prologue, sp);
--		sp += stack_increment(prologue);
--		prologue = seek_prologue(ret_pc);
--	} while (IS_KERNEL_TEXT(ret_pc));
--}
--- 
-2.56.1
+ arch/alpha/include/asm/hwrpb.h |   1 +
+ arch/alpha/kernel/proto.h      |   1 +
+ arch/alpha/kernel/time.c       | 235 ++++++++++++++++++++++++++++++++++++++---
+ arch/alpha/kernel/traps.c      |   4 +
+ 4 files changed, 227 insertions(+), 14 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261204-alpha-rpcc-smp-5929dd41d2a7
+
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
 
