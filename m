@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657019;
-	b=sBVaZkMDtotGIHK9UMkXYlHkhc65OC37iz/CwzhCeqHoH+zD/mwUn+oe1LPjg78Go+So
-	 e+lSHCRGUH5gg0Bj63opviVcEeH4on85r8ibOdsdl4s/jF4Pb6RO3kGm9MJFuz7UB0POm
-	 hYQl2wp4nu0AbpJBojOH2IOqz6Zy+BH4BqRLycwNscl+ful0FnggrbKiBQWBpsaBoqGBl
-	 RTI9RadcAG890u4cPQNZSfjFt5K1AafuYBRT77Pa0Q5WOD767VVE7UHWPe5d7RFmA+DSP
-	 RvEJW+esnOSsfo3oWGuUBka4uSKl36mWvrAAzyzth0VspNIFR/3FhDDsvPG1c+db0hw==
+	t=1796663496;
+	b=HXeWlaMxjWFV1SGsrM7q5XHYpiVdpgAUH2T3OKgUvIxBd6mWFF5GIR+FqKgXVOkZaJYn
+	 QnjUJWtSCDg7N+AkrdQC9DJC0zZgAdUB76g2waHmmte2HM3Gx1LTPW1m7bJONmgNoHPIT
+	 0Ddy7nqBQqp1nKfC7Enc4CiNMax+r80WIUxUDpv4W9aF0pFiMCZeQgOvyikOUNBjbi08Y
+	 QluvXnT5KSSiRFIx6CNWIgN4FTHwGdte8V8n6rbGfm353EPnZYnU5nYJ58r/LTitzJ1Qh
+	 o0AmMdD/rms7l8AKzeBWTjB83qSSVLrSx3LtMlbT1kJ8yvgjh7UnJDMAUNjkyhP7dOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657019;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=O9lQIUbj5/mfbF32lHIk1CeA+s1aqfIhZlt4pvjmHkI=;
-	b=Fppe/nYvI4iIEG/tViBDkD5L34QT2xjpKY/S+n+XNDFmvV0LlgyLM7bRizIFpQijR3lW
-	 1J+MY7k3i8y7hDcAa1gexwBPCdXGW9lMKJCXqRIkd3isS4p73gxVAYWjHbxjkeWRWellX
-	 66T6iWlR94ZR5Uwl7XTAdkUu+h9y9DYl4CEXLMxEwhGH8hMFi2t5HJVPPZuwx2adlb+wj
-	 8tMKkphWGbxGHncElTN8YXsKNuZnkU0RSpPHLlxDeg/PCvSiZgOgfsq0GbhCpQOXiF63+
-	 fD3zIYpfvBVsSsI/q2SgAawChDPj+jAP2RAC4S4z2N8anqtmYCfgcMfQQKq3x/dkiPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663496;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=Xp+qYVKFuTKAIvUEJZSeuvqmGOh8x1ibwdqRhkRAEmw=;
+	b=SQWl/lVm9O/BVxz7vHKE9HbU+Kqa8G9eYwxffbukv6SOUan5LI6CUhuqEji97yFXwSOV
+	 cBftdvvI1TZR+F1wUqcj8/3KX+yt3Geb3E2uqfS97QIGmFmkLI1pdOheINQzCVId59hkU
+	 9qxIza4280moU2XigUfW8y5zjpuSHasRaOwlek6EHYSM2V0Dhl2f+pK8ee7dzSRjJgZFn
+	 Zrf+MWG3k5f1Fvolbps863LUyVA1QV8btKe50ZqgJohi/kHHCiZTN5Aj04zTZUFG7I0Rf
+	 9NDOGECYc7xVz+9R5HmefPXYSyZ/N4PSm0oRU+zRr7EzJGWay/kCaQKpMSskhCowdTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vLwlQQUV;
-	arc=none smtp.remote-ip=103.168.172.141
-Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PSDy7OvM;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCBD606A33D;
-	Mon,  7 Dec 2026 15:23:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CCBD606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6B2606A326;
+	Mon,  7 Dec 2026 17:11:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6B2606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vLwlQQUV
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id DF2E11380100;
-	Mon,  7 Dec 2026 10:23:37 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:23:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796657017; x=
-	1796660617; bh=O9lQIUbj5/mfbF32lHIk1CeA+s1aqfIhZlt4pvjmHkI=; b=v
-	LwlQQUVITUZUJ+bZj5nkxyRTvBy53spRl47rKoEljg8ZnNJCCoeW8hXmYupQJZiY
-	iIUDxzRMwjlY+dqcjR65NowYIm/LIvkkFp58wVBa1yulDEmL11QXsyJfULZSc84i
-	+SeutIsEN6QHRaRQr9rAwjOpGFJDOpE0YK73owVsFYRSINWGl7+Wdsz+GwfBdpy+
-	t10sfRvcgg+udsGioKBHcey0LyYwIGYyNO9DW6n9U0JvYCYTDeVX21Sbfu1nXaq2
-	eUQwPb7G4htQKYEz1uj0feElr6jDYAfI88LvQ6Srr7w+Q71NolSRny7rgj+MAvQf
-	U1Swb+bC/tWwfUWrAtcjQ==
-X-ME-Sender: <xms:eM8Wa5Z1BPDRocQm1DZ0Tr0p9-HnSrdvntqFduiXhOIOZMPKQtPvnA>
-    <xme:eM8Wa7OoYYkzfks_mqDD02Dd0zu9rb_yvn3tAE4DS78QvphfMQLoI-WSnVLDWYX_0
-    sJxCZ0fvfQK28rUa9afZdFx5YPtzbrRYMNxTLwtzLu2PmifYKFL0wiw>
-X-ME-Proxy-Cause: dmFkZTEJ9sA/+AOPqoVcVnCBLvAj0s3h0lD7VdMMSTto7Nn//BumFC0/S2rhOhYUwgMXtf
-    o/BMctty/kEt/HlI1Hn2dbwifvC14vjFGYdvXraUVomeR+zYrydr0d5l1iBCDT1ySv4Z0w
-    PUFe96oa2Hqx3soV6pjxaUiBndE4V1CuYy/Y4kdeqcbOc+BWNkpRyZNuPI5wmgmuoSVkSa
-    Xq5ZB+qZK3TW0R9Px/y8zRGZcTQ4plKJ5n0/0gHwPISZuQ8v1QrOfNCuo2dzxnvSX/ZZE5
-    ueu+ccYCt/dXpsJ+yTeJ5B862YvRuJGmPxAwpCW6sdAKQXyp2lNN1WmZjtAcblxe1fEkLs
-    UpIsxSIMvZ5INtlRvkFU9hSY3vIj+yivPur4hkhVxZWSvtgzHRN5RYzmp6DHzXWigciwcf
-    il+dTq6MGrLHfaOGZxElcCNSvmlZN2MJyJtUF3KZKnQCASc4wKB1rgoRjgOmyAvvRMXO9t
-    DRltVp9fwZO6N/yCdaqjLz+zIPyvyA/eu2RHRu8KYNaZroJCFLJY9sUG7JB3pWHSBAsoI0
-    rQF6asRC1wWUax+6IDzjENTjg/Ij8q8YZGQTyv7gBmtVkLPsus522vBaDh1/SeCjJUHCqp
-    3DplzDMMRCnZfg8JkpqufVX4fWDYdgnMZL27qkukzGM+orcFCieChhhS67yA
-X-ME-Proxy: <xmx:ec8Wa4JPi8Mz29cgy-YUH7y4M75CVutfY9r6IVN230FG0bu2eUH6Hg>
-    <xmx:ec8Wa6uGS6YDPZynIMm1TFKJYkFtAlypg6PmSZuPhaspZFDyiQiLKA>
-    <xmx:ec8Wa8XN558g3d6nSp7ZNiZ73Hyp-OYwKxp37IG_F6mAMyg8bBbRHw>
-    <xmx:ec8Wa1hQuu3Aujm_ssdmudY-uA5Fx-Iftwz3VhXn2IcxPk1DvFFE8g>
-    <xmx:ec8Waymzs7-Wjt4srxxfDzz6zED1FrmLtDsFP85CqV3oH35yZjvMJaEO>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 913B8F8009C; Mon,  7 Dec 2026 10:23:36 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PSDy7OvM
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207171132euoutp029658dd8994a2d59799d5d54b30f2fb41~vB_1xoWM22966529665euoutp02D;
+	Mon,  7 Dec 2026 17:11:32 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207171132euoutp029658dd8994a2d59799d5d54b30f2fb41~vB_1xoWM22966529665euoutp02D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796663492;
+	bh=Xp+qYVKFuTKAIvUEJZSeuvqmGOh8x1ibwdqRhkRAEmw=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=PSDy7OvMKOpWU8Hntr+sHh+tN3P4jMUgeHU0DTBzza06y4QKnZwXmbQaenu7l6YXe
+	 hLK/VB21LjOAU9E18iFwxiRlRY0OesA9TW8H+6QV8r0MjtsF33rMRCjHVpIqI7+64L
+	 ssEeQRETEdWKcsie8i1vXLRSzsU6cvw4SBXfz9p0=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261207171132eucas1p2540548ffe3ef7f71beca56bfd2781ed8~vB_1ekfBu3020630206eucas1p2Q;
+	Mon,  7 Dec 2026 17:11:32 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261207171130eusmtip2d8ae82f6f6f97cbeaf2852f9edcc85ed~vB_zoa7jL1885318853eusmtip2j;
+	Mon,  7 Dec 2026 17:11:30 +0000 (GMT)
+Message-ID: <db05d3a3-1452-4dd7-9f49-1f5a144a2f80@samsung.com>
+Date: Mon, 7 Dec 2026 18:11:30 +0100
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -83,38 +64,68 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AGa_ltzesZ8Z
-Date: Mon, 07 Dec 2026 16:23:16 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Thorsten Blum" <blum@kernel.org>
-Cc: linux-alpha@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
- linux-arch@vger.kernel.org,
- "Richard Henderson" <richard.henderson@linaro.org>,
- "Matt Turner" <mattst88@gmail.com>, "Magnus Lindholm" <linmag7@gmail.com>,
- "Arnd Bergmann" <arnd@arndb.de>
-Message-Id: <0b841195-69d1-4a11-a1bf-311f95b53edc@app.fastmail.com>
-In-Reply-To: <20261205122309.104396-11-blum@kernel.org>
-References: <20261205122309.104396-7-blum@kernel.org>
- <20261205122309.104396-11-blum@kernel.org>
-Subject: Re: [PATCH 4/5] m68k/serial: Use shared legacy UART I/O port constants
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level
+ 9
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
+	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
+	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
+	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
+	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
+	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
+	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
+	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
+	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axYIOrW13VTnj8D3@google.com>
 Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261207171132eucas1p2540548ffe3ef7f71beca56bfd2781ed8
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+	<CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
+	<20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+	<axDTLreo7yRoRPrp@google.com>
+	<2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
+	<axYIOrW13VTnj8D3@google.com>
 
-On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
-> Replace the hard-coded port addresses in SERIAL_PORT_DFNS with
-> PORT_TTYS*. Drop the redundant ttyS comments and align the columns.
->
-> Signed-off-by: Thorsten Blum <blum@kernel.org>
 
-Acked-by: Geert Uytterhoeven <geert@linux-m68k.org>
 
-Gr{oetje,eeting}s,
+On 12/7/26 02:14, Sergey Senozhatsky wrote:
+> Hello Michal,
+> 
+> On (26/12/03 15:25), Michal Wilczynski wrote:
+> [..]
+>> Or I can drop the patch and pass the levels through unchanged.
+> 
+> Let's do that?
+> 
 
-                                                Geert
+Sure, v4 will drop it
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
