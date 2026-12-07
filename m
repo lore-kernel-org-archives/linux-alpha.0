@@ -1,101 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796599664;
-	b=m0ORKU0tgXV3uja5+J7+qiu/Y6bP0pkUiALhYufMbZB9bdHp1rOXUfguAzJO3CnmXH7Z
-	 SW8gOrVECSx5EggHxeSVjIXyp8yD0CPg8PpG7ZuXIFifNztq5UmnUQJVP12HRtJjT/0u8
-	 DBdQuNW7aByDByDJT08ncyEHUu8GSYMcUIvojM/6d4u7qQTz3kMETA+B6VZmxWFQH9Hkv
-	 VGgy4TJ1ormdGPq0mCp9QuFrvB5aIhrvfGNYZeZ4YUWA5G3fiMfQxDN90OHoBIeV0Y5/g
-	 Ilp0wvcMZBk3iiAzDF95xb7Rq/JrUFiQN8zUBWaVzt7iRj3RHMd46ltbIdhh4vZZSlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599664;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796606067;
+	b=grrtiZcK3L2Z1RgdsQSqYsnrA4BDILUhPX+u523E4U4Uml3Wfm2TeNXefPYjPlWg8Exi
+	 tvz0ICJO5zP/Sav6cqOZcq50s+/GVbMhGTpUHJBpDo7Scdogvisr1R7mN2PrlvW6yyyDp
+	 uBbu+qEWkyvZ65FhePeibSqQFfF98NDJBkasfqhMrF2rbXAN5LFT5wkDqnIM0MXPJmeG6
+	 OZB8sKzYcfYTniqN7vKgpXaLil6owLwJSXFTNq3X+Fqq7ejGeORd6+Li+nwmrpgYKH3yK
+	 W0jYINUis2LPUJtAFaaAo3VHYEeicRv1queQzJ4GMK7T6+uLYigIMW5kFSrOXptAUsA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606067;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QI75W9uhOdHS4Rp19+mNWYCAZZGA10XXPwjfDpcohfY=;
-	b=vxT0tcuVzQHWaC/EpNw1X5fcwapdMvElcLX4IhTpj9mkKsEiLPdvI61OiGrweX7jcirT
-	 ODw73Vxcmm9tZfvD3UQemP5/oPny27PG9icHJvzXkJMIquaJX5g0ST48M+a5YM12vgB5L
-	 S3rsQx3huki+PV7linLE3LEM6Q0nTw2ThQa2GXowH71trJ4W0qiMPl4xs3vM4KbFFLS4n
-	 KH7ivxR4ptCPcMDlkKXIlV84cuQkYH1CtfKnlD6RbkHXpPRaQUz8Ttchg4y9HNPhwJpXb
-	 kLaFpJmJ0XqCvwHXWTVPqB2dFC1F9ZQMEXmCgRLFzK1eTdCkmrIEo5NSbK6ZOutRp1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVxlEtGl;
-	arc=fail smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+	b=pNXwHdxAMlUR5g+cNzVa9EcvlZnZ/owoMSVf4F/2Wb+M+FnGjfsn8kD/LZvpCJ+QV3Xa
+	 g2FEMwvR5EYnKXD6Ho3DY67THTSNaliEnHwppE5JKqXwOO04FHz5pyYJctyzAn8v0cewN
+	 qjV7EujPXN6PNzaHya9odd9r4eOaAvToJJ1pWXf2JYPKl5nZ5Q82/mkgAM2yyIv0U+/a9
+	 U8uOjL8iDDGzTcy9aKQkXXO1Ge9wxqadVE3dEAe2AtE9oWSRr8VspUL1IOTIdpt+XE/pH
+	 bsBVW8HF6EAGbO3jQYdA0S2TUmLMYhOBZAwlswW1onrmzddifqMBy1YDKijOhRDBhDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="QuBUKe/e";
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD47606A31F
-	for <linux-alpha@vger.kernel.org>; Sun,  6 Dec 2026 23:27:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD47606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C36606A334
+	for <linux-alpha@vger.kernel.org>; Mon,  7 Dec 2026 01:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C36606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nVxlEtGl
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c54840de9ddso197107566b.1
-        for <linux-alpha@vger.kernel.org>; Sun, 06 Dec 2026 15:27:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796599662; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gJImdHvPD0VLsrG2TTKlFWsVc4p12jyYjcJHUT9isYMZ7Y7lMp04M01oOGyjK1F5Oj
-         Dd9mZls/sLppknk+EWpJLT6KVr5mM4VLS88RwNsntJXkEDgcl+BMurppirHrGHkuAXSt
-         UdX23MtDjzk5LQ99for+0XqBeiUqLRRg1R9hPRGaVISoZxt1w3bPt2v0xEcQdBS+XauQ
-         HAVnHUFhbcPQ9pjzNTmvtu2S/TD9vBOCcIfRNxKEbOCcsqlY3dUk3tUzLr946l5NgLbU
-         bgILRelfsZHyduVvwm6RRjwqC4xIarZ7ZcwIYFB34G22ycLG9DHiyPVACQnFL05g9nCJ
-         iDnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=QI75W9uhOdHS4Rp19+mNWYCAZZGA10XXPwjfDpcohfY=;
-        fh=Y8KSLrjBcwOx0EJYXzLKUHm9gdMZTT3DgSY3d7YVt9U=;
-        b=MnkZ7ecAStFRlvm0O28ANVmfrPaikJnjCds76yq9W68sxXWQaG5Fs4UHWMj+6o0g07
-         DQmpc/u15XMgaVh4uLnWFcvgtDiHa10eyoSz8kbGAYZk3vtH2N5PUwhDRKoEMyGGe8Ut
-         EdlOb+LNJzNAfpGlN2poLh7H/OxgSeysvlSDhBNvqjjTZ/PmbTBFpndPrbHQKswT15ua
-         Cz2nm29R8x/4Fn2OgnaHF+ESMlXYG3zhBd9EM/teybmPG8zneaGREJfYqg8cg/wL83aY
-         Euy7C0Yj0yWmT/CTEKUpWvReEOFtNApohd9pNLl3JLHgGzcbcIM+pXelUkcd5BHOlT75
-         68/g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QuBUKe/e
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so2892723c88.0
+        for <linux-alpha@vger.kernel.org>; Sun, 06 Dec 2026 17:14:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796599662; x=1797204462; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=chromium.org; s=google; t=1796606066; x=1797210866; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=QI75W9uhOdHS4Rp19+mNWYCAZZGA10XXPwjfDpcohfY=;
-        b=nVxlEtGlgJm2bNnhgFM6w3htkkTH89Tl53qWRio4ljQ3cHGGXJwUottXVCvsMXZGjl
-         +ar/ocpDnLMr4pHZ4WcHyxWqAqejjg7UGVFBniuyiAGodX057yzOWrSJkJDhxREB8+uT
-         HaUEM70byC3W0x1c3tvBUqpzatrVHktcBRKWtW/qVr1WXb5Ny3kfQpUVFvE4Zoa0Mvgk
-         KDMFOoeFC9qPv2VrzaOG9ZvH+K2VFdSon09gjm/1TfMIFX7Qnje2Pe8D+nL/KkrmjBQr
-         SZyZZACipmDcmLDILkThhHtJdb8rLvUlcl8DBzjUWGs50mRM3AUj/Kf+UMbJS2noCNAy
-         1dPA==
+        bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+        b=QuBUKe/eXrTIEL472se0+2cMsTawVl7QwWVb55VUBPONvlJ7CX1HBYFsWQ+AIh3hf4
+         J6z+qtK/e1WV/8ATkpE7GRAFyfrqMC24OtlLep5iqiXNKbrcHBCmrPc5E1ByOnwz4KG2
+         9ylC7iThCOcN2157tzXGLtAQSnmvy/1oUUXXY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796599662; x=1797204462;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796606066; x=1797210866;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QI75W9uhOdHS4Rp19+mNWYCAZZGA10XXPwjfDpcohfY=;
-        b=SiBHI5WOnZeEFdaEYOy0bPyJ8LK+tArWfAPBMEnfkvOOpzYymSDs/QpNcRgcCt5whx
-         ZsKXLre8ozZRpSQPUw+lwgvjNPf7+uk01duLp/6Bq0d8XCIRknYK5TXbKU8bAGDUoKoW
-         XEOvTsQDStBS5MR+93Ghzy1oNK3LhLxwtPPR41ArlTzwv72CaygBHKbPpclO8R1fJHXq
-         EVHoaPCwfMlNNG0mQ8uwObz11s0/N44LX7xCICzLhd2DaCYuIDyTbauR/WpdPepr3uZQ
-         /370NaUUzTSkoHJLn+yptZrh6RUAq4tqfoducPVYoJwfAjdpu9s5p3D8qs8WfC2JWO0Y
-         hW1g==
-X-Forwarded-Encrypted: i=1; AL+hErFofvEMBKrqbSisDbKPY+we52kp6XT+Gi5NBkxDgDTM4jW1+Vx2ucTRObBCef2HpY3WT/ZaG25mucVZDw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lYzOHDqgTKdV0lzJt7GGELeKbkL6csCO+8JxwxlkiHYsCYB2Z
-	ZbWj9HzM4Mxpo1rIJn4W59zFSQshqfGuKS1qW/ksy+u5yd+bDi4t8fePlXUpjdZhS9xR7Hyp++O
-	iecT9yInnRaZ6ynDB6aNRE8G/Y/xdVik=
-X-Gm-Gg: AZFdTZc6H7kU4J/X54S3gbgc5k4aymYS42qTsIxyuHX+tmc7/EJoA5SoFrYYiIp5vHy
-	Qnwcsdf5HHVw4LWt8OYY5grnNQcoqBRJVmXtl/l71NVrWcfB75ip5oz6cCXYYJAROAaxDN+uIFY
-	jBKxLLz7Sp+8FWAIhKEbJdjkLAolENrmXF2Vmrhw6X0DgqO+jQfIygC/7UrZOT9mrBUk1ld8fGl
-	zo2kc/QtInEjL+Apst01bPWZ7r8j4j8u13VT4+v+1c2XJAKWXHXk4omSnYWPpTw7MX/76Qwl4Rr
-	DZIR5iGmscff7xAZqzhyfzpQCegp2BrzG9RBC2FPJEejMHa3z7vtcLBu+BKi8p6lnGCR8SaJq5C
-	qWSCzquhCtbQFEgm3sGW4VVIylof6mIkdRwAWCqfUG2P0OnDZUQemG8aUgi0WMB5qllCC8tCyej
-	GWi0hCFNI/ZI2URWdBHaVS2GhkIfRh3L5rOdTHiiR1q36z
-X-Received: by 2002:a17:907:3f10:b0:c55:5121:cc31 with SMTP id
- a640c23a62f3a-c555121d5a2mr142165666b.13.1796599661835; Sun, 06 Dec 2026
- 15:27:41 -0800 (PST)
+        bh=QRizB0GGpp9Bx4KJbOm7dn8EBtH4wQpSqgs7RN00NlM=;
+        b=gvE7qsgwxR/QL/h9goys7SAHmfM2OrUzBVCylvZmvNI92R9znBjkFH8WL5e1yxcctz
+         o3EkkeRibjJMh0en+PnuLaXU7xLvNbZofNXD0LwVNOKeHOv7iYd5bA4jjg/eW+CvXADH
+         /E01yuco7H9gZ0iewLodKpq79bRuKgUaSo5PI54L/tj6Nj9KwumhalfXZGFfC8K0LGdl
+         wEysCwT1QX+Y6ugn5DjSPofqDMbNUpXEv8sg2Tib8kY8uy80yLsLt40BvWE9yK5Oi7aZ
+         TQMCn8HuqKKCdgnlhnWcD2VnYTlnS8PoFKVdhIKpS4WrsXWLeQkmeWys5jz6j7Dg9vmL
+         hdjQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2JsXGQHUaUIb5c7XnPAEL/nmSoHOgH6RlM1OztfGRmxA//rojAP5u0YBy7fDScOhr5sSl1fr1P9VqOA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEA6SbVkngn95E5dAVj/EzInedz2SYklNs9cmvBURzjdZziRMBv
+	b/ApKOPCcb8/vWPYgy3Zu8y+mz4CWHsIkxP4zwsg01mfewGRDeI96aM8vt3XlER7CQ==
+X-Gm-Gg: AZFdTZcyOMyl5qgdoqdJp+mDeRfQdXVWbJtRQEt3ug+xm3KJTzDMjwTGMEmrZdt/k87
+	Kn9rdmtOVUBGjOhNs4uJebltn77k0DDgb5q0Ed2qx5gmF3qNkUAOr8l1ImJiJQHxFc62aUz5myP
+	2E+Zd3Y+s0BN0aGFilhRoWea8eiDdBAV8zAFXwZR32J7sAnsggWvG11K7PS8xJp9Wwx++DzW26J
+	AVm10jAXmfa2ij6i0rpRK+aavD7wJ84m4i+kqq/Wl9esP2H7lQVL1et3GZul3ckUaMfED+9CGqi
+	sy07Rv2aVIWk4w3FU2yx7+wH4xLOYKjrBAq7kIbzren6GRSQE04gG13PrnMMXePmTiDnv63GGVz
+	5Jti8Ejm1RBkWJ6Us4JgT/RxoHVo3D9um9HIHGEJaGUU6j3zBuTuaDMILOQyqRchTnQSRsihXGk
+	fmN8hSrFv9fm949Bm6x2Q15PrOIC8Yd17f/90SxnS5p5lYN5uwmg9VQV8bAdJgl0E/H8Vz2avpl
+	352B0xcP74EY50JV15sVU2JJt4NCjx6HyKd8MMdNBB/X98v9gmEc9SlDbT0asqSqYMaVoohqRcc
+	1DAwutgmmbh7hpZw3ykBPLFlldM5OHMe9uRj8waq1tUL8Zos6z+jeE197xtwFDUWLgQ0xS0wqYy
+	MysnqppiOBaBuLw==
+X-Received: by 2002:a05:7301:a05:b0:387:46bb:75f6 with SMTP id 5a478bee46e88-38752129223mr9035367eec.25.1796606066300;
+        Sun, 06 Dec 2026 17:14:26 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm55257609eec.10.2026.12.06.17.14.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 17:14:25 -0800 (PST)
+Date: Mon, 7 Dec 2026 10:14:16 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Richard Henderson <richard.henderson@linaro.org>, Matt Turner <mattst88@gmail.com>, 
+	Magnus Lindholm <linmag7@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Minchan Kim <minchan@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	linux-parisc@vger.kernel.org, linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
+	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level 9
+Message-ID: <axYIOrW13VTnj8D3@google.com>
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+ <axDTLreo7yRoRPrp@google.com>
+ <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -105,314 +119,14 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205122309.104396-7-blum@kernel.org> <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
-In-Reply-To: <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Mon, 7 Dec 2026 00:27:30 +0100
-X-Gm-Features: Aa3M54r6b7EL1WRAQ_F5NfZgIgvb9FUeFdsns05eG2fx43zRrsCnzZC69082FhQ
-Message-ID: <CA+=Fv5RN-LnnAbR74dHLc+htqiM37RnhV6Qsfp8cZW08Cb4YsQ@mail.gmail.com>
-Subject: Re: [PATCH 0/5] serial: Share legacy UART I/O port constants
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Thorsten Blum <blum@kernel.org>, Richard Henderson <richard.henderson@linaro.org>, 
-	Matt Turner <mattst88@gmail.com>, Geert Uytterhoeven <geert@linux-m68k.org>, linux-alpha@vger.kernel.org, 
-	linux-m68k@lists.linux-m68k.org, Linux-Arch <linux-arch@vger.kernel.org>, 
-	linux-serial@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
 
-Hi Arnd,
+Hello Michal,
 
-On Sun, Dec 6, 2026 at 10:21=E2=80=AFPM Arnd Bergmann <arnd@arndb.de> wrote=
-:
->
-> On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
-> > The legacy UART I/O port addresses are hard-coded in many places,
-> > including architecture code and serial drivers.
-> >
-> > Define PORT_TTYS0 through PORT_TTYS3 in <asm-generic/serial.h> and star=
-t
-> > by using them in Alpha and m68k code.
-> >
-> > No functional change.
-> >
-> > Thorsten Blum (5):
-> >   asm-generic: serial: Define legacy UART I/O port addresses
-> >   alpha/serial: Use shared legacy UART I/O port constants
-> >   alpha: Use shared legacy UART I/O port constants
-> >   m68k/serial: Use shared legacy UART I/O port constants
-> >   m68k: q40: Use shared legacy UART I/O port constants
->
-> I have looked at this a while ago and I think we should remove the
-> macro entirely. Here is my old patch, please have a look to see
-> if this one makes sense to you. This may need to be refreshed
-> to account for other changes in the 8250 driver.
->
->     Arnd
->
-> From 41e8b4759a2c5dc47eb241532d97d67c713eb165 Mon Sep 17 00:00:00 2001
-> From: Arnd Bergmann <arnd@arndb.de>
-> Date: Tue, 26 Nov 2024 16:48:58 +0100
-> Subject: [PATCH] 8250: move SERIAL_PORT_DFNS into 8250_platform.c
->
-> There are currently three definitions of SERIAL_PORT_DFNS, and they
-> are all identical, aside from whitespace changes. The only user is
-> in drivers/tty/serial/8250/8250_platform.c.
->
-> Simplify this a little by moving the definitions into the place
-> where they are used, and use a Kconfig dependency to enable that
-> in place of the complex macros.
->
-> As Maciej Rozycki points out, the same code would be useful on any
-> ISA based machine, so instead of enabling this for 'M68K && ISA',
-> using all ISA machines is more complete, as this also includes
-> EISA based parisc and mips machines.
->
-> CONFIG_SERIAL_8250_DETECT_IRQ has no effect with that option and
-> can be hidden from users when SERIAL_8250_LEGACY is disabled or
-> unavailable.
->
-> Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
-> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
->
-> diff --git a/arch/alpha/include/asm/serial.h b/arch/alpha/include/asm/ser=
-ial.h
-> deleted file mode 100644
-> index 7fa754cab5df..000000000000
-> --- a/arch/alpha/include/asm/serial.h
-> +++ /dev/null
-> @@ -1,23 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 */
-> -#ifndef _ASM_ALPHA_SERIAL_H
-> -#define _ASM_ALPHA_SERIAL_H
-> -
-> -#include <asm-generic/serial.h>
-> -
-> -/* Standard COM flags (except for COM4, because of the 8514 problem) */
-> -#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
-> -#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST | UPF_AUTO_IRQ)
-> -#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF | UPF_AUTO_IRQ)
-> -#else
-> -#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST)
-> -#define STD_COM4_FLAGS UPF_BOOT_AUTOCONF
-> -#endif
-> -
-> -#define SERIAL_PORT_DFNS                       \
-> -       /* UART CLK   PORT IRQ     FLAGS        */                      \
-> -       { 0, BASE_BAUD, 0x3F8, 4, STD_COM_FLAGS },      /* ttyS0 */     \
-> -       { 0, BASE_BAUD, 0x2F8, 3, STD_COM_FLAGS },      /* ttyS1 */     \
-> -       { 0, BASE_BAUD, 0x3E8, 4, STD_COM_FLAGS },      /* ttyS2 */     \
-> -       { 0, BASE_BAUD, 0x2E8, 3, STD_COM4_FLAGS },     /* ttyS3 */
-> -
-> -#endif /* _ASM_ALPHA_SERIAL_H */
-> diff --git a/arch/m68k/include/asm/serial.h b/arch/m68k/include/asm/seria=
-l.h
-> deleted file mode 100644
-> index 866ef25a74a2..000000000000
-> --- a/arch/m68k/include/asm/serial.h
-> +++ /dev/null
-> @@ -1,25 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 */
-> -#ifndef _ASM_M68K_SERIAL_H
-> -#define _ASM_M68K_SERIAL_H
-> -
-> -#include <asm-generic/serial.h>
-> -
-> -/* Standard COM flags (except for COM4, because of the 8514 problem) */
-> -#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
-> -#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST | UPF_AUTO_IRQ)
-> -#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF | UPF_AUTO_IRQ)
-> -#else
-> -#define STD_COM_FLAGS (UPF_BOOT_AUTOCONF | UPF_SKIP_TEST)
-> -#define STD_COM4_FLAGS UPF_BOOT_AUTOCONF
-> -#endif
-> -
-> -#ifdef CONFIG_ISA
-> -#define SERIAL_PORT_DFNS                       \
-> -       /* UART CLK   PORT IRQ     FLAGS        */                      \
-> -       { 0, BASE_BAUD, 0x3F8, 4, STD_COM_FLAGS },      /* ttyS0 */     \
-> -       { 0, BASE_BAUD, 0x2F8, 3, STD_COM_FLAGS },      /* ttyS1 */     \
-> -       { 0, BASE_BAUD, 0x3E8, 4, STD_COM_FLAGS },      /* ttyS2 */     \
-> -       { 0, BASE_BAUD, 0x2E8, 3, STD_COM4_FLAGS },     /* ttyS3 */
-> -#endif
-> -
-> -#endif /* _ASM_M68K_SERIAL_H */
-> diff --git a/arch/x86/include/asm/serial.h b/arch/x86/include/asm/serial.=
-h
-> deleted file mode 100644
-> index ece8299d2695..000000000000
-> --- a/arch/x86/include/asm/serial.h
-> +++ /dev/null
-> @@ -1,30 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0 */
-> -#ifndef _ASM_X86_SERIAL_H
-> -#define _ASM_X86_SERIAL_H
-> -
-> -/*
-> - * This assumes you have a 1.8432 MHz clock for your UART.
-> - *
-> - * It'd be nice if someone built a serial card with a 24.576 MHz
-> - * clock, since the 16550A is capable of handling a top speed of 1.5
-> - * megabits/second; but this requires a faster clock.
-> - */
-> -#define BASE_BAUD (1843200/16)
-> -
-> -/* Standard COM flags (except for COM4, because of the 8514 problem) */
-> -#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
-> -# define STD_COMX_FLAGS        (UPF_BOOT_AUTOCONF |    UPF_SKIP_TEST   |=
- UPF_AUTO_IRQ)
-> -# define STD_COM4_FLAGS        (UPF_BOOT_AUTOCONF |    0               |=
- UPF_AUTO_IRQ)
-> -#else
-> -# define STD_COMX_FLAGS        (UPF_BOOT_AUTOCONF |    UPF_SKIP_TEST   |=
- 0             )
-> -# define STD_COM4_FLAGS        (UPF_BOOT_AUTOCONF |    0               |=
- 0             )
-> -#endif
-> -
-> -#define SERIAL_PORT_DFNS                                                =
-               \
-> -       /* UART         CLK             PORT    IRQ     FLAGS            =
-           */  \
-> -       { .uart =3D 0,    BASE_BAUD,      0x3F8,  4,      STD_COMX_FLAGS =
- }, /* ttyS0 */  \
-> -       { .uart =3D 0,    BASE_BAUD,      0x2F8,  3,      STD_COMX_FLAGS =
- }, /* ttyS1 */  \
-> -       { .uart =3D 0,    BASE_BAUD,      0x3E8,  4,      STD_COMX_FLAGS =
- }, /* ttyS2 */  \
-> -       { .uart =3D 0,    BASE_BAUD,      0x2E8,  3,      STD_COM4_FLAGS =
- }, /* ttyS3 */
-> -
-> -#endif /* _ASM_X86_SERIAL_H */
-> diff --git a/arch/x86/kernel/jailhouse.c b/arch/x86/kernel/jailhouse.c
-> index f58ce9220e0f..bc93d69cb1fd 100644
-> --- a/arch/x86/kernel/jailhouse.c
-> +++ b/arch/x86/kernel/jailhouse.c
-> @@ -149,7 +149,7 @@ static int __init jailhouse_pci_arch_init(void)
->         return 0;
->  }
->
-> -#ifdef CONFIG_SERIAL_8250
-> +#ifdef CONFIG_SERIAL_8250_ISA
->  static inline bool jailhouse_uart_enabled(unsigned int uart_nr)
->  {
->         return setup_data.v2.flags & BIT(uart_nr);
-> @@ -190,11 +190,11 @@ static void __init jailhouse_serial_workaround(void=
-)
->         if (setup_data.hdr.version > 1)
->                 serial8250_set_isa_configurator(jailhouse_serial_fixup);
->  }
-> -#else /* !CONFIG_SERIAL_8250 */
-> +#else /* !CONFIG_SERIAL_8250_ISA*/
->  static inline void jailhouse_serial_workaround(void)
->  {
->  }
-> -#endif /* CONFIG_SERIAL_8250 */
-> +#endif /* CONFIG_SERIAL_8250_ISA */
->
->  static void __init jailhouse_init_platform(void)
->  {
-> diff --git a/drivers/tty/serial/8250/8250_platform.c b/drivers/tty/serial=
-/8250/8250_platform.c
-> index 76d821e3acf4..ed20a2e6da13 100644
-> --- a/drivers/tty/serial/8250/8250_platform.c
-> +++ b/drivers/tty/serial/8250/8250_platform.c
-> @@ -36,16 +36,28 @@ static bool share_irqs =3D IS_ENABLED(CONFIG_SERIAL_8=
-250_SHARE_IRQ);
->  #include <asm/serial.h>
->
->  /*
-> - * SERIAL_PORT_DFNS tells us about built-in ports that have no
-> + * old_serial_port tells us about built-in ports that have no
->   * standard enumeration mechanism. Platforms that can find all
->   * serial ports via mechanisms like ACPI or PCI need not supply it.
->   */
-> -#ifndef SERIAL_PORT_DFNS
-> -#define SERIAL_PORT_DFNS
-> +
-> +/* Standard COM flags (except for COM4, because of the 8514 problem) */
-> +#ifdef CONFIG_SERIAL_8250_DETECT_IRQ
-> +#define STD_COMX_FLAGS (UPF_BOOT_AUTOCONF |    UPF_SKIP_TEST   | UPF_AUT=
-O_IRQ)
-> +#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF |    0               | UPF_AUT=
-O_IRQ)
-> +#else
-> +#define STD_COMX_FLAGS (UPF_BOOT_AUTOCONF |    UPF_SKIP_TEST   | 0      =
-       )
-> +#define STD_COM4_FLAGS (UPF_BOOT_AUTOCONF |    0               | 0      =
-       )
->  #endif
->
->  static const struct old_serial_port old_serial_port[] =3D {
-> -       SERIAL_PORT_DFNS /* defined in asm/serial.h */
-> +#ifdef CONFIG_SERIAL_8250_ISA
-> +       /* UART         CLK             PORT    IRQ     FLAGS            =
-           */
-> +       { .uart =3D 0,    BASE_BAUD,      0x3F8,  4,      STD_COMX_FLAGS =
- }, /* ttyS0 */
-> +       { .uart =3D 0,    BASE_BAUD,      0x2F8,  3,      STD_COMX_FLAGS =
- }, /* ttyS1 */
-> +       { .uart =3D 0,    BASE_BAUD,      0x3E8,  4,      STD_COMX_FLAGS =
- }, /* ttyS2 */
-> +       { .uart =3D 0,    BASE_BAUD,      0x2E8,  3,      STD_COM4_FLAGS =
- }, /* ttyS3 */
-> +#endif
->  };
->
->  serial8250_isa_config_fn serial8250_isa_config;
-> diff --git a/drivers/tty/serial/8250/Kconfig b/drivers/tty/serial/8250/Kc=
-onfig
-> index 384ce5435651..ac1234bebdf4 100644
-> --- a/drivers/tty/serial/8250/Kconfig
-> +++ b/drivers/tty/serial/8250/Kconfig
-> @@ -34,6 +34,17 @@ config SERIAL_8250
->           Most people will say Y or M here, so that they can use serial m=
-ice,
->           modems and similar devices connecting to the standard serial po=
-rts.
->
-> +config SERIAL_8250_ISA
-> +       bool "Probe PC-style ISA 8250 ports at 0x2f8/0x3f8/0x2e8/0x3e8" i=
-f EXPERT
-> +       default (ALPHA || X86_32 || Q40 || !SERIAL_8250_PNP)
-> +       depends on X86 || ISA
-> +       help
-> +         Old PC style serial ports are not discoverable other than pokin=
-g
-> +         at well-known I/O ports. Generally these are now discovered thr=
-ough
-> +         one of the plug-and-play mechanisms (ACPI, ISAPNP, PNPBIOS), bu=
-t
-> +         machines that support none of those can still get the four
-> +         default ports by enabling this.
-> +
->  config SERIAL_8250_PNP
->         bool "8250/16550 PNP device support" if EXPERT
->         depends on SERIAL_8250 && PNP
-> @@ -216,6 +227,7 @@ config SERIAL_8250_SHARE_IRQ
->  config SERIAL_8250_DETECT_IRQ
->         bool "Autodetect IRQ on standard ports (unsafe)"
->         depends on SERIAL_8250_EXTENDED
-> +       depends on SERIAL_8250_LEGACY
->         help
->           Say Y here if you want the kernel to try to guess which IRQ
->           to use for your serial port.
+On (26/12/03 15:25), Michal Wilczynski wrote:
+[..]
+> Or I can drop the patch and pass the levels through unchanged.
 
-Your patch applied cleanly to my Alpha for-next. The Alpha defconfig
-build produced vmlinuz and all 54 modules. The compiled table for
-ttyS0 through ttyS3 was byte-for-byte identical to my previous build.
-
-I found two things to fix:
-
-- SERIAL_8250_DETECT_IRQ depends on SERIAL_8250_LEGACY, but the new
-  symbol is SERIAL_8250_ISA. After correcting that, I also built the
-  full Alpha kernel and modules with IRQ autodetection enabled.
-- I'd make SERIAL_8250_ISA depend on SERIAL_8250 and keep the existing
-  #ifdef CONFIG_SERIAL_8250 in jailhouse.c. With the posted patch,
-  built-in jailhouse.o references serial8250_set_isa_configurator()
-  even when the 8250 driver is modular or disabled.
-
-On x86_64_defconfig with SERIAL_8250_PNP=3Dy, the four legacy ports are
-no longer probed by default. Is that change intentional?
-
-Regards,
-Magnus
+Let's do that?
