@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669108;
-	b=JqntmRaW0GHJ1QDXYQlTEcFu0ZFw4MpYt7puE8A/6Rs+dLbCb05zPxbOnqahgrPdz7Iv
-	 LPb4oef8kwWJrAvgXJN59t8vX6FiAfUBqZID3CipYVUeHClDJMRvGcpXPR7FsISLxzvA3
-	 0hyKTmm1edqpYT8Ino1X05C068a0yFxJCzrNO8/F0yydFGKuie/RU5/41T5PjLnvrN0jp
-	 UyZ2p8gZy8FngS/2EZ+UxDW8K/QvHhKYwH3RpIKzduO5xpvxheAx1CBrmGh3H6Q88Ku5F
-	 VsTLSsjUgsfwGTBwvUkA5xPeLgO2KuhAADsDZD7M2w1vK3InoO2eQp998dfTJ2rp5wA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669108;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Content-Language:
-	 From:In-Reply-To:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:X-CMS-RootMailID:
-	 References;
-	bh=DdxgNbnu6MCTLQ7PMH6f4vs9iwGrqmAt2RlarjDbgDI=;
-	b=P0EQfdIBdhbWvtos41p06eioLw7zmuO21yKHwpwZ4KiYcLkFaoVdoEPbxlbn/221TUY0
-	 IGDd+dYgrvkuunkm9VQQeU2Z74aRdulGi478xYIl7571n2fBgzG1gGGrABzLopXc2OsTU
-	 s4fdYR8qeViTL1Gy/+yzgPUdWuSBTPhfX2XoZihFZzHjmXQt/F24Yn7s5Z7adzHAHPdQK
-	 7KRuRkjzvm9O3daqDpETaOfRvi2NPp3K6Jwv5WpN3LIW+b7U1uqp07xq6tF7TxsJQ4e4x
-	 pSC5VPL7HrmYxbCNCuBopzfTu8Lz/qfuVIJzffN2oTsk0P16SH/YR3OK+OVN5DRj3yw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="hLU/9Gt+";
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796679584;
+	b=xP5Vc2sGmkQTLBLYzUKU07InDGzEqG7oDLppqeyXtYXDQQdC5gy2abtcJFkKrADqX4Vw
+	 RfjMC8+Ed1WhJZd9D4I9Wg6RWBJRCFQ7CkLMjR8hUnv12GQrmAQg0G99K+r9gYNxEp+BN
+	 HRkhHUYadlddVdCBZKvge5vfNAP+sCZkC0qwaEKiBvl8hbq0Ho8YrNVfZBYs7I9A+2Wh7
+	 RPDqgZqaOwJfhEhqGsYECesaXNo/LLvMqmWoPA3wSnG2e4PjCmlC7f8FMEp68RzL4Fg4j
+	 hrRvZyvnRy2bq16jeq8Id1tJu1uTFI/HoqwVK7fCw9LDhxkYOr6j+DGrvrPonc6l0hw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679584;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=e43rJ2pWrWUpNHwpJGIdGR95CUQFa7he+JHVMDNAZaM=;
+	b=hpqTLIGh74ciD0wL1oX/McJ33HaJfkgRHGpb1TnFpZD9LApDdXbQQv9kRay4HyXQ05mM
+	 b1DQaLgLKPIHvh5tO7n5rnPtdUKsn7YGLWryQFgz8Ru/2vNUJbMfRtsla5Kjpz2iFBoux
+	 2HYRdcgsT1hkauoGGTlWumpIMgHKz5/3SlacNBuTE7rID1QGmBSPuqRlfgdsDBYte8Dv6
+	 AY2rmB5PfCJ0YHGQ9Ufbl3PvqPaltd4YijuJzXGZj2D/2ivE+EbwIxvj1tzqMBvuYX0n3
+	 YVSkZmM4WJODMRnBd2gcc9rciunN56Y6HPav5DOA6vOa7QKc+qNgp4ifetnY3C5HtRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHrPDxLp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99223606A335;
-	Mon,  7 Dec 2026 18:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99223606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76BBF606A33A
+	for <linux-alpha@vger.kernel.org>; Mon,  7 Dec 2026 21:39:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76BBF606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=hLU/9Gt+
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261207184458euoutp01d243e8537625e1f389fdb15156e4c368~vDQarivxZ1201612016euoutp01M;
-	Mon,  7 Dec 2026 18:44:58 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261207184458euoutp01d243e8537625e1f389fdb15156e4c368~vDQarivxZ1201612016euoutp01M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796669098;
-	bh=DdxgNbnu6MCTLQ7PMH6f4vs9iwGrqmAt2RlarjDbgDI=;
-	h=Date:Subject:To:From:In-Reply-To:References:From;
-	b=hLU/9Gt+X96NX8QeCa4Z1K/Pc3cyhdGqgD/UN4ugaAyXcRFz1JtCxcNQZ+dyHpK42
-	 qye7/AUaFGR1OmqewKwpDPDn5ot28nNx3V+w/B0s+RUQ5ZgawcbtbjvzthWQATTTQi
-	 8unVf02Kz5JbeSeqYix1K/gmAjGbFnySJ+bF1bII=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261207184457eucas1p18eff92a6b7dc4d35f377cc41bb1c7051~vDQZurmxb0347303473eucas1p1k;
-	Mon,  7 Dec 2026 18:44:57 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261207184455eusmtip294d12ec101bf5394be837ad1cbe736ed~vDQX5aHzA0619806198eusmtip2j;
-	Mon,  7 Dec 2026 18:44:55 +0000 (GMT)
-Message-ID: <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
-Date: Mon, 7 Dec 2026 19:44:55 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHrPDxLp
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6ba1e22ff4dso4668575a12.2
+        for <linux-alpha@vger.kernel.org>; Mon, 07 Dec 2026 13:39:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796679582; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gbSr2By9UJRs80WvU7gcd+gbh6CeFsSYh3FYUrCCaSsaU2hfPKSvFViU65jAFiF5jQ
+         r2z+EwRTLagvjYhOk06F1ZOPPEOXutvril9O+92tlyqp4h/OYEOLoRp84TMXmGLqTVmw
+         uE+jbxAk/5IfqEJXBWs76pqhKoYDyDj5ENyUwDmgiXXRNzQpACykmvar9Zdev/9rchXv
+         YlJFSRJMTiJUDNg97OhiI5h+Zq4ELeVl4HnrfUEtohxEzvnzMPZnebQAkA+iLVd6Udp0
+         tf+abNiqmG4nMxfaSCw2KLbLrwJD2GcwOm8jLlKVXnSubXYpcktLvHFF214151oIXCi2
+         Fl+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=e43rJ2pWrWUpNHwpJGIdGR95CUQFa7he+JHVMDNAZaM=;
+        fh=unJe1ACBJ3+rAWb6ZI9b7WfQB9y3Yn+WNzAPTVWOLRE=;
+        b=pkJ9pT6pl/0n2a3AmR5FDGIZPqudef4R0jFBgflk/l5VwyOf1/yH17Rfc/nxs+sZle
+         RSx+U8rHKElG73P6Q+JZKUN5oTpi2ddPdIXLsoD0R1zz6J3L/1dGKhvgWLKClgFgOKGS
+         VhZyw7nGpkVDIOZHXaspH9WrXkhkClDgzZ/xC/iMh7fR520XOxecrrK53AiHvrZ3TKDv
+         16fG5tpCzWLDEI+LKKLi+CesM0YTFVLJceaffCHVexKR/RsYj2zGHNlj1UUisWPRt2w0
+         2bZ7j9vBKko64CsnjWmvcXIZiKaRpd0gYHu7MsoXDuibYyTH/V022LVn1vgKLZRGFLAC
+         eRRg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796679582; x=1797284382; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e43rJ2pWrWUpNHwpJGIdGR95CUQFa7he+JHVMDNAZaM=;
+        b=xHrPDxLpCAhHcAx4eS5eJci5a5SLu4sl4DOsTlj3293kAOwY45rWojnCoLX/KFl4Py
+         ZtMKVRr9UxESGYfpDvHnoh7wBkLdBvbxUYDYiZVuARhxud6oRDYsagTieZSc31OCkGY3
+         /yejMIAHstwo+YJCwSlzKTr7uLWrVYR59WsF4MyGL1PChaWwG2DBRmnlO70OXQvq2Skv
+         /SI9+OJDXu/cxh5EAGFiq9hRtkQeEgfR6iqSyL6WWe1TzsUd2VF+aB/b1gMz4P1b6vl5
+         mNtczZ2gh3pjJzF58+14ln7lath5GXol213li/47trjHGcpsvfXdZXfHvbHMsVCmhtAJ
+         fdUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796679582; x=1797284382;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e43rJ2pWrWUpNHwpJGIdGR95CUQFa7he+JHVMDNAZaM=;
+        b=Fff/16aV5mf/7nseUv1SpczwIczFfv9NZdgxYx5uCP3DA2SjMmiSif6m7/srId0uiQ
+         ee8WGV9SiM26DrR3kgaqCRnVPlPG2TP7tGlM/YT7Z4RGnMRqVOS3iInuGampnFrPELn/
+         bvP9fvEUw3Cw+aXG1STApHGCZRNozfBx2fUWsG4HrPkNgMfUNyBP/F1my13RHVPEgW2b
+         fB1z2BgPF3MwHalVNfPG180KJmi55ZOYUWbc/UXhRJKv5rc0RRm1lRGxAZ0KhsDBl9hO
+         GN79aG8X85F3ckur2D+sNYjdMbLKlKUmlSnDjXLd9zLJJXUnsem3C9jXeLV9UW1aYqr0
+         /ADA==
+X-Forwarded-Encrypted: i=1; AL+hErEE+V2QLbBFQt6o0Y9DDgDtArNF4V4LxJFVidDmZHV9zSlEQjFdomDtjHTTdbUdSve8cqY4QoTEKm6Z8Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF21+X0al6s1sgQWHeofEHLZxCVAL3xF3mYbHQllZAHmnuiWm2b
+	x6G9XPWf19DMvAjK1rMsJQVt9tMOVmh0ToP4FUArNMHOy9sRNQJT19z/uGe1UsmbGd+Y9Aoryz6
+	9GLVgMCIrjB448cbePKndWzWObJpcxvY=
+X-Gm-Gg: AZFdTZf+sYGeysnIbx3CWTwM/sErOT+9QRi9jAJpMbrA6TicUyF8ZdEfP5+NWOzf0rf
+	jn54Zi6OochsBEZynfa+pTJ8TUE6nuaGGGdBI8M0yLe9V8duLUwUBX2Iasowzf0x1JCvAuLMbKu
+	MZKhStJc/QUuVygdOyswMYR7llRgDRIguZapTBTzDOkUKr+pVp4c3O25YOWH8/KU8WbZBH+oI9l
+	vjgf2i7IAq0HwcEeAcIhxb8tEFhChtDyjneLlkQA+i2acmomlaT0dWG7ZCimYDiFL9nl5vxZPXF
+	b1h4dgmWWsuAlRXN1BPmK1HZX7tTGVlmxGcYpDUVIC8KD/nz8cASSvagkgWfAd0dyT7wC2+IZ5G
+	SHA96slsvfJHvgFTRB08CAm7Zt0PlNpEBuRzKvWy+aAB5pLNY0tAnEbi9sNIhNM9LdQtzanP7sl
+	mhycLTfgvtc5OuYQGRRH46Es8=
+X-Received: by 2002:a05:6402:1f8f:b0:6b5:7fe8:5275 with SMTP id
+ 4fb4d7f45d1cf-6bcc1d221d4mr7327377a12.38.1796679582415; Mon, 07 Dec 2026
+ 13:39:42 -0800 (PST)
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -64,99 +105,73 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
- vendor it instead
-To: Juhyung Park <qkrwngud825@gmail.com>, Yann Collet
-	<yann.collet.73@gmail.com>, Nathan Chancellor <nathan@kernel.org>, Nick
-	Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, Richard Henderson
-	<richard.henderson@linaro.org>, Matt Turner <mattst88@gmail.com>, Magnus
-	Lindholm <linmag7@gmail.com>, Russell King <linux@armlinux.org.uk>, Thomas
-	Bogendoerfer <tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
-	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
-	Morton <akpm@linux-foundation.org>, linux-doc@vger.kernel.org,
-	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Sungguk <sungguk.na@samsung.com>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, linux-s390@vger.kernel.org, Herbert Xu
-	<herbert@gondor.apana.org.au>, Jonathan Corbet <corbet@lwn.net>, David
-	Laight <david.laight.linux@gmail.com>, Eric Biggers <ebiggers@kernel.org>,
-	Gao Xiang <xiang@kernel.org>, "S. Biplab Raut" <Biplab.Raut@amd.com>,
-	linux-block@vger.kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
-	linux-arm-kernel@lists.infradead.org, Nick Terrell <terrelln@meta.com>,
-	linux-parisc@vger.kernel.org, linux-mips@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-alpha@vger.kernel.org, linux-erofs@lists.ozlabs.org
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261207184457eucas1p18eff92a6b7dc4d35f377cc41bb1c7051
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
-References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
-	<20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
-	<axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
+References: <20261205122309.104396-7-blum@kernel.org> <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
+ <axaaB18hgF0mUc7t@kernel.org>
+In-Reply-To: <axaaB18hgF0mUc7t@kernel.org>
+From: Magnus Lindholm <linmag7@gmail.com>
+Date: Mon, 7 Dec 2026 22:39:30 +0100
+X-Gm-Features: Aa3M54rbLoSU7_hRKNzdBXSJW-mVcKYepnlJ8qvXgoB1nXSAICGTdHZ0z44hM8M
+Message-ID: <CA+=Fv5RwWN0QtAxY0sZZqC2ostN1rdozHxjQrH9ngjKdGDoZVQ@mail.gmail.com>
+Subject: Re: [PATCH 0/5] serial: Share legacy UART I/O port constants
+To: Thorsten Blum <blum@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>, Richard Henderson <richard.henderson@linaro.org>, 
+	Matt Turner <mattst88@gmail.com>, Geert Uytterhoeven <geert@linux-m68k.org>, linux-alpha@vger.kernel.org, 
+	linux-m68k@lists.linux-m68k.org, Linux-Arch <linux-arch@vger.kernel.org>, 
+	linux-serial@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Thorsten, Arnd, Geert,
+
+On Mon, Dec 7, 2026 at 12:35=E2=80=AFPM Thorsten Blum <blum@kernel.org> wro=
+te:
+>
+> On Sun, Dec 06, 2026 at 10:19:52PM +0100, Arnd Bergmann wrote:
+> > On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
+> > > The legacy UART I/O port addresses are hard-coded in many places,
+> > > including architecture code and serial drivers.
+> > >
+> > > Define PORT_TTYS0 through PORT_TTYS3 in <asm-generic/serial.h> and st=
+art
+> > > by using them in Alpha and m68k code.
+> > >
+> > > No functional change.
+> > >
+> > > Thorsten Blum (5):
+> > >   asm-generic: serial: Define legacy UART I/O port addresses
+> > >   alpha/serial: Use shared legacy UART I/O port constants
+> > >   alpha: Use shared legacy UART I/O port constants
+> > >   m68k/serial: Use shared legacy UART I/O port constants
+> > >   m68k: q40: Use shared legacy UART I/O port constants
+> >
+> > I have looked at this a while ago and I think we should remove the
+> > macro entirely.
+>
+> Hi Arnd, Geert, Magnus,
+>
+> I haven't caught up on all the details here yet, but removing
+> SERIAL_PORT_DFNS should be independent of this series, afaict.
+>
+> Should I drop patches 2/5 and 4/5 and leave SERIAL_PORT_DFNS untouched
+> for now, or keep the series as is and have Arnd's patch remove the
+> macro? Any preferences?
+>
+
+If Arnd sends a v2 moving SERIAL_PORT_DFNS into the 8250 driver with
+the fixes discussed here, I'd suggest dropping both Alpha patches
+(2/5 and 3/5) from this series.
+
+Arnd's patch removes the Alpha table that 2/5 updates. The Super I/O
+cleanup in 3/5 is still useful, but as posted it needs a change in my
+Alpha for-next for <asm/serial.h> to expose the new constants.
+
+Leaving those two out lets the rest go through the serial tree
+independently of Alpha. Once 1/5 is upstream, I can pick up the
+Super I/O cleanup through the Alpha tree.
+
+Regards,
+Magnus
 
 
-
-On 12/7/26 11:11, Gao Xiang wrote:
-> Hi Juhyung,
-> 
-> On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
->> FYI,
->>
->> 1. The 'current' macro rename is merged upstream:
->> https://protect2.fireeye.com/v1/url?k=ba6d4c94-dbe659a2-ba6cc7db-74fe485cbff1-25b24f9b970be76c&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2112
->>
->> 2. Latest LZ4 tag causes EROFS decompression corruption.
->> I've been personally running latest LZ4 and encountered this recently while
->> working on Android.
->>
->> This was fixed upstream via https://protect2.fireeye.com/v1/url?k=412bb13f-20a0a409-412a3a70-74fe485cbff1-d3e4a4bb5a70934d&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2102
->> but not released as a tag yet.
->>
->> Once other merge concerns are resolved, might wanna ask Yann to drop a
->> stable release. I'm sure he'll cooperate if it's for kernel merge.
-> 
-> Yes, thanks for catching this.
-> 
-> LZ4 v1.11.1 codebase is now broken, it should be fixed before
-> this series lands into the kernel:
->   either this patchset merges the inplace LZ4 fix or
->   wait for another new LZ4 release tag.
-> 
 > Thanks,
-> Gao Xiang
-> 
->>
->> Thanks,
-> 
-
-Hi Gao, Juhyung,                                                                                                                                                                                                               
-Thanks for looking. v3 already carries that fix as patch 11 sets
-LZ4_DECOMPRESS_INPLACE_MARGIN() to upstream's new + 65 lz4 PR #2104.
-
-Agreed it is cleaner to take it from upstream though. #2104, #2112 and
-#2230 are all merged, so v4 will pick those upstream commits and drop
-the override. I've also asked Yann for a release with them in previously
-closed #2230 PR thread [1].
-
-Gao, could you have a look at patch 11?
-
-[1] - https://github.com/lz4/lz4/pull/2230#issuecomment-7492288313
-
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+> Thorsten
