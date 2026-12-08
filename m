@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796716473;
-	b=hV6BM2LdUz6bWFFQvrR1BsmhrDocQQVqbqQaGstSLeZ9Jt4zua4Q3L4qLVzlPw68p2G3
-	 iWR3/1NN8mOiHtrR9XRIRTsGNSpZsI/lipLnOYHSFWNIRIXuKB46a6XT9VfzDGqIzMp+L
-	 AajDbM6k1fFdGiAtXorfRHfojTPTCkO3O29GaH1y5Fog/vmSqe38d5fIeIOL9oubLytnA
-	 cF6y8+Meyr6hMyZxMKg6MLe62DBk7IzhbzYsrKRDoJTT8ZFz0nRVU+065rTwfkKe5Et32
-	 NIXxfhdfCIAiAxOKMUPZENknzA8Ig+fJ6YpnCiMbXEo8XX2GWyGX/dIoaIyHqvB0xSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716473;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nv+wp7i1Pp3EaZvxJSPJtfXVOIpoIZYviyw5TdZ9Jgc=;
-	b=lfrL3DDxLNdakJBLMJ3/bfUP7W/6nhFdlBsxaBwXdG43n8mfBrczOdqlS9OCA1ynEaWJ
-	 PolxSdK133oSrt4NjY/KNKHOLvHxLpUP2/C+9F+MtzKk8j1lNy2nLoHr4cTUGmLh3bW2d
-	 OBxlDOH9y6nBLst3nH2eFwdf0H305kyAjbOVm6Jj9bdQNPamYe+BnZuBrkMJs9U90Z5Pp
-	 7ZPEUeAmnYuC+vhrZR230liVIJPpvdI0wtOI0byjeO0wtYeH4pzWjFCIPak3peI10Z0Nj
-	 crpthOXDsvK1TOqqsxJ7Jv0JjF4BjpD+KpAVEtMBsGfx5z/oyJXXanIJcFWN6YMMF5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gY98oSMx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796722323;
+	b=iXKihJmxXo/ZaAbKLgR4ZVgd/vxfhPu5Y5H1qwsFrAVeRlnxfEZeC7kDHCJ7uuc4WgSj
+	 c2ITfqmJY7hZ+/y8Z3CWJc/GZ7oNlnQyic+FyNp3YtMMkduDb78iE1TE9rS4LM4aPyDuQ
+	 LMNFi+Rw7ZjcHpXSBpadIci1YAIjL1Mr+boGkoWB+2DJfXnmTLBZV/3MDGLvCq4u7qWhn
+	 TGp++C0Dj9gXoL3b6RXMWMNtFIeXXYMYdnbYqWo9jQJ9blIEEcx6FKvOLvaKnlBJOvsXe
+	 78eifYa7r/0ej4c9SGlzCjZV9OQd4a6lKDP07hbVMI+Fvq6GlXgzG3M47foGuALMpaA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722323;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=wOO/Ew3gKB9ucVcFT7p04r09KT6peIXWvmtPVN+Bbvg=;
+	b=XO2RZXfUHJK1gcEk7Jpu0F0hHBNaKq2/gW1Q8naFLrZ+kLUWY60rDHcHzwTbaPRCRPiD
+	 RxadkHW45pTr4NuyWZTnTVPtrfFpyk83zsnXldzntyCtV0nTPp9wjwVbkShakIwb42bqx
+	 Mz9p6m2Z2Rj3BFHAh3PPGF8jXTV6jq4zXxeD3ZvsIV0aDiVCOM6Zn/4dsEbpD4Mm31Nf+
+	 pu855UqlyKZqK0jZfJtw0YBlIPlBYUgQDBklapjzy1khXcLLlO5GRFgjZjWXib8LBOKNi
+	 Cv4cEzgFr/wFQWBm17pw/RM0cAbK33ER+FjOR/VVtPDRu7KZ+BdYk0v8wS/CHeMwooQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=dyWOpPlx;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XBYG3CzG;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B8A606A32F
-	for <linux-alpha@vger.kernel.org>; Tue,  8 Dec 2026 07:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77B8A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A3C606A32D
+	for <linux-alpha@vger.kernel.org>; Tue,  8 Dec 2026 09:32:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49A3C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gY98oSMx
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c50aaad19fbso506936466b.0
-        for <linux-alpha@vger.kernel.org>; Mon, 07 Dec 2026 23:54:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796716472; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eZJ/+Eh3XuiTXtUMerpefQOdTRLuYe6zpfb+SKNOQXrcmj3Q1rxTKWp88g/hzuD78e
-         pK7s3/Bd0cmCN/yU+I1gYxKVQQPXlhmc1wVZLE8WYJO5+TMgjAxQOyzzEb7AYzhIZDuG
-         yggSdG/uFjnOsyklGICPBXN2yz62Pbn+481YPWAMoEOt+23XXw6m4XiqGJbbpGnky492
-         oLTGuKUU5G+VXv/W306EqL6HHXTKP2ozzEx6MPCM6aCyzm+3EBcivZ9vSIz0CgtHW1ML
-         dUqbS97KWTOOO/70Nc/KON9ADdHeWijX3NqMIjicWf4goFxVIRVTK1IIx2wkkVjeWE1C
-         T0sw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Nv+wp7i1Pp3EaZvxJSPJtfXVOIpoIZYviyw5TdZ9Jgc=;
-        fh=0HAk9akgwbya1G6Pd0pkQ98GZUqOyWylDE98EuGrjFI=;
-        b=cQ/ovLZpliGwhGnCgWpi3DqUhjAY5OhtRYNe8ONEhP8octkdkQC53+sNWdMFfxqFOu
-         nfZtlcNgLGH+VUU2tJqDJgX91FQVUaT73z398S1kGdPBixqbqz7mjZs9mUUgxrzb2m+2
-         Kel3Qh80vn/oWDzNUaMXKkbbYTGzcjOCQxiz6Fx92z+II60O/W9fBgWTVN8XlBA2k411
-         9atV9oLcnTTLiRaPbzoLi5SGwhM2vduBBHhLzlfHH+qqIcb05NvfC3Upp8XNd4GwFl6D
-         ZPM3vNt+wfFSMEtMzlhO7U2UgrKHZevRzQ2hbJQywiyFKMh2Cw5N1U6QcyGXYO3p6vGR
-         BoUA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796716472; x=1797321272; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Nv+wp7i1Pp3EaZvxJSPJtfXVOIpoIZYviyw5TdZ9Jgc=;
-        b=gY98oSMxq8uHcWdJAdbUlQLBsavc+g6eJ+wM0kj3uw7Kufjo91ZziUSO+aDXhYwzXH
-         +IUUHr55+VOoFyxeJ+oKTC85UuIktloLBAiTdyPAxrq08kZYqQ+0jzBPsz1igtFnYfmV
-         0edKKOSTpr806XicKlNfrkub6Qa7ZCsYhaXPt+IWme8Pmh/UyrsTZaXbS5FiHugfJqJZ
-         rJMgzNVAlFRwiwZdfd3j5XQJ6MrIrbCDFqukWGQN5PaUnXcc2ZVy7VX/COaupuvt0+t3
-         RPOxMkAQhFVmdhjiXWkIQWIj7VwJ2ACH76wSm6gEKb5pIG3g4iAjPvJNoz+svrq45YvB
-         Va5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796716472; x=1797321272;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nv+wp7i1Pp3EaZvxJSPJtfXVOIpoIZYviyw5TdZ9Jgc=;
-        b=H/eE24eRtAYaPhp5Ltx93zo8laoxlZSifamhJUhy4VAUoYH3zdgeT0tYmnXnlF6ehM
-         7jZM1nNnXTTLm7+6T2Ui0cZ/QadjsY0OUr2PywEhos19bkfbjcWMT7TT+jeaKUjqvAoG
-         HCt9ppas2tonGZRp57F+VcgJT5iIUl+7znOJVrXgWC9M100oLsy0m3i2reQqmRHZQAj4
-         JfgrK579xK+Kl/OTX+BoeXBjieLm40tDhIAcE5/7bAcyOk8wjciuGVSVQ1IdkhAzIvvR
-         F8FZDwq4h0CUAd9UJwv2w9zbXTR/Wk14Jo6UnWJBV1btGxxxwZrX88vvCjkIwCcypq9a
-         bDaw==
-X-Forwarded-Encrypted: i=1; AL+hErFs3zdibbKQ50NFswT0fu7ZYIxuA5Uitr57aeJhJxm/kY/HLnHXwAY1LAa74iQZU/oWnx5OtBSDcGs2mA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9uOQRyGEtbYoxdMVJYqa1b/dChGpmfr8EPSNiFGXe0UXt8AZwd
-	twrp9Y5mO2QXahC4W4pz8UBl6jdOOn8Tnj6BpqbHgilHkUGu9ZPi1hyDRSWatFppz+eOWeyFeCd
-	s4+UpGo+CJOTmAffjKrJCfz2t3m7le4hprHUXV8I=
-X-Gm-Gg: AZFdTZcc0dHIPwXA42/vs8JqLyMpkeD71IX5fKA3GHWCoCtTe5RGrjCSO/ODIsEsATt
-	1CNP0EqKm5B5JlzHrlAXfTMR81nGhdZChy1KRgDlYhY8lLOj3/qK41Wnb6JrxxcwrpbJjK98CCn
-	wiw8unTVgbkA/Z8BihiT0yYKLCkC7S5bKeqE0Mjxs/OwvTA9F0orloNd1QOOzcCjvNBnXNgPyf2
-	/QVbxUL/5qnNIoa9zUTr54m1qSaWpLHm3z4i0ggVv7U4pv+h7LawFCBTCE/Jf9IHBN5VHgfn4vC
-	TAJTDKjkVoPKe/xjiVqw7MG7eviHj+k+CHU46AJMjGDG9yXcg9pzm/HLp2aAozXwMjExprfoLB4
-	QdJv8yMtVHWo+CilgL4E1JRy9YjF7Rkjj8V8IjY/g0oDUw/4xQg0luIbGrq+V9Zbc8U0kt4o6hF
-	0iCQeyIzE53CdtdK2/D4e7rUwcAI7UxeKeBbu5KgFRtOoM
-X-Received: by 2002:a17:907:73c6:b0:c40:80eb:c543 with SMTP id
- a640c23a62f3a-c5261eca96fmr795325866b.4.1796716471678; Mon, 07 Dec 2026
- 23:54:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=dyWOpPlx;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=XBYG3CzG
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 8406FEC020C
+	for <linux-alpha@vger.kernel.org>; Tue,  8 Dec 2026 04:32:02 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 04:32:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796722318;
+	 x=1796808718; bh=wOO/Ew3gKB9ucVcFT7p04r09KT6peIXWvmtPVN+Bbvg=; b=
+	dyWOpPlxLdNKyUAKiuhf5HPXFGtVSJEt5FTy2JAbyfFqKedH+TphxNwMlXHb8fQm
+	38CVOYFsy5lpUz1ORaYsCFttHIKToNJkqidbNEdYESUXPHt5Q+0NSIkLDjJ+QGbG
+	jtwvBT3rKI4zvytiWRyc4j6a79KLfMjHa1CuNkoEMS44Eh9/FiTmzer+qBoiTqT0
+	t/Stw3Li0AWJhlG6pbQyXKPTAeG8UCe6+NrzLm31s9pW/ORo2b5AVtgTq/8qtZNE
+	Gss4Q+pwlAbcFMR+hj6lE/VEenZfEznbP2ivGKDX3TESfU2/NdNfS4L6zZUVOvU5
+	+IV0Uju57X3Pr/Cgnsi/qA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796722318; x=
+	1796808718; bh=wOO/Ew3gKB9ucVcFT7p04r09KT6peIXWvmtPVN+Bbvg=; b=X
+	BYG3CzGJOHi2GztcjLs5x50OZOYg0P5gfbGojvT+eohJdNgipgPAsdRPxSZz8dTC
+	1KCqxW71NtYxxK9qeg0wFNnLDJ6eFz8jwyPM9d87gMkfgyFpaO7BETefhUYQL+Xi
+	8NKaiN5ZyCPmUTLGrVnyEmDnLHrbyZoHhP3gnOsUawuiBRmSzgow+XB7wsr+U3U+
+	FRZ11IlRmPcpu5BzsqR8LTI4DeI+dbLhB7lPEds2eGNgW8YujPAuV9LIfeHRds/5
+	xs0vbayMk6wDUso1y3a169xM88bwcp4CWuR+qZkbfaRUNdK2KD6wPGg50jnYuFDz
+	oNDCnrwL3CakM65kP0YyA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796722318; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWFscGhhQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:mSsdmSE2UIs2ebKkMvEK8nE3rsyegYPpyHfUc6MO5lpUBbD
+	mZQIuxlMJ6391YHdT01RfIhh29JoCjr1H8jJfdN6n9vtd1dshTfyXt9MCsOYCVQS
+	gs4cTePptr7WQX5XgHo186qWwkTVXqJ+XSfDQ8LzPuTrwKiGdFQKjWLHa6PQr2rp
+	WtSHb6Q/HeoR3/VTyJLNLUjv+556nh2CLEyRdVHn0nKUqSjoXBg4V42/gRxZ8yaL
+	w3fUhfKLqnkknjXNVxjnOnJvyReNiOjNg37YFGXuw85j2XpnbgJPmuI1Dyn5TB+C
+	bYaffy6bILVu6omMpcWfX+R92fIu4oKtRM/8DlQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:HKrOdc6/PiMI+c5ZneZS99UgsbqzZbkB5gkh2d8L2vU=:qn4OJsFvEqLckHkXm1q4v8O7yyPYC4Q08Y1riPMeprs=;
+X-ME-Sender: <xms:i84Xa50RWVwwpaGtBXe23ucv4xHx6y04DwvjoVyCjCtFozlch8zA4w>
+    <xme:i84Xa65hCpYYF52FNpvmG7DrzO2j0wPYT8ERryK20xa_oguH2mi_pN59tlJtyv62R
+    AjdRhpDv3ESV5f4rz9Q5M9XXzwfBxob7nQppGXU46u_otBmcQ7J-8wv>
+X-ME-Proxy-Cause: dmFkZTFw1NTI/FMnFang3JhDEO9ZZxfst1IYCaQjxCd2z4NGb8NweC37kjSfzB+LlsoTWS
+    NKkevy2JTe8Rs6FHFfXwVdeA1YsYrtKPPH2Hrjvug99meSVx/E/sha5j25QzfnawLqf8Yo
+    PltjFRhFAXcwqWqGe8Rp5FGx6OvM4cY8jj1ZwZLdZF86moPjRbsesqm3ZeuToiZ96F7AxC
+    5F1dHcEpoW0UG3O1a4QtNER9wMiyJUv8gtll8a3zQvTpkL5Cjhw1oKFKMkCssi/s8wEj7B
+    GMW5I7kn2i0Obb8wF7Sdyynirp/x0v4tvjNRveA8SCuNxfzfMWguTBqTd9yf6i8oIgIBj9
+    e2xp9v3aWBsRX9jnLmbydsFoKf1JOWabFP/oTGmdKyEA/QE86QWlVqkG87zC0Rkci9GdP1
+    OSNEANe59YUyQUDg+YYNrSBtLNyWm8w/ZGfpPKGMKmWgU9joWSciN+yerQxLdj/zj+g058
+    z7Lg/Q5XZPqMu4IvXYzVe6Y9outoDeAjHt3wmLCW+GtrvuVyieeddlBtM4OKmukcSC6Lvi
+    3mmcRbuEWviyFVu6Jgz9UGoz0qWKqIicjctoHKuEGZGnfMQia2XM3MUp59Fw6t/6jALAXv
+    EJs0EdvnRN/dUYwEtOHFmdGECwuy3xSxlSn4ASxZe3sT9cohqT8iMMYckYQQ
+X-ME-Proxy: <xmx:jM4Xa1WaPpHZyhCyU7Sdohi5JHv1yrDtyd3d6noRIETdcPK3fXclLw>
+    <xmx:jM4Xa4oVIUMdNJ6WIk3GQzx6KWZgzRrFTYC3RNr0YKfvMH_pTjH82A>
+    <xmx:jM4Xa8D_xTFIJzzxjpr4xg4lMHfDCyETY-RLt_ogJ_CKRXWxokVKxw>
+    <xmx:jM4Xa0jcFjOpjJ7zwBQI3Fz_1Cz1VJaSjO3dN02ceELAPi3wswIwvg>
+    <xmx:js4XazRJ_C2uOc1ZeDBnukNb1tl-9ZLyJGUuDV__jCB8hhhHFxkymfkQ>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 4F75432A009C; Tue,  8 Dec 2026 04:31:55 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -105,93 +115,87 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-alpha-rpcc-smp-v2-0-12c3c524cf34@gmail.com> <20261207-alpha-rpcc-smp-v2-1-12c3c524cf34@gmail.com>
-In-Reply-To: <20261207-alpha-rpcc-smp-v2-1-12c3c524cf34@gmail.com>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Tue, 8 Dec 2026 08:54:20 +0100
-X-Gm-Features: Aa3M54pnvgMdxJz3-22OUZltahCSqhL6_ax92aUgGuof86WSfkCJC9uoC0z2RZQ
-Message-ID: <CA+=Fv5SqRtkoPm-gEa0djT-Lsjs_6zwZO2MJ+msP+uxJGJmzhA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/3] alpha: Do not oops on WTINT that another CPU has emulated
-To: Matt Turner <mattst88@gmail.com>
-Cc: Richard Henderson <richard.henderson@linaro.org>, linux-alpha@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: AaQ6nIyYvnaw
+Date: Tue, 08 Dec 2026 10:31:15 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Magnus Lindholm" <linmag7@gmail.com>, "Thorsten Blum" <blum@kernel.org>
+Cc: "Richard Henderson" <richard.henderson@linaro.org>,
+ "Matt Turner" <mattst88@gmail.com>,
+ "Geert Uytterhoeven" <geert@linux-m68k.org>, linux-alpha@vger.kernel.org,
+ linux-m68k@lists.linux-m68k.org, Linux-Arch <linux-arch@vger.kernel.org>,
+ linux-serial@vger.kernel.org
+Message-Id: <e0db8b8d-5407-4c5d-8364-9860ed7f4612@app.fastmail.com>
+In-Reply-To: 
+ <CA+=Fv5RwWN0QtAxY0sZZqC2ostN1rdozHxjQrH9ngjKdGDoZVQ@mail.gmail.com>
+References: <20261205122309.104396-7-blum@kernel.org>
+ <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
+ <axaaB18hgF0mUc7t@kernel.org>
+ <CA+=Fv5RwWN0QtAxY0sZZqC2ostN1rdozHxjQrH9ngjKdGDoZVQ@mail.gmail.com>
+Subject: Re: [PATCH 0/5] serial: Share legacy UART I/O port constants
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Matt,
+On Mon, Dec 7, 2026, at 22:39, Magnus Lindholm wrote:
+> On Mon, Dec 7, 2026 at 12:35=E2=80=AFPM Thorsten Blum <blum@kernel.org=
+> wrote:
+>> On Sun, Dec 06, 2026 at 10:19:52PM +0100, Arnd Bergmann wrote:
+>> > On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
+>> > > The legacy UART I/O port addresses are hard-coded in many places,
+>> > > including architecture code and serial drivers.
+>> > >
+>> > > Define PORT_TTYS0 through PORT_TTYS3 in <asm-generic/serial.h> an=
+d start
+>> > > by using them in Alpha and m68k code.
+>> > >
+>> > > No functional change.
+>> > >
+>> > > Thorsten Blum (5):
+>> > >   asm-generic: serial: Define legacy UART I/O port addresses
+>> > >   alpha/serial: Use shared legacy UART I/O port constants
+>> > >   alpha: Use shared legacy UART I/O port constants
+>> > >   m68k/serial: Use shared legacy UART I/O port constants
+>> > >   m68k: q40: Use shared legacy UART I/O port constants
+>> >
+>> > I have looked at this a while ago and I think we should remove the
+>> > macro entirely.
+>>
+>> Hi Arnd, Geert, Magnus,
+>>
+>> I haven't caught up on all the details here yet, but removing
+>> SERIAL_PORT_DFNS should be independent of this series, afaict.
+>>
+>> Should I drop patches 2/5 and 4/5 and leave SERIAL_PORT_DFNS untouched
+>> for now, or keep the series as is and have Arnd's patch remove the
+>> macro? Any preferences?
+>>
+>
+> If Arnd sends a v2 moving SERIAL_PORT_DFNS into the 8250 driver with
+> the fixes discussed here, I'd suggest dropping both Alpha patches
+> (2/5 and 3/5) from this series.
+>
+> Arnd's patch removes the Alpha table that 2/5 updates. The Super I/O
+> cleanup in 3/5 is still useful, but as posted it needs a change in my
+> Alpha for-next for <asm/serial.h> to expose the new constants.
+>
+> Leaving those two out lets the rest go through the serial tree
+> independently of Alpha. Once 1/5 is upstream, I can pick up the
+> Super I/O cleanup through the Alpha tree.
 
-On Tue, Dec 8, 2026 at 3:14=E2=80=AFAM Matt Turner <mattst88@gmail.com> wro=
-te:
->
-> Where the PALcode does not implement CALL_PAL WTINT, the instruction
-> fault handler overwrites the call with a no-op and executes an IMB. IMB
-> flushes only the local CPU's instruction cache. Another CPU that already
-> holds the old instruction in its Icache, or that faults on it at the
-> same time, still executes the CALL_PAL and takes the fault. The handler
-> then finds the no-op where it expects the CALL_PAL and calls
-> die_if_kernel().
->
-> Accept the no-op as well: the call has been emulated already, so return
-> as for the first fault, and IMB to drop this CPU's stale copy.
->
-> Fixes: 7f3bbb82e0c3 ("alpha: Primitive support for CPU power down.")
-> Signed-off-by: Matt Turner <mattst88@gmail.com>
-> ---
->  arch/alpha/kernel/traps.c | 15 +++++++++++++--
->  1 file changed, 13 insertions(+), 2 deletions(-)
->
-> diff --git a/arch/alpha/kernel/traps.c b/arch/alpha/kernel/traps.c
-> index a4209bca3806..e2d37585cf1d 100644
-> --- a/arch/alpha/kernel/traps.c
-> +++ b/arch/alpha/kernel/traps.c
-> @@ -215,6 +215,9 @@ do_entArith(unsigned long summary, unsigned long writ=
-e_mask,
->         irqentry_exit(regs, state);
->  }
->
-> +/* What handle_entIF() overwrites an unimplemented CALL_PAL WTINT with. =
-*/
-> +#define WTINT_EMULATED 0x47e01400      /* mov 0,$0 */
-> +
->  static void
->  handle_entIF(unsigned long type, struct pt_regs *regs)
->  {
-> @@ -235,8 +238,16 @@ handle_entIF(unsigned long type, struct pt_regs *reg=
-s)
->                            the insn.  */
->                         unsigned int *pinsn
->                           =3D (unsigned int *) regs->pc - 1;
-> -                       if (*pinsn =3D=3D PAL_wtint) {
-> -                               *pinsn =3D 0x47e01400; /* mov 0,$0 */
-> +                       unsigned int insn =3D READ_ONCE(*pinsn);
-> +
-> +                       /*
-> +                        * Another CPU may have overwritten it already, a=
-fter
-> +                        * this one fetched the CALL_PAL: its IMB flushed=
- only
-> +                        * its own Icache.
-> +                        */
-> +                       if (insn =3D=3D PAL_wtint || insn =3D=3D WTINT_EM=
-ULATED) {
+Could we keep the constants out of asm-generic/serial.h though?
+I feel this has no business in there, as the constants are
+fundamentally machine specific even if it was common in the 1990s
+to copy the IBM PC address layout.
 
-This makes sense. A second CPU can trap on the old instruction after
-the first CPU has patched it. Doing the IMB on the second CPU covers
-that case too.
+For alpha, it looks like there are additional commonalities between
+smc37c93x and smc37c669 that could be moved into a shared header
+file locally. As these already define constants here based on the
+board usage, I don't think we need other names for these based on
+what other machines call them.
 
-> +                               if (insn =3D=3D PAL_wtint)
-> +                                       WRITE_ONCE(*pinsn, WTINT_EMULATED=
-);
->                                 imb();
->                                 regs->r0 =3D 0;
->                                 return;
->
-> --
-> 2.56.1
->
+For Q40, I don't see why the board init even needs to touch the
+UART interrupts, as these should already be masked at the
+irqchip level. However the q40 irqchip driver does some really
+weird things handling external interrupts, so maybe that needs
+to be fixed first.
 
-I confirmed that my ES40 took the WTINT emulation path. I couldn't
-tell from that boot whether two CPUs hit the same site concurrently.
-
-Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
-Tested-by: Magnus Lindholm <linmag7@gmail.com>
+     Arnd
