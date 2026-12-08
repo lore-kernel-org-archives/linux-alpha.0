@@ -1,137 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796715849;
-	b=zzrLqX1oN6rDBGtzzwPgYO9Ec8T8hNyOAyaADAkWrqNikt04OX1jOaBPeNtZL7doLbPC
-	 vNsWA2PySXj5c9sgIjOn6uN3gHgIyRKpwRkyV0iSVrEZ/lHHp+8PbU1KcUBdlkEIGrAZJ
-	 Ms19t+nRz+ptG6JeQ0IO5EALAgXfSqosW1Sv7k2egcph42r0eRsrcnRnd3SPzr0bjpNMW
-	 xgftC3eFSQfzt/vTufLpA3cvSb3eVSYK6XyokqhEBZ5yFlnfG1gy6mqwIkK50y5SxSY+B
-	 VjYQycoVT3DsfALkZjIO91gAwDDPMSR5glBzabb080TtjCfKCL71p53VuAlGZ+3Woeg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715849;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
-	b=o3Q/9wR89mXbrZxY589siNw2GmxYhkK1/5gURMPpRA1Ggju0ahvXj2URMYMyJIgzI3r5
-	 Zd/k7LOMEZ9LwFodfB+mMF0zyL4tnI2IjFEPzFbZ9r0iIQvZbvGEzyEJ2pYViJD6ZCEJL
-	 YfJUv+3SKObmf/dblxvmgC9PB813d4+sUH6jASP1USRq3UMwwBwMyi+1oOMur7FdRbMDe
-	 wFSjXR8VASKzkUd7CYdfeDE3UmqA2S5lHhm+cjR4F4PFF6fgFGwC3z+0fjwLsuIvGHT/V
-	 JhdJ3t3eK11WjLn5Cg7XXyl8zByfJxWSJduVNV75G2q5h7LrZrd8TPwlh7TlLv4wULg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796716473;
+	b=hV6BM2LdUz6bWFFQvrR1BsmhrDocQQVqbqQaGstSLeZ9Jt4zua4Q3L4qLVzlPw68p2G3
+	 iWR3/1NN8mOiHtrR9XRIRTsGNSpZsI/lipLnOYHSFWNIRIXuKB46a6XT9VfzDGqIzMp+L
+	 AajDbM6k1fFdGiAtXorfRHfojTPTCkO3O29GaH1y5Fog/vmSqe38d5fIeIOL9oubLytnA
+	 cF6y8+Meyr6hMyZxMKg6MLe62DBk7IzhbzYsrKRDoJTT8ZFz0nRVU+065rTwfkKe5Et32
+	 NIXxfhdfCIAiAxOKMUPZENknzA8Ig+fJ6YpnCiMbXEo8XX2GWyGX/dIoaIyHqvB0xSA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Nv+wp7i1Pp3EaZvxJSPJtfXVOIpoIZYviyw5TdZ9Jgc=;
+	b=lfrL3DDxLNdakJBLMJ3/bfUP7W/6nhFdlBsxaBwXdG43n8mfBrczOdqlS9OCA1ynEaWJ
+	 PolxSdK133oSrt4NjY/KNKHOLvHxLpUP2/C+9F+MtzKk8j1lNy2nLoHr4cTUGmLh3bW2d
+	 OBxlDOH9y6nBLst3nH2eFwdf0H305kyAjbOVm6Jj9bdQNPamYe+BnZuBrkMJs9U90Z5Pp
+	 7ZPEUeAmnYuC+vhrZR230liVIJPpvdI0wtOI0byjeO0wtYeH4pzWjFCIPak3peI10Z0Nj
+	 crpthOXDsvK1TOqqsxJ7Jv0JjF4BjpD+KpAVEtMBsGfx5z/oyJXXanIJcFWN6YMMF5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gY98oSMx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D499E606A31D;
-	Tue,  8 Dec 2026 07:44:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B8A606A32F
+	for <linux-alpha@vger.kernel.org>; Tue,  8 Dec 2026 07:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77B8A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE021F00A04;
-	Tue,  8 Dec 2026 07:43:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796715849;
-	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QI23y3oH65n4cgUfXE/Swu419Fi2nQTExYS/HGv5UJlx8s/qXxra4Zd4FnPu6biFD
-	 anB9+OTIQ2jT2L+baGH1Rt0uvEVr3gA06Pnsja49ieUJdfdmHsxkZ4jWb1pDkt+qdC
-	 DJ5UvwTaW2UTzxBTTQT4czvIiygRfY1zso+Az2PD7/K56Q7FIOs2RDhFDNWDwlnhcz
-	 ko0kyRNpHOHSFJw2qL0RLpDsyFuI72jzt6PeTjfYxi0zfQGQwpnP9bAOrsJamwhAJX
-	 eYoR07VAJbdcUwB5OkGg4KhlaOMtstwyfI/ti/rVp1pF7i8Tpr89oV+opUA7EeE6Ev
-	 bgfRSwAHHbyNg==
-Date: Tue, 8 Dec 2026 08:43:49 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Juhyung Park <qkrwngud825@gmail.com>,
-	Yann Collet <yann.collet.73@gmail.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Sungguk <sungguk.na@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-s390@vger.kernel.org,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Corbet <corbet@lwn.net>,
-	David Laight <david.laight.linux@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
-	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
-	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
-	linux-erofs@lists.ozlabs.org
-Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
- vendor it instead
-Message-ID: <axe1NAT1WHz_c6xT@XiangdeMacBook-Pro.local>
-Mail-Followup-To: Michal Wilczynski <m.wilczynski@samsung.com>,
-	Juhyung Park <qkrwngud825@gmail.com>,
-	Yann Collet <yann.collet.73@gmail.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Sungguk <sungguk.na@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-s390@vger.kernel.org,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Corbet <corbet@lwn.net>,
-	David Laight <david.laight.linux@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
-	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
-	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
-	linux-erofs@lists.ozlabs.org
-References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
- <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
- <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
- <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
- <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gY98oSMx
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c50aaad19fbso506936466b.0
+        for <linux-alpha@vger.kernel.org>; Mon, 07 Dec 2026 23:54:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796716472; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eZJ/+Eh3XuiTXtUMerpefQOdTRLuYe6zpfb+SKNOQXrcmj3Q1rxTKWp88g/hzuD78e
+         pK7s3/Bd0cmCN/yU+I1gYxKVQQPXlhmc1wVZLE8WYJO5+TMgjAxQOyzzEb7AYzhIZDuG
+         yggSdG/uFjnOsyklGICPBXN2yz62Pbn+481YPWAMoEOt+23XXw6m4XiqGJbbpGnky492
+         oLTGuKUU5G+VXv/W306EqL6HHXTKP2ozzEx6MPCM6aCyzm+3EBcivZ9vSIz0CgtHW1ML
+         dUqbS97KWTOOO/70Nc/KON9ADdHeWijX3NqMIjicWf4goFxVIRVTK1IIx2wkkVjeWE1C
+         T0sw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Nv+wp7i1Pp3EaZvxJSPJtfXVOIpoIZYviyw5TdZ9Jgc=;
+        fh=0HAk9akgwbya1G6Pd0pkQ98GZUqOyWylDE98EuGrjFI=;
+        b=cQ/ovLZpliGwhGnCgWpi3DqUhjAY5OhtRYNe8ONEhP8octkdkQC53+sNWdMFfxqFOu
+         nfZtlcNgLGH+VUU2tJqDJgX91FQVUaT73z398S1kGdPBixqbqz7mjZs9mUUgxrzb2m+2
+         Kel3Qh80vn/oWDzNUaMXKkbbYTGzcjOCQxiz6Fx92z+II60O/W9fBgWTVN8XlBA2k411
+         9atV9oLcnTTLiRaPbzoLi5SGwhM2vduBBHhLzlfHH+qqIcb05NvfC3Upp8XNd4GwFl6D
+         ZPM3vNt+wfFSMEtMzlhO7U2UgrKHZevRzQ2hbJQywiyFKMh2Cw5N1U6QcyGXYO3p6vGR
+         BoUA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796716472; x=1797321272; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Nv+wp7i1Pp3EaZvxJSPJtfXVOIpoIZYviyw5TdZ9Jgc=;
+        b=gY98oSMxq8uHcWdJAdbUlQLBsavc+g6eJ+wM0kj3uw7Kufjo91ZziUSO+aDXhYwzXH
+         +IUUHr55+VOoFyxeJ+oKTC85UuIktloLBAiTdyPAxrq08kZYqQ+0jzBPsz1igtFnYfmV
+         0edKKOSTpr806XicKlNfrkub6Qa7ZCsYhaXPt+IWme8Pmh/UyrsTZaXbS5FiHugfJqJZ
+         rJMgzNVAlFRwiwZdfd3j5XQJ6MrIrbCDFqukWGQN5PaUnXcc2ZVy7VX/COaupuvt0+t3
+         RPOxMkAQhFVmdhjiXWkIQWIj7VwJ2ACH76wSm6gEKb5pIG3g4iAjPvJNoz+svrq45YvB
+         Va5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796716472; x=1797321272;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nv+wp7i1Pp3EaZvxJSPJtfXVOIpoIZYviyw5TdZ9Jgc=;
+        b=H/eE24eRtAYaPhp5Ltx93zo8laoxlZSifamhJUhy4VAUoYH3zdgeT0tYmnXnlF6ehM
+         7jZM1nNnXTTLm7+6T2Ui0cZ/QadjsY0OUr2PywEhos19bkfbjcWMT7TT+jeaKUjqvAoG
+         HCt9ppas2tonGZRp57F+VcgJT5iIUl+7znOJVrXgWC9M100oLsy0m3i2reQqmRHZQAj4
+         JfgrK579xK+Kl/OTX+BoeXBjieLm40tDhIAcE5/7bAcyOk8wjciuGVSVQ1IdkhAzIvvR
+         F8FZDwq4h0CUAd9UJwv2w9zbXTR/Wk14Jo6UnWJBV1btGxxxwZrX88vvCjkIwCcypq9a
+         bDaw==
+X-Forwarded-Encrypted: i=1; AL+hErFs3zdibbKQ50NFswT0fu7ZYIxuA5Uitr57aeJhJxm/kY/HLnHXwAY1LAa74iQZU/oWnx5OtBSDcGs2mA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9uOQRyGEtbYoxdMVJYqa1b/dChGpmfr8EPSNiFGXe0UXt8AZwd
+	twrp9Y5mO2QXahC4W4pz8UBl6jdOOn8Tnj6BpqbHgilHkUGu9ZPi1hyDRSWatFppz+eOWeyFeCd
+	s4+UpGo+CJOTmAffjKrJCfz2t3m7le4hprHUXV8I=
+X-Gm-Gg: AZFdTZcc0dHIPwXA42/vs8JqLyMpkeD71IX5fKA3GHWCoCtTe5RGrjCSO/ODIsEsATt
+	1CNP0EqKm5B5JlzHrlAXfTMR81nGhdZChy1KRgDlYhY8lLOj3/qK41Wnb6JrxxcwrpbJjK98CCn
+	wiw8unTVgbkA/Z8BihiT0yYKLCkC7S5bKeqE0Mjxs/OwvTA9F0orloNd1QOOzcCjvNBnXNgPyf2
+	/QVbxUL/5qnNIoa9zUTr54m1qSaWpLHm3z4i0ggVv7U4pv+h7LawFCBTCE/Jf9IHBN5VHgfn4vC
+	TAJTDKjkVoPKe/xjiVqw7MG7eviHj+k+CHU46AJMjGDG9yXcg9pzm/HLp2aAozXwMjExprfoLB4
+	QdJv8yMtVHWo+CilgL4E1JRy9YjF7Rkjj8V8IjY/g0oDUw/4xQg0luIbGrq+V9Zbc8U0kt4o6hF
+	0iCQeyIzE53CdtdK2/D4e7rUwcAI7UxeKeBbu5KgFRtOoM
+X-Received: by 2002:a17:907:73c6:b0:c40:80eb:c543 with SMTP id
+ a640c23a62f3a-c5261eca96fmr795325866b.4.1796716471678; Mon, 07 Dec 2026
+ 23:54:31 -0800 (PST)
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -141,74 +105,93 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
+References: <20261207-alpha-rpcc-smp-v2-0-12c3c524cf34@gmail.com> <20261207-alpha-rpcc-smp-v2-1-12c3c524cf34@gmail.com>
+In-Reply-To: <20261207-alpha-rpcc-smp-v2-1-12c3c524cf34@gmail.com>
+From: Magnus Lindholm <linmag7@gmail.com>
+Date: Tue, 8 Dec 2026 08:54:20 +0100
+X-Gm-Features: Aa3M54pnvgMdxJz3-22OUZltahCSqhL6_ax92aUgGuof86WSfkCJC9uoC0z2RZQ
+Message-ID: <CA+=Fv5SqRtkoPm-gEa0djT-Lsjs_6zwZO2MJ+msP+uxJGJmzhA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/3] alpha: Do not oops on WTINT that another CPU has emulated
+To: Matt Turner <mattst88@gmail.com>
+Cc: Richard Henderson <richard.henderson@linaro.org>, linux-alpha@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Michal,
+Hi Matt,
 
-On Mon, Dec 07, 2026 at 07:44:55PM +0100, Michal Wilczynski wrote:
-> 
-> 
-> On 12/7/26 11:11, Gao Xiang wrote:
-> > Hi Juhyung,
-> > 
-> > On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
-> >> FYI,
-> >>
-> >> 1. The 'current' macro rename is merged upstream:
-> >> https://protect2.fireeye.com/v1/url?k=ba6d4c94-dbe659a2-ba6cc7db-74fe485cbff1-25b24f9b970be76c&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2112
-> >>
-> >> 2. Latest LZ4 tag causes EROFS decompression corruption.
-> >> I've been personally running latest LZ4 and encountered this recently while
-> >> working on Android.
-> >>
-> >> This was fixed upstream via https://protect2.fireeye.com/v1/url?k=412bb13f-20a0a409-412a3a70-74fe485cbff1-d3e4a4bb5a70934d&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2102
-> >> but not released as a tag yet.
-> >>
-> >> Once other merge concerns are resolved, might wanna ask Yann to drop a
-> >> stable release. I'm sure he'll cooperate if it's for kernel merge.
-> > 
-> > Yes, thanks for catching this.
-> > 
-> > LZ4 v1.11.1 codebase is now broken, it should be fixed before
-> > this series lands into the kernel:
-> >   either this patchset merges the inplace LZ4 fix or
-> >   wait for another new LZ4 release tag.
-> > 
-> > Thanks,
-> > Gao Xiang
-> > 
-> >>
-> >> Thanks,
-> > 
-> 
-> Hi Gao, Juhyung,                                                                                                                                                                                                               
-> Thanks for looking. v3 already carries that fix as patch 11 sets
-> LZ4_DECOMPRESS_INPLACE_MARGIN() to upstream's new + 65 lz4 PR #2104.
-> 
-> Agreed it is cleaner to take it from upstream though. #2104, #2112 and
-> #2230 are all merged, so v4 will pick those upstream commits and drop
-> the override. I've also asked Yann for a release with them in previously
-> closed #2230 PR thread [1].
+On Tue, Dec 8, 2026 at 3:14=E2=80=AFAM Matt Turner <mattst88@gmail.com> wro=
+te:
+>
+> Where the PALcode does not implement CALL_PAL WTINT, the instruction
+> fault handler overwrites the call with a no-op and executes an IMB. IMB
+> flushes only the local CPU's instruction cache. Another CPU that already
+> holds the old instruction in its Icache, or that faults on it at the
+> same time, still executes the CALL_PAL and takes the fault. The handler
+> then finds the no-op where it expects the CALL_PAL and calls
+> die_if_kernel().
+>
+> Accept the no-op as well: the call has been emulated already, so return
+> as for the first fault, and IMB to drop this CPU's stale copy.
+>
+> Fixes: 7f3bbb82e0c3 ("alpha: Primitive support for CPU power down.")
+> Signed-off-by: Matt Turner <mattst88@gmail.com>
+> ---
+>  arch/alpha/kernel/traps.c | 15 +++++++++++++--
+>  1 file changed, 13 insertions(+), 2 deletions(-)
+>
+> diff --git a/arch/alpha/kernel/traps.c b/arch/alpha/kernel/traps.c
+> index a4209bca3806..e2d37585cf1d 100644
+> --- a/arch/alpha/kernel/traps.c
+> +++ b/arch/alpha/kernel/traps.c
+> @@ -215,6 +215,9 @@ do_entArith(unsigned long summary, unsigned long writ=
+e_mask,
+>         irqentry_exit(regs, state);
+>  }
+>
+> +/* What handle_entIF() overwrites an unimplemented CALL_PAL WTINT with. =
+*/
+> +#define WTINT_EMULATED 0x47e01400      /* mov 0,$0 */
+> +
+>  static void
+>  handle_entIF(unsigned long type, struct pt_regs *regs)
+>  {
+> @@ -235,8 +238,16 @@ handle_entIF(unsigned long type, struct pt_regs *reg=
+s)
+>                            the insn.  */
+>                         unsigned int *pinsn
+>                           =3D (unsigned int *) regs->pc - 1;
+> -                       if (*pinsn =3D=3D PAL_wtint) {
+> -                               *pinsn =3D 0x47e01400; /* mov 0,$0 */
+> +                       unsigned int insn =3D READ_ONCE(*pinsn);
+> +
+> +                       /*
+> +                        * Another CPU may have overwritten it already, a=
+fter
+> +                        * this one fetched the CALL_PAL: its IMB flushed=
+ only
+> +                        * its own Icache.
+> +                        */
+> +                       if (insn =3D=3D PAL_wtint || insn =3D=3D WTINT_EM=
+ULATED) {
 
-Thanks, but that is not a blocker for this series.
+This makes sense. A second CPU can trap on the old instruction after
+the first CPU has patched it. Doing the IMB on the second CPU covers
+that case too.
 
-> 
-> Gao, could you have a look at patch 11?
-> 
-> [1] - https://github.com/lz4/lz4/pull/2230#issuecomment-7492288313
+> +                               if (insn =3D=3D PAL_wtint)
+> +                                       WRITE_ONCE(*pinsn, WTINT_EMULATED=
+);
+>                                 imb();
+>                                 regs->r0 =3D 0;
+>                                 return;
+>
+> --
+> 2.56.1
+>
 
-Thanks for the explanation, yeah, I checked it,
-that is fine.
+I confirmed that my ES40 took the WTINT emulation path. I couldn't
+tell from that boot whether two CPUs hit the same site concurrently.
 
-It looks okay to me now.
-
-Thanks,
-Gao Xiang
-
-> 
-> Best regards,
-> -- 
-> Michal Wilczynski <m.wilczynski@samsung.com>
-> 
+Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
+Tested-by: Magnus Lindholm <linmag7@gmail.com>
