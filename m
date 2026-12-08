@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796679584;
-	b=xP5Vc2sGmkQTLBLYzUKU07InDGzEqG7oDLppqeyXtYXDQQdC5gy2abtcJFkKrADqX4Vw
-	 RfjMC8+Ed1WhJZd9D4I9Wg6RWBJRCFQ7CkLMjR8hUnv12GQrmAQg0G99K+r9gYNxEp+BN
-	 HRkhHUYadlddVdCBZKvge5vfNAP+sCZkC0qwaEKiBvl8hbq0Ho8YrNVfZBYs7I9A+2Wh7
-	 RPDqgZqaOwJfhEhqGsYECesaXNo/LLvMqmWoPA3wSnG2e4PjCmlC7f8FMEp68RzL4Fg4j
-	 hrRvZyvnRy2bq16jeq8Id1tJu1uTFI/HoqwVK7fCw9LDhxkYOr6j+DGrvrPonc6l0hw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679584;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796696087;
+	b=2wgb8tNsB3T11gzhgGYyjNG/1xI0m1kqFePBy+bT8HaakEs4KsLf4zQuBmkcDK/ikWag
+	 SNvUti6Ox+pBACYcPA2dhczrUFYk/NOzn0ZSJIKW6lb0y30qzgQ244rYKkGl0dB42FmBc
+	 smeJEf/M7efBcKORcSFgTS8oMt9dOGWTan0CnuRpDXOF1U2aJtWk6Txg7zI5aGERYwWdH
+	 oWt6wZrBDBCEZPNaTXfRrYfE/kXBASac9Kiv8e3oZLXZhh8OHFeS1ILfPXakgFcAwO80P
+	 9o2SzwtNz2TCGbtq8fpgGQZui77OUm+QGO84OpO9qvL8RLadyhlAhkOCQCIRYmnDqMQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696087;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=e43rJ2pWrWUpNHwpJGIdGR95CUQFa7he+JHVMDNAZaM=;
-	b=hpqTLIGh74ciD0wL1oX/McJ33HaJfkgRHGpb1TnFpZD9LApDdXbQQv9kRay4HyXQ05mM
-	 b1DQaLgLKPIHvh5tO7n5rnPtdUKsn7YGLWryQFgz8Ru/2vNUJbMfRtsla5Kjpz2iFBoux
-	 2HYRdcgsT1hkauoGGTlWumpIMgHKz5/3SlacNBuTE7rID1QGmBSPuqRlfgdsDBYte8Dv6
-	 AY2rmB5PfCJ0YHGQ9Ufbl3PvqPaltd4YijuJzXGZj2D/2ivE+EbwIxvj1tzqMBvuYX0n3
-	 YVSkZmM4WJODMRnBd2gcc9rciunN56Y6HPav5DOA6vOa7QKc+qNgp4ifetnY3C5HtRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=tv0QJ1Vd1JsqKRFvtBYk2e8H2/SUDBeOPAbcVp0nBDM=;
+	b=NtfxU8hAgH7M4TDHKAEdAfzVf+GK8NKUlixRNTITc1Rfu+F8KRS6tck7Zh5QT5O1/Hzs
+	 X/2C++akUVSELnXFP6B0JuoKj7SXOxjHvQ50J4TzXgrFREau1atSKL884q9xpiHIiMxKq
+	 QBhyOhw7TqyEuBFcQPxgDKi06aysZfqIWnm0VVK/6C894YmXPuWkoIDxC72jSOQ0yQNuz
+	 ux41qr5nziNuQdZZrTgp5qfsiCNkYGbYlUo2/NI7hfPRCgmYXi6bpzGloaY6AYI75rERR
+	 Gp9T0jEp/J/oj5pE+vEPJyjkbbb8WT4orc8olGnLF51XbEqcpJ07zoaSO0J/uKWij/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHrPDxLp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Rs3qc2/S";
+	arc=none smtp.remote-ip=209.85.128.169
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76BBF606A33A
-	for <linux-alpha@vger.kernel.org>; Mon,  7 Dec 2026 21:39:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76BBF606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00FA606A33B
+	for <linux-alpha@vger.kernel.org>; Tue,  8 Dec 2026 02:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E00FA606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHrPDxLp
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6ba1e22ff4dso4668575a12.2
-        for <linux-alpha@vger.kernel.org>; Mon, 07 Dec 2026 13:39:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796679582; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gbSr2By9UJRs80WvU7gcd+gbh6CeFsSYh3FYUrCCaSsaU2hfPKSvFViU65jAFiF5jQ
-         r2z+EwRTLagvjYhOk06F1ZOPPEOXutvril9O+92tlyqp4h/OYEOLoRp84TMXmGLqTVmw
-         uE+jbxAk/5IfqEJXBWs76pqhKoYDyDj5ENyUwDmgiXXRNzQpACykmvar9Zdev/9rchXv
-         YlJFSRJMTiJUDNg97OhiI5h+Zq4ELeVl4HnrfUEtohxEzvnzMPZnebQAkA+iLVd6Udp0
-         tf+abNiqmG4nMxfaSCw2KLbLrwJD2GcwOm8jLlKVXnSubXYpcktLvHFF214151oIXCi2
-         Fl+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=e43rJ2pWrWUpNHwpJGIdGR95CUQFa7he+JHVMDNAZaM=;
-        fh=unJe1ACBJ3+rAWb6ZI9b7WfQB9y3Yn+WNzAPTVWOLRE=;
-        b=pkJ9pT6pl/0n2a3AmR5FDGIZPqudef4R0jFBgflk/l5VwyOf1/yH17Rfc/nxs+sZle
-         RSx+U8rHKElG73P6Q+JZKUN5oTpi2ddPdIXLsoD0R1zz6J3L/1dGKhvgWLKClgFgOKGS
-         VhZyw7nGpkVDIOZHXaspH9WrXkhkClDgzZ/xC/iMh7fR520XOxecrrK53AiHvrZ3TKDv
-         16fG5tpCzWLDEI+LKKLi+CesM0YTFVLJceaffCHVexKR/RsYj2zGHNlj1UUisWPRt2w0
-         2bZ7j9vBKko64CsnjWmvcXIZiKaRpd0gYHu7MsoXDuibYyTH/V022LVn1vgKLZRGFLAC
-         eRRg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rs3qc2/S
+Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b5e346b658so33329347b3.3
+        for <linux-alpha@vger.kernel.org>; Mon, 07 Dec 2026 18:14:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796679582; x=1797284382; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e43rJ2pWrWUpNHwpJGIdGR95CUQFa7he+JHVMDNAZaM=;
-        b=xHrPDxLpCAhHcAx4eS5eJci5a5SLu4sl4DOsTlj3293kAOwY45rWojnCoLX/KFl4Py
-         ZtMKVRr9UxESGYfpDvHnoh7wBkLdBvbxUYDYiZVuARhxud6oRDYsagTieZSc31OCkGY3
-         /yejMIAHstwo+YJCwSlzKTr7uLWrVYR59WsF4MyGL1PChaWwG2DBRmnlO70OXQvq2Skv
-         /SI9+OJDXu/cxh5EAGFiq9hRtkQeEgfR6iqSyL6WWe1TzsUd2VF+aB/b1gMz4P1b6vl5
-         mNtczZ2gh3pjJzF58+14ln7lath5GXol213li/47trjHGcpsvfXdZXfHvbHMsVCmhtAJ
-         fdUg==
+        d=gmail.com; s=20260707; t=1796696086; x=1797300886; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tv0QJ1Vd1JsqKRFvtBYk2e8H2/SUDBeOPAbcVp0nBDM=;
+        b=Rs3qc2/SibcHHBEN5oVjLb8pdSt01ewMtA5tSnRzcpCMn1tLgslk0quXVe0cF5t63g
+         3uFFetY/bhG+/0mopfhNWRLV9OXsD5Xwl9s9kc7BEL4gQIp0rPQgYa2amOK0e26FYawy
+         jMDGjnL8p1ne7GAotDNYqVebK501yF/lvJbUOD6YKbIT5/LllhBRQUal6i5x+EyWMFq0
+         sMCVmKMw4vXBzppIXkvLKQDKIYAFLIMYcj3KPn2+9dvUNlFwJ/GFVPOdTPHNiJPmwWj2
+         8QtLT3DjvN1ZobJrRQa5iLgZNX+SpDARUnWBc7mGlLJN34WsyHRs8gCknHOz/zRjYfCC
+         Dixw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679582; x=1797284382;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e43rJ2pWrWUpNHwpJGIdGR95CUQFa7he+JHVMDNAZaM=;
-        b=Fff/16aV5mf/7nseUv1SpczwIczFfv9NZdgxYx5uCP3DA2SjMmiSif6m7/srId0uiQ
-         ee8WGV9SiM26DrR3kgaqCRnVPlPG2TP7tGlM/YT7Z4RGnMRqVOS3iInuGampnFrPELn/
-         bvP9fvEUw3Cw+aXG1STApHGCZRNozfBx2fUWsG4HrPkNgMfUNyBP/F1my13RHVPEgW2b
-         fB1z2BgPF3MwHalVNfPG180KJmi55ZOYUWbc/UXhRJKv5rc0RRm1lRGxAZ0KhsDBl9hO
-         GN79aG8X85F3ckur2D+sNYjdMbLKlKUmlSnDjXLd9zLJJXUnsem3C9jXeLV9UW1aYqr0
-         /ADA==
-X-Forwarded-Encrypted: i=1; AL+hErEE+V2QLbBFQt6o0Y9DDgDtArNF4V4LxJFVidDmZHV9zSlEQjFdomDtjHTTdbUdSve8cqY4QoTEKm6Z8Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF21+X0al6s1sgQWHeofEHLZxCVAL3xF3mYbHQllZAHmnuiWm2b
-	x6G9XPWf19DMvAjK1rMsJQVt9tMOVmh0ToP4FUArNMHOy9sRNQJT19z/uGe1UsmbGd+Y9Aoryz6
-	9GLVgMCIrjB448cbePKndWzWObJpcxvY=
-X-Gm-Gg: AZFdTZf+sYGeysnIbx3CWTwM/sErOT+9QRi9jAJpMbrA6TicUyF8ZdEfP5+NWOzf0rf
-	jn54Zi6OochsBEZynfa+pTJ8TUE6nuaGGGdBI8M0yLe9V8duLUwUBX2Iasowzf0x1JCvAuLMbKu
-	MZKhStJc/QUuVygdOyswMYR7llRgDRIguZapTBTzDOkUKr+pVp4c3O25YOWH8/KU8WbZBH+oI9l
-	vjgf2i7IAq0HwcEeAcIhxb8tEFhChtDyjneLlkQA+i2acmomlaT0dWG7ZCimYDiFL9nl5vxZPXF
-	b1h4dgmWWsuAlRXN1BPmK1HZX7tTGVlmxGcYpDUVIC8KD/nz8cASSvagkgWfAd0dyT7wC2+IZ5G
-	SHA96slsvfJHvgFTRB08CAm7Zt0PlNpEBuRzKvWy+aAB5pLNY0tAnEbi9sNIhNM9LdQtzanP7sl
-	mhycLTfgvtc5OuYQGRRH46Es8=
-X-Received: by 2002:a05:6402:1f8f:b0:6b5:7fe8:5275 with SMTP id
- 4fb4d7f45d1cf-6bcc1d221d4mr7327377a12.38.1796679582415; Mon, 07 Dec 2026
- 13:39:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796696086; x=1797300886;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tv0QJ1Vd1JsqKRFvtBYk2e8H2/SUDBeOPAbcVp0nBDM=;
+        b=ToDm7LoZ3Ip9FimZsta2eQrJ55OoBk1iciTFajyCsb1N5AhsqeIkByy3BEKXhvzdpL
+         mechGCkWy37qP4PdfUvWP0rSjHKyHIKTrNA/aYEOItrL9Ig6bacxW0CWvIbYsCBSLDvY
+         pyuq+N/cTn2iOWzkw8FTzLV9btaxMFxWA7x0vKUgku3Rg4yBYfB4HXh5fo0gjtPOH/ER
+         Dl42M7tdlyVINnTgGTGVF9i6WF57oB+Sk2P20Jw37VkIJr2x8yrp7H5GpmkK35dXZHhi
+         mkHYjwYxcw45y3QcYwmhihFtxwn5xA57PfTLkz4gORkGeLRRTgIcR+wQFL3RHAHQpZZW
+         JxUw==
+X-Gm-Message-State: AB4q+uEjLR6dLf7uZlPRla6M4LDslZR8yckSbon0M8XgC6njYjzI76P7
+	jECUnSPYXx0eobnsSgL5nXkWgyLa+6r3bxKnVaHLW6yWnyYlktmJAZxZHB60vE+t
+X-Gm-Gg: AZFdTZevuTH7ICi+aAGrutZXWgj0FAB+seAqcllIBGxDsaHr0nXRrd1wnVBCnUvOkYJ
+	ebpSdcOOKSquf8ZeErZadKhs5RLTjAyJKDrXm5ABDuCMrR0G2ii/ybYAAI+9RlPTr/OQJpCGfxq
+	2GL9hkFhDS3Q1w1hZFNwAwz8V+h87LJnsjbYQ7tUTww+74906mClGXEihCVOZ8DQlnQlLFXunJw
+	dbz9Iup2peQQbNP1u7Hl9nj98hUWdWe2HduHvAvHbQi7mW+A9O+3+DZh4lvLBFa5KeqS6a0IK5s
+	Zn678jl7mAacA/LtX8Z9krU+ls6s3AcsZd2A6PQFOFuAaNxye4snZvbtkIDV1WEUiIT8us9LSfr
+	2kV2f25It3ZvUX9jk2dbABEY6x2xrnqtmdcKnkNQRaCe0y1EXarSzl4jouK0TT4XIc/Ifohgt5m
+	kXYcH662boJyrE/h1VIuD0FKx4qmf60wgo/l0FTXhGSch9/ZDWy+c8oIh6Fn160hyddeyiO4j2a
+	1c1jc2CXfCdMzt45xwCjboCBxaaApvaWlNsF/3n60pAgiFX+sGzXCTO/Hu58DfRz94JEIBMpp/0
+	8nvsuVD3HTTqPcMNQUflWH9RCXPBMtJhi8hueNlYmRPWO6JpvDuc41H+Lkj4FqRXusGY1d0efxw
+	poKKBF12nKswtyyDze1yxnsdEgKwd8QWaaXbYd43GYA==
+X-Received: by 2002:a05:690e:191d:b0:679:9b73:bfaa with SMTP id 956f58d0204a3-67f6ec7710fmr6946703d50.35.1796696085787;
+        Mon, 07 Dec 2026 18:14:45 -0800 (PST)
+Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0c08875bsm5285144d50.5.2026.12.07.18.14.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 18:14:44 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH v2 0/3] alpha: Use rpcc as the clocksource on SMP and
+ without WTINT
+Date: Mon, 07 Dec 2026 21:14:42 -0500
+Message-Id: <20261207-alpha-rpcc-smp-v2-0-12c3c524cf34@gmail.com>
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -105,73 +93,98 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205122309.104396-7-blum@kernel.org> <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
- <axaaB18hgF0mUc7t@kernel.org>
-In-Reply-To: <axaaB18hgF0mUc7t@kernel.org>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Mon, 7 Dec 2026 22:39:30 +0100
-X-Gm-Features: Aa3M54rbLoSU7_hRKNzdBXSJW-mVcKYepnlJ8qvXgoB1nXSAICGTdHZ0z44hM8M
-Message-ID: <CA+=Fv5RwWN0QtAxY0sZZqC2ostN1rdozHxjQrH9ngjKdGDoZVQ@mail.gmail.com>
-Subject: Re: [PATCH 0/5] serial: Share legacy UART I/O port constants
-To: Thorsten Blum <blum@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>, Richard Henderson <richard.henderson@linaro.org>, 
-	Matt Turner <mattst88@gmail.com>, Geert Uytterhoeven <geert@linux-m68k.org>, linux-alpha@vger.kernel.org, 
-	linux-m68k@lists.linux-m68k.org, Linux-Arch <linux-arch@vger.kernel.org>, 
-	linux-serial@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12Nyw6CMBBFf4XM2jFtKSqs/A/DorQjjOHRtEg0h
+ H8XMG5cnuTcc2eIFJgiFMkMgSaOPPQrqEMCtjF9TchuZVBCnaQSGk3rG4PBW4ux85jlKndOS6f
+ MGdaRD3Tn1x68lV+Oz+pBdtwqm9FwHIfw3h8nuXm/ePYfnyQKFBdt07wyRDq91p3h9miHDsplW
+ T4vqTnuvgAAAA==
+X-Change-ID: 20261204-alpha-rpcc-smp-5929dd41d2a7
+To: Richard Henderson <richard.henderson@linaro.org>, 
+ Magnus Lindholm <linmag7@gmail.com>, Matt Turner <mattst88@gmail.com>
+Cc: linux-alpha@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3260; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=wckIpAi+UaOMA5v5DDskYBaqSoZfD6A1zF1kRDY//2c=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLLFM4R937fWvZJ9GLfXcYm2Vv455ylcJU6N07J/rTvUe
+ ObhkpXdHR9ZGMS4GGaKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
+ IZChYxQPkdNj0MgsLi5NLdJNKyhyyMsvSSzJzM8r1ssvSM0rSC/QS8tMK8nIyC8qTgUaoZeXWmL
+ q6uhmZGhgYuloYeZk4Whq4uzsZOjk5ujo7OpkZGluYuBs6WjiamnOwMUpAHONsAIjQ8/r8FW63F
+ zassxnVlTNl5o2n+GR93SfRcpmv2oS+BUv32Jk2OC7QumNotnXSxW7PGdONJxk/i1QtiLTSSLW5
+ +mxXjUbHgA=
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-Hi Thorsten, Arnd, Geert,
+Alpha registers the rpcc clocksource only on uniprocessor machines and
+only without CONFIG_ALPHA_WTINT, which most SMP configurations enable.
+Every SMP machine other than QEMU therefore runs on the jiffies
+clocksource.
 
-On Mon, Dec 7, 2026 at 12:35=E2=80=AFPM Thorsten Blum <blum@kernel.org> wro=
-te:
->
-> On Sun, Dec 06, 2026 at 10:19:52PM +0100, Arnd Bergmann wrote:
-> > On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
-> > > The legacy UART I/O port addresses are hard-coded in many places,
-> > > including architecture code and serial drivers.
-> > >
-> > > Define PORT_TTYS0 through PORT_TTYS3 in <asm-generic/serial.h> and st=
-art
-> > > by using them in Alpha and m68k code.
-> > >
-> > > No functional change.
-> > >
-> > > Thorsten Blum (5):
-> > >   asm-generic: serial: Define legacy UART I/O port addresses
-> > >   alpha/serial: Use shared legacy UART I/O port constants
-> > >   alpha: Use shared legacy UART I/O port constants
-> > >   m68k/serial: Use shared legacy UART I/O port constants
-> > >   m68k: q40: Use shared legacy UART I/O port constants
-> >
-> > I have looked at this a while ago and I think we should remove the
-> > macro entirely.
->
-> Hi Arnd, Geert, Magnus,
->
-> I haven't caught up on all the details here yet, but removing
-> SERIAL_PORT_DFNS should be independent of this series, afaict.
->
-> Should I drop patches 2/5 and 4/5 and leave SERIAL_PORT_DFNS untouched
-> for now, or keep the series as is and have Arnd's patch remove the
-> macro? Any preferences?
->
+Patch 1 fixes an oops in that emulation when a second CPU executes the
+CALL_PAL after the first has replaced it with a no-op.
 
-If Arnd sends a v2 moving SERIAL_PORT_DFNS into the 8250 driver with
-the fixes discussed here, I'd suggest dropping both Alpha patches
-(2/5 and 3/5) from this series.
+Patch 2 makes the WTINT restriction a runtime decision. Not all PALcode
+implements WTINT; where it does not, handle_entIF() already turns the
+call into a no-op, so the counter never stops and rpcc is safe to use.
+The Marvel firmware's Tru64 PALcode is one of these.
 
-Arnd's patch removes the Alpha table that 2/5 updates. The Super I/O
-cleanup in 3/5 is still useful, but as posted it needs a change in my
-Alpha for-next for <asm/serial.h> to expose the new constants.
+Patch 3 lifts the uniprocessor restriction by measuring a per-CPU offset
+between the CPUs' cycle counters, as proposed for parisc's cr16 [1].
+Firmware zeroes each counter separately when the CPU starts and only
+PALcode can write it, so the counters cannot be aligned directly.
 
-Leaving those two out lets the rest go through the serial tree
-independently of Alpha. Once 1/5 is upstream, I can pick up the
-Super I/O cleanup through the Alpha tree.
+Tested on an ES47 (Marvel) with two 1.3 GHz EV7s, CONFIG_ALPHA_WTINT=y:
 
-Regards,
-Magnus
+  rpcc: CPU1 offset 584632779 cycles (reference CPU0, round trip 653 cycles)
+  clocksource: Switched to clocksource rpcc
 
+Two threads pinned to different CPUs, passing CLOCK_MONOTONIC readings
+back and forth, saw no backward step in 30 million round trips, either
+right after boot or after 21 minutes.
 
-> Thanks,
-> Thorsten
+A draft that remeasured the offsets every minute saw them move by at
+most 275 cycles over 20 minutes, with no trend, so the series measures
+only once, at boot.
+
+If the parisc patch lands too, the measurement could move into common
+code; I'm happy to do that as a follow-up.
+
+[1] https://patch.msgid.link/20261204-parisc-cr16-smp-v2-1-1e37fc62aae2@gmail.com
+
+Changes in v2:
+- Rebase onto Magnus's for-next, where the WTINT emulation has moved
+  into handle_entIF() (Magnus).
+- Where a CPU's HWRPB slot gives a cycle counter frequency of zero, use
+  the one in the HWRPB header, as Table 26-4 of the Alpha Architecture
+  Reference Manual specifies, so that such a CPU is still compared with
+  CPUs that give their own (Magnus).
+- Pass the flag just loaded as RPCC's operand, so that the counter
+  read cannot run ahead of the load; a memory barrier does not order
+  RPCC (ARM 4.11.8).
+- Fall back to jiffies instead of using a zero offset when the cross
+  call to a CPU fails.
+- New patch 1: do not oops when a second CPU traps on a WTINT that
+  another CPU has already emulated.
+- Note in a comment that the per-CPU frequencies only check that CPUs
+  agree; the clocksource is registered at the system frequency.
+- Link to v1: https://patch.msgid.link/20261205-alpha-rpcc-smp-v1-0-084c39baee43@gmail.com
+
+---
+Matt Turner (3):
+      alpha: Do not oops on WTINT that another CPU has emulated
+      alpha: Use rpcc when WTINT is configured but not implemented
+      alpha: Synchronize rpcc across CPUs on SMP
+
+ arch/alpha/include/asm/hwrpb.h |   1 +
+ arch/alpha/kernel/proto.h      |   1 +
+ arch/alpha/kernel/time.c       | 267 ++++++++++++++++++++++++++++++++++++++---
+ arch/alpha/kernel/traps.c      |  19 ++-
+ 4 files changed, 272 insertions(+), 16 deletions(-)
+---
+base-commit: 645efa59aedabfdf8304e805c09b96dd1b5da9bf
+change-id: 20261204-alpha-rpcc-smp-5929dd41d2a7
+
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
+
