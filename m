@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796715657;
-	b=U+XKuL39AGoWWslSnbyYLk7X3RQ4ocjEVYadi0gTrs239i4TpvAL49vaYmu9MBLO2S2C
-	 bJMPe0TicZwLDgKevQsupRTkAyQcvY0oZwKpFWAwcUjWSgcnV4IUUXALrUvVl/ZOIRvUm
-	 xs+XFabBe1Iqe/y8hpYyrNxWRYpZbRMdLM2ouTVHDGWlH5LVsDfEclQ1EPLte40Q+9XQQ
-	 gvLA8lnqZjNnCQ+NL6H6RDKraQU1TBbPFc8g3rK4TkX5NMsv2HDZoT+ZjHcaIuQmlrP+q
-	 7N2uSOApdj6w5bcn+dkU2+UbNNue90jqxeFKcJq5OOB+VoVZkNYFwGN+1dyfFQKp2FA==
+	t=1796715772;
+	b=QHunp+WwqeuALSabC6J+OCLjIMUjL/TJB+FcOCrWRnn8vytP9NFQgYNa8LHj0yE2Xs2P
+	 JbvAwYJ3UCzlLRHydhJEwBrEuUV764P+9Ax1SOI4GEgstYw1wVc9OCXT9uVkbspQULfK4
+	 2QAochBW8HswlPix05f5IrGG0SFrR4Uda4KrsWuI0auuC56kloXMg78eRWdYs5KyFT73D
+	 jy5+MN/r9YnIu1INuLKYhJEkYFqJJgMjJnqOLvlREoaxmLTYJ8AMxQ4+eT3t6JtMwc19B
+	 7xPbuiE7f274F4x5YlFJvZjwJCBjqokLZf9oqowlRSRr1PwwCCH6/2zBrSFH2hzJA/w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715772;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fmzxBAFM+x/3hZhJFkykUGkPvinrx6mv3QIlGZfxM/k=;
-	b=CNNy7fncCe1fwu5q2IbrOhnYWpswHqBKfG2nfPX+A4ph7xkbuM6xqxVOyLKClT6/zXXO
-	 Fo8Grv2k6JpGDrZHXJKubQ/OX4a2ed8T0bqYz8tlbh2d6OiZs3TeBANtXMCcbdw8s0Q+N
-	 vbHXdsBK2B7nAjnHIryU5Yk1ssUKBg7BeKx6kNUHHAg0+zdNoyVI75D6dq7Mxr6iWzVxS
-	 2vS4pr/Uex13cRvflaegvC/D0yYh4OOjtwoUIDx38DhP0XCXwpR/TcHKJtacJ3/Vt2XTg
-	 SL5i7Tyb6elFye9cGstOD28DsGQ+BaRpsEd2y6n5SUYxVEHWNK2OJU7/Ntm6SxD2aXg==
+	bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
+	b=hsjmp+ajkE9QcT6ZvBXehJoNpNrudPha5HYpXVY6qjNYnZjr0CaE4Mt79BV5hHKFWZ1r
+	 CcAploH7U4aQGfTYotC7tpi5gxZBCn8FbIDHM53S8uYrPJqWEh6qY/WFy19IWCl1FoPla
+	 DvQEfFL0ygqFC/xAgOJq2PRraJPAmEDuWaL/dcHTl2/Tu8P1sg4Z94zlvbzdFQGTJcHpG
+	 RRa+xSz5MOILJSOhjC6tgYlWzi310AQ5DuokFTSQNr0t23s103B2BMK2inT94u+XJoca5
+	 yDGYzYpmxo3MEDVJtLUQtujaQoUh2jsYGv8O+q57mRCPMMvHqOBAyBCBCWuIGRMyAkQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeHWJknJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chLYq+jg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8610A606A31D
-	for <linux-alpha@vger.kernel.org>; Tue,  8 Dec 2026 07:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8610A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27636606A31D
+	for <linux-alpha@vger.kernel.org>; Tue,  8 Dec 2026 07:42:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27636606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeHWJknJ
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c54f99933e8so390255166b.0
-        for <linux-alpha@vger.kernel.org>; Mon, 07 Dec 2026 23:40:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796715655; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chLYq+jg
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c521de65d01so97617466b.1
+        for <linux-alpha@vger.kernel.org>; Mon, 07 Dec 2026 23:42:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796715770; cv=none;
         d=google.com; s=arc-20260327;
-        b=I/V0I2ZxsZ6LXHyWX2c4H9UbH7+IPJYBgOX6PWepjwJqn1TAB9KEVLaApCD2ae43lW
-         sjgrvC3lH5Amejd4iSWxQuvkrbz6EBl/4x+fmkO5PPeX2lS1+3Ye/p7q5b3pNhkCG7Bq
-         FSdIOD9JbDNB+726FCBnuPrYF9FjCKx1V0FuiubpKsboRrRaNE2zbS95ytWP2+3BkYDD
-         Y9LmtWLDIf2y7ITbDdVUTItbtCfTwwxrsbZ9xC5ilmjgY3sv2UI6/qoZu8MJZKa6u4A5
-         g8zdXrHvBsFGWmyB8oalo23ZBrwLY2QYjfsK5hMr7PoZCFF4fLEuFmRpNv43Oybpj/01
-         cAzA==
+        b=EA5QoCGzCtn0FLWtWc/zUkYNi32W33+5ijE5DhY7B1lAkkIfbGuQKyMa6oaSWdw57s
+         Q514KlDzg4wUjKaWllcxXBxch6oHENgN5P3JR8q4SIVs9ZMrlPSD6ztcfzCHPGU7VITj
+         /9l0L0UqWb+9xVfXBh16+d1V9sN9mCEAZ18XMEPuuBw78FeQSxM8VE0vwBbOxFxeZcTj
+         07YIaaHbNJVgVoIyamEJRmtknPRk6/Varly5hIzR6Fz59Hz0ALwMcwtdPtH5w3wwh0Qb
+         YoYLD1CNb6e0bXup3lh5a5SFi2PR3KRd86qf6ge5O/38ca8tUyfBM7DlqU8g2HBQLWQ7
+         WXqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=fmzxBAFM+x/3hZhJFkykUGkPvinrx6mv3QIlGZfxM/k=;
-        fh=f/5+bJPdeZVFGZ6yA4KukhGfjZ0MvTkXJQTemlzBfNw=;
-        b=a7Bx7t2NLXuZIeHIEcXhf5VMNTs7n26YB9YvBgLvb0meXmYqjtIM8EPUQbJjZZFovU
-         XvWnPCdZiIzGmg1VETey3aVFILPiW10jnnKidB13izCseqx4ce2oCZoKKhMwAoKruJq/
-         Pa6wc0bw6xyaLZlKILfqmCkjn3RwaBafe5IJ/n8wv1YdTszzATrkZI1TLlZ20MYNhHxo
-         ZB+jw/5rsU4SmVg7STzT9DIDKkdqrKqFsojQvJBZMVFqAs8zWz9hVLE22rav+3JiU1oq
-         iccxl/H9Rpzvb9xHcPBCNWYM3t1EPMXL5ebPljnUo1iEU+544YSTbyr2qXLz/Gc47XWb
-         csFQ==;
+        bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
+        fh=mey2j4aaZDjz/orOJKAVLK/UL730/3LvV5bBwz+QIKs=;
+        b=msCroIdSYDo+wcLrwu29IGJYjsJMQxtnp94NA92WDP3nqi+MZt1w88rXZkWFo9lhcd
+         5O7hYEcVtAGD1fqZv0phdQoLXg5P/ydbhMJgHT6GsnuhKbIzs6YlzM/ohvzusn6OmMGa
+         9lkd5IblsrHCtkZ6cLZBIxKoqThBgEnAIQHm7dmJM95O2nJ61gMCO8g+gOI7Hypua0Rx
+         TcRTViP4jm9F3RJn2eMNhZcmA4cyvZGhIrC+xVa14ryomCDhabevsBjFMmee1c8Iy6oQ
+         +fjjvLgtwax7wlXgXZ8LXHehLREVoaIqcfFdKf+igv7jxsfJMfLDu7jdg6xM+DNemLjZ
+         nS/A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796715655; x=1797320455; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796715770; x=1797320570; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=fmzxBAFM+x/3hZhJFkykUGkPvinrx6mv3QIlGZfxM/k=;
-        b=ZeHWJknJY6Frf1FYTERqNSvf1NN9kyRcdmB6077dbaj+JpLrCsOU4+7c/MudCLf2g5
-         xq3M1057tjQsWuXcG0dB6j8qZDrVoMt3WR1l0JNaYHeg7Kmo8g4bB94oq5rhEHOy7K8A
-         MpTU3/kebKtjWH9WHyVLQIv2g0Q4ZKIxDVMnlMG15QMbNx0+Yj5jlM+No6ZgKEvTiWGY
-         0iijmHBsqJdilkw2FLXJYT5wNcAo9OZ+0GodDvg/VRlj1V0LCe/E5VwMwIEUVDqzEXBZ
-         zpoMHI8Br0NnS71dDWrZDkCaJ5hkOBd0lw4RyyrgeiiWnAdRtfrmYS1uhCqwt7wLufP4
-         eXhA==
+        bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
+        b=chLYq+jgtcwnRWg0B5rdmH2A9Q7UHJuw8f6bhI1TwSZtFKN03XTKikkWfR5K/qmNPr
+         qL8JAkD5iO8vPgdvxUS3YzFWJUWmLA8J2x5R/jBsSry0xjK/z/A7q6H1b6apLak83Jwy
+         PHuYZDoy/ZaOtvrfZxPBFRUpIyZ4s3cC6xtpzRv2+G7kHkf13oPH+YiZVC/3fCXeEEUu
+         pJZq7jsQxL5IM00jPekOiGXRQRXbUiRCxgD/rxMyOKP425pwUCPIsltiEZTlE2JsATYI
+         S3thUtl/cngDIyG4DXpa54x5O0+B39t7QH5ZKyIU920JMj0JNB1m9QJzEPHyujzgukIE
+         0duQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796715655; x=1797320455;
+        d=1e100.net; s=20260707; t=1796715770; x=1797320570;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fmzxBAFM+x/3hZhJFkykUGkPvinrx6mv3QIlGZfxM/k=;
-        b=P9cCmEdhZhOg4YeN8LukHZmb9BSb0PtE0e+t/Ty9cxXF6BSaLznJDGbEI86CB5dh7T
-         KgHKkkz9SKltboPQ9QkHX79RfsC0at97nzS0OfxHS8Yc+JoHWot9hSRSlLTMEYJ7364K
-         9MVVmcGm1B9iPYwkZMbwcfFj8Remty++RrrkqMJ4Rsonz54FUZVgSgf/qaOczFfqwBba
-         7pFojy/qSOFPrEoFiuP4iYdyiyKsSKEmNet+dBOTP6WTfcAXLVPCQaF7VuhVgqfFDjFI
-         nwtUtV5LUz+DAXxVQEnUZHqgIot3xMaW4kpwBserx0TqPbb4ZX7QMY3X5BqSb+m40k9F
-         ANpQ==
-X-Forwarded-Encrypted: i=1; AL+hErFzLGe2JJke9z/1mUoAvVJQygrWZKEQu55niV4DzfTOa5BsadTOchAP7P94FeiA5/zLAAPwS3+hDwoKGA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ouStRvD9qaQjzB+Wp7zwI6VI6asMlGQam93F6SliFImAa48ZD
-	oyzNFLhF8Bo7MTXzGuFFVjDKw8J/9vL/DgiOAziyTisPuNwFi08EHUltmdZVdg/k7lNLGAFSYHZ
-	voAYvm/tzeBKim/p1p8qzwS3g3XfCpLM=
-X-Gm-Gg: AZFdTZfWGZWO6CrGCFaQtTKUusKGUMFDb/HcASfpPj57beNH5trKcmwi3lFhoaPEmfJ
-	XJdCr1di7yxb1AJ+7mz2S26nUboy9zOybJZE1ycr9T6RMbEGYCWbCfbnR/k9FhHe67jBetuE0xF
-	6Vv5qFmda4ADjDS96FR4Wav3X1eb3x9WQXXsHjksNk0+OH/AJPqkA1QCKIIscw8/G6Le9Wcsjqe
-	BYI3a9Ll9zHLOVxWB7u+pamdOsarHY17bWHEQ8ENk7eSdG4dA1fbE7u0DDDiwkx1lqBgYiEI5Rz
-	424qv8lveIWdgzZbYmojcSqzcSquKo8B9KAqbw1KluXeJInrNV0x8+gw7MuFm+wCHkDqgcW8MxN
-	d9v83ablTGpbBJ2BTHV2/+g0rSkZz8nBb7Dmh4SuGVJ0MRkeH71qHR+DRoGUid3w9kT4sTxYD6i
-	v7X69WfGklzJHQWESUmsNw2/U=
-X-Received: by 2002:a17:907:2da5:b0:c52:76ec:9dde with SMTP id
- a640c23a62f3a-c5276ec9e81mr756955966b.34.1796715654609; Mon, 07 Dec 2026
- 23:40:54 -0800 (PST)
+        bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
+        b=vLkqn7TyY94i4Kd3uUUgl98Zgt+Pq0cSIeHfQ0d2QYX0cNPQ+yZ6dbAmdOGhWJNTVd
+         h45rpPuNtsrVPbnGYvmFlELkl5TJvX3FadaSPI0azABhJURxfGuo48OJ8eS7p1lwYRSu
+         EfR3dKdqAh7goSQbdFCmy3WsPNG7bCQrzkFa4oYvPXho1T1hEyrQ0SWH3sNodbVQ/dAp
+         6gVEDRJL8/DCxAf3Q5k1xUPKnaOzkFJqH4WuEQEwz/G+tWkSEqy8/QJFQN8mMUMhQFLL
+         lnoreZ1W8N9qZvHBZCc/vWN+cZZ3dKh14LZTnLgNm+6moyJ4WzcOzLLkxio7tvNB97wX
+         X0cw==
+X-Forwarded-Encrypted: i=1; AL+hErFzloxM142aWVAVbkLYcf31vFAuh4KN/RhIuaCJGIJM09Gyn+KJZ1HoDgdrpecZCkp+Cw648hbS+rkvYA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z84riCap2QBBZKIYI5XC74gBIa0+sxQX3hEiohlusbGwARDBf3r
+	oeLl8z6f7wLiFM0k3JYDmKyYo/37MMpJJPLfNgBMYk0iXXVmHydHkUtOQzImtHMsa9mHGJtUZmX
+	L5mHfTTDBehOdFNSybWP6TxVRJj+DHs9P23D+N5g=
+X-Gm-Gg: AZFdTZcUNVB/jTT0t9jwSh9z6X68zLrYHQEINicOUuIGn94x8J8NNQojPvFGGISErrs
+	YElXpPBy3uHY9N4zCeyqL49l1KZhASOMc4oV8SxAOiZQrsYYxsJEKYiBXNdswyVtlrq4KJz0n3m
+	KPTBXbMjFCrlQs0UzKbCPi11R2bz7Grvqe1TpsXOwlAFIsZTp95ZZpuDdpWAmfk3JNJ8zAx+ll/
+	Wo71+z1lE4CLgoQJ3JfP5FFcH86qZ9oZKiOA2NOTug699bCARHvvova+dYfu58uoxcxLRADxn/p
+	rL/NLZd3QkKYBG/RdDIcFpztTWiuVE0T55bxoxlKjM/mUpP/cM866RQUDuvfLa6PfBODk4HGCp2
+	AfsPBu8e/SHGIBxnejkv3C8FvX4WyrtTE7+27Yl2YCaKM1fB9xfuF2PZ7cVX7RZO2Wjia4ZzAR5
+	UCUpXRVSihHgVOSPFmZf0mJsEA
+X-Received: by 2002:a17:907:60c9:b0:c51:c6e1:3cf4 with SMTP id
+ a640c23a62f3a-c5261ecb436mr817248066b.6.1796715770451; Mon, 07 Dec 2026
+ 23:42:50 -0800 (PST)
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -105,13 +105,13 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-alpha-rpcc-smp-v2-0-12c3c524cf34@gmail.com> <20261207-alpha-rpcc-smp-v2-3-12c3c524cf34@gmail.com>
-In-Reply-To: <20261207-alpha-rpcc-smp-v2-3-12c3c524cf34@gmail.com>
+References: <20261207-alpha-rpcc-smp-v2-0-12c3c524cf34@gmail.com> <20261207-alpha-rpcc-smp-v2-2-12c3c524cf34@gmail.com>
+In-Reply-To: <20261207-alpha-rpcc-smp-v2-2-12c3c524cf34@gmail.com>
 From: Magnus Lindholm <linmag7@gmail.com>
-Date: Tue, 8 Dec 2026 08:40:42 +0100
-X-Gm-Features: Aa3M54pHf6t1-gMl1wyY4wxPZtpneBfJqQq6Qxnm_fWAUo4eANY5XkTijR9zz1w
-Message-ID: <CA+=Fv5Sy3n4V5efb9sO32gWvsgRr36rAQP6tiyfeQUH4pEtjVg@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] alpha: Synchronize rpcc across CPUs on SMP
+Date: Tue, 8 Dec 2026 08:42:38 +0100
+X-Gm-Features: Aa3M54pYSz8bF6yWIbMspU-FuHha4ogbf2fbYqEmr7fw-uU9arO5sXKxOOfaCAM
+Message-ID: <CA+=Fv5TGCtwV27+6tXgNj7wvOp=e=-x_NpvAaOVBPFKBECUeew@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] alpha: Use rpcc when WTINT is configured but not implemented
 To: Matt Turner <mattst88@gmail.com>
 Cc: Richard Henderson <richard.henderson@linaro.org>, linux-alpha@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
@@ -123,386 +123,166 @@ Hi Matt,
 On Tue, Dec 8, 2026 at 3:14=E2=80=AFAM Matt Turner <mattst88@gmail.com> wro=
 te:
 >
-> The rpcc clocksource is registered only when the HWRPB lists a single
-> processor, because the CPUs' cycle counters are not synchronized. SMP
-> machines therefore fall back to the jiffies clocksource, with a
-> resolution of one tick.
+> With CONFIG_ALPHA_WTINT, which most SMP configurations enable, the
+> rpcc clocksource is compiled out: CALL_PAL WTINT may slow or stop the
+> cycle counter while the CPU waits for an interrupt. But not every PALcode
+> implements WTINT. Where it does not, the call raises an OPCDEC fault
+> and handle_entIF() patches it into a no-op, so the counter keeps running
+> and the kernel is left on the jiffies clocksource for no reason.
 >
-> The counters cannot be synchronized directly. Firmware zeroes each CPU's
-> counter separately, in PALcode reset initialization when that CPU starts,
-> and only PALcode can write CC_CTL. The Marvel firmware's Tru64 PALcode
-> never writes it and offers no CSERVE function that does; Tru64 itself
-> never corrects the counters, because it does not use them to keep time.
-> On an ES47 with two 1.3 GHz EV7s the counters differ by about half a
-> second.
+> The Tru64 PALcode in the Marvel (ES47, GS1280) firmware is one of
+> these: its WTINT entry is the same stub as its unassigned CALL_PAL
+> functions, and on an ES47 the call traps.
 >
-> Instead, keep a per-CPU offset that the clocksource read adds to the
-> counter, the way the parisc cr16 patch under review does, and measure
-> each CPU's offset against a reference CPU before the clocksource is
-> registered. The measurement is a ping-pong over a shared cache line with
-> interrupts disabled on both CPUs: the target CPU reads its counter, asks
-> the reference CPU for a timestamp, and reads its counter again when the
-> reply arrives. The reply is assumed to have been taken halfway through
-> the round trip, and the round with the shortest round trip out of 64
-> wins. The counters are 32 bits wide, so all of this is modulo 2^32.
->
-> A counter read that must follow a flag passes the flag as RPCC's Rb
-> operand: RPCC waits for that operand and nothing else, so a memory
-> barrier would not keep it from running ahead of the load.
->
-> Measure once, at boot. On the ES47, measurements repeated every minute
-> for 20 minutes differed by at most 275 cycles with no trend, so the
-> counters do not drift apart. Alpha has no CPU hotplug, so no CPU needs
-> measuring later.
->
-> An offset cannot correct counters that run at different rates. From
-> revision 13 of the HWRPB, each CPU's slot can give its own cycle counter
-> frequency (Tru64 reads it there), or zero to defer to the frequency in
-> the HWRPB header; keep the jiffies clocksource if any two CPUs' effective
-> frequencies differ.
+> Always build the rpcc clocksource and record in handle_entIF() that WTINT
+> had to be emulated. Register the clocksource from a device_initcall()
+> instead of time_init(), which runs with interrupts disabled, and before
+> that call WTINT once with interrupts enabled: where it is implemented
+> it returns at the next interrupt, and where it is not, the emulation
+> says so.
 >
 > Signed-off-by: Matt Turner <mattst88@gmail.com>
 > ---
->  arch/alpha/include/asm/hwrpb.h |   1 +
->  arch/alpha/kernel/time.c       | 235 +++++++++++++++++++++++++++++++++++=
-++++--
->  2 files changed, 226 insertions(+), 10 deletions(-)
+>  arch/alpha/kernel/proto.h |  1 +
+>  arch/alpha/kernel/time.c  | 40 ++++++++++++++++++++++++++++++++--------
+>  arch/alpha/kernel/traps.c |  4 ++++
+>  3 files changed, 37 insertions(+), 8 deletions(-)
 >
-> diff --git a/arch/alpha/include/asm/hwrpb.h b/arch/alpha/include/asm/hwrp=
-b.h
-> index db831cf8de10..5469c97b9733 100644
-> --- a/arch/alpha/include/asm/hwrpb.h
-> +++ b/arch/alpha/include/asm/hwrpb.h
-> @@ -114,6 +114,7 @@ struct percpu_struct {
->         unsigned long console_data_log_pa;
->         unsigned long console_data_log_length;
->         unsigned long bcache_info;
-> +       unsigned long cycle_freq;       /* HWRPB revision > 12 */
->  };
+> diff --git a/arch/alpha/kernel/proto.h b/arch/alpha/kernel/proto.h
+> index dc4ae0e0ed05..28150670bb83 100644
+> --- a/arch/alpha/kernel/proto.h
+> +++ b/arch/alpha/kernel/proto.h
+> @@ -189,6 +189,7 @@ extern void do_entDbg(struct pt_regs *);
+>  struct allregs;
+>  extern void do_entUna(void *, unsigned long, unsigned long, struct allre=
+gs *);
+>  extern void do_entUnaUser(void __user *, unsigned long, unsigned long, s=
+truct pt_regs *);
+> +extern bool alpha_wtint_missing;
 >
->  struct procdesc_struct {
+>  /* irq_alpha.c */
+>  extern void notrace lockdep_on_restore(unsigned long ps, unsigned long i=
+p);
 > diff --git a/arch/alpha/kernel/time.c b/arch/alpha/kernel/time.c
-> index 7a5aa0ce5ac5..f0f1e632efad 100644
+> index 4d01c392ab14..7a5aa0ce5ac5 100644
 > --- a/arch/alpha/kernel/time.c
 > +++ b/arch/alpha/kernel/time.c
-> @@ -44,6 +44,8 @@
->  #include <linux/timex.h>
->  #include <linux/clocksource.h>
->  #include <linux/clockchips.h>
-> +#include <linux/percpu.h>
-> +#include <linux/smp.h>
+> @@ -246,7 +246,6 @@ common_init_rtc(void)
+>  }
 >
->  #include "proto.h"
->  #include "irq_impl.h"
-> @@ -249,20 +251,232 @@ common_init_rtc(void)
+>
+> -#ifndef CONFIG_ALPHA_WTINT
 >  /*
 >   * The RPCC as a clocksource primitive.
 >   *
-> - * While we have free-running timecounters running on all CPUs, and we m=
-ake
-> - * a half-hearted attempt in init_rtc_rpcc_info to sync the timecounter
-> - * with the wall clock, that initialization isn't kept up-to-date across
-> - * different time counters in SMP mode.  Therefore we can only use this
-> - * method when there's only one CPU enabled.
-> + * Firmware zeroes each CPU's cycle counter separately, when the CPU sta=
-rts,
-> + * and only PALcode can write it, so on SMP the counters of different CP=
-Us
-> + * disagree. Keep a per-CPU offset that aligns each CPU's counter with a
-> + * reference CPU's, measured once before the clocksource is registered.
-> + * Only the clocksource applies it.
+> @@ -258,7 +257,7 @@ common_init_rtc(void)
 >   *
 >   * When using the WTINT PALcall, the RPCC may shift to a lower frequency=
 ,
 >   * or stop altogether, while waiting for the interrupt.  Therefore we ca=
 nnot
->   * use this method when the PALcode implements WTINT.
+> - * use this method when WTINT is in use.
+> + * use this method when the PALcode implements WTINT.
 >   */
 >
-> +#ifdef CONFIG_SMP
-> +static DEFINE_PER_CPU(u32, rpcc_offset);
-> +
-> +static inline u32 rpcc_this_cpu_offset(void)
-> +{
-> +       return __this_cpu_read(rpcc_offset);
-> +}
-> +
-> +#define RPCC_SYNC_ROUNDS       64
-> +
-> +/*
-> + * Read the counter no earlier than @dep is available. RPCC waits only f=
-or
-> + * its Rb operand (Alpha Architecture Reference Manual, section 4.11.8);
-> + * MB orders memory accesses and does not hold it back.
-> + */
-> +static inline u32 rpcc_after(unsigned long dep)
-> +{
-> +       unsigned long ret;
-> +
-> +       __asm__ __volatile__("rpcc %0,%1" : "=3Dr"(ret) : "r"(dep));
-
-One question about EV5. Appendix E.1.4 of the Alpha Architecture
-Reference Manual says the 21164 family waits for the instruction
-producing Rb to issue, but its result can still be pending. Both
-polling loops test the loaded flag before RPCC. Is that test enough
-to give us the ordering we need on those CPUs?
-
-> +       return ret;
-> +}
-> +
-> +/*
-> + * The target CPU asks for a timestamp by setting @go, and the reference=
- CPU
-> + * replies with its adjusted counter in @ref_time (never 0). The target =
-takes
-> + * the reply as having been read halfway through its round trip and keep=
-s the
-> + * round with the shortest round trip.
-> + *
-> + * Each flag is set with a release store and polled with an acquire load=
-, so
-> + * that a CPU clearing @go or @ref_time for the next round, or writing i=
-ts
-> + * new offset before @done, is seen to do so before the flag it then set=
-s.
-> + * A counter read that must follow a flag takes the flag as its operand.
-> + *
-> + * The counters are 32 bits wide; all arithmetic on them is modulo 2^32.
-> + */
-> +static struct {
-> +       unsigned long go;
-> +       unsigned long ref_time;
-> +       unsigned long done;
-> +       unsigned long rtt;
-> +} rpcc_sync ____cacheline_aligned_in_smp;
-> +
-> +static void __init rpcc_sync_target(void *unused)
-> +{
-> +       u32 t0, t1, tm, rtt;
-> +       u32 best_rtt =3D U32_MAX, best_mid =3D 0, best_tm =3D 0;
-> +       int i;
-> +
-> +       for (i =3D 0; i < RPCC_SYNC_ROUNDS; i++) {
-> +               t0 =3D rpcc();
-> +               /* Orders the clearing of @ref_time before the request. *=
-/
-> +               smp_store_release(&rpcc_sync.go, 1);
-> +               /* Pairs with the release of @ref_time in rpcc_sync_cpu()=
-. */
-> +               while (!(tm =3D smp_load_acquire(&rpcc_sync.ref_time)))
-> +                       cpu_relax();
-> +               t1 =3D rpcc_after(tm);
-> +               WRITE_ONCE(rpcc_sync.ref_time, 0);
-> +
-> +               rtt =3D t1 - t0;
-> +               if (rtt < best_rtt) {
-> +                       best_rtt =3D rtt;
-> +                       best_mid =3D t0 + rtt / 2;
-> +                       best_tm =3D tm;
-> +               }
-> +       }
-> +
-> +       rpcc_sync.rtt =3D best_rtt;
-> +       __this_cpu_write(rpcc_offset, best_tm - best_mid);
-> +
-> +       /* Publishes the results above; pairs with rpcc_sync_cpu(). */
-> +       smp_store_release(&rpcc_sync.done, 1);
-> +}
-> +
-> +static unsigned long __init rpcc_sync_wait(unsigned long *flag)
-> +{
-> +       unsigned long val;
-> +
-> +       /* Pairs with the release of @flag in rpcc_sync_target(). */
-> +       while (!(val =3D smp_load_acquire(flag)))
-> +               cpu_relax();
-> +
-> +       return val;
-> +}
-> +
-> +/*
-> + * Align @cpu's counter with this CPU's. Called with migration disabled.
-> + * Returns false if @cpu could not be measured.
-> + */
-> +static bool __init rpcc_sync_cpu(unsigned int cpu)
-> +{
-> +       unsigned long flags, go;
-> +       u32 tm;
-> +       int i;
-> +
-> +       rpcc_sync.go =3D 0;
-> +       rpcc_sync.ref_time =3D 0;
-> +       rpcc_sync.done =3D 0;
-> +
-> +       preempt_disable();
-> +       if (smp_call_function_single(cpu, rpcc_sync_target, NULL, 0)) {
-> +               preempt_enable();
-> +               return false;
-> +       }
-> +
-> +       /*
-> +        * Wait for the first request with interrupts enabled: the target=
- CPU
-> +        * may be waiting for this one to answer an IPI before it can run
-> +        * rpcc_sync_target(). That only lengthens the first round trip.
-> +        */
-> +       go =3D rpcc_sync_wait(&rpcc_sync.go);
-> +       local_irq_save(flags);
-> +       for (i =3D 0; i < RPCC_SYNC_ROUNDS; i++) {
-> +               if (i)
-> +                       go =3D rpcc_sync_wait(&rpcc_sync.go);
-> +               WRITE_ONCE(rpcc_sync.go, 0);
-> +               tm =3D rpcc_after(go) + rpcc_this_cpu_offset();
-> +               /* Orders the clearing of @go before the reply. */
-> +               smp_store_release(&rpcc_sync.ref_time, tm ?: 1);
-> +       }
-> +       local_irq_restore(flags);
-> +
-> +       rpcc_sync_wait(&rpcc_sync.done);
-> +       preempt_enable();
-> +
-> +       pr_info("rpcc: CPU%u offset %d cycles (reference CPU%u, round tri=
-p %lu cycles)\n",
-
-One question about EV5. Appendix E.1.4 of the Alpha Architecture
-Reference Manual says the 21164 family waits for the instruction
-> +               cpu, (s32)per_cpu(rpcc_offset, cpu), smp_processor_id(),
-> +               rpcc_sync.rtt);
-> +
-> +       return true;
-> +}
-> +
-> +/*
-> + * An offset corrects only counters that run at the same rate. From HWRP=
-B
-> + * revision 13 on, each CPU's slot may give its own cycle counter freque=
-ncy;
-> + * zero there means the frequency in the HWRPB header applies.
-> + *
-> + * The clocksource itself is registered at the header's frequency, or at
-> + * the estimate time_init() made if the header is too far from it, so th=
-e
-> + * per-CPU values serve only to check that the CPUs agree.
-> + */
-> +static unsigned long __init rpcc_cpu_freq(unsigned int cpu)
-> +{
-> +       struct percpu_struct *slot =3D (struct percpu_struct *)
-> +               ((char *)hwrpb + hwrpb->processor_offset
-> +                + cpu * hwrpb->processor_size);
-> +
-> +       return slot->cycle_freq ?: hwrpb->cycle_freq;
-> +}
-> +
-> +static bool __init rpcc_same_freq(void)
-> +{
-> +       unsigned int cpu, first =3D cpumask_first(cpu_online_mask);
-> +       unsigned long freq;
-> +
-> +       if (hwrpb->revision <=3D 12)
-> +               return true;
-> +
-> +       freq =3D rpcc_cpu_freq(first);
-> +       for_each_online_cpu(cpu) {
-> +               if (rpcc_cpu_freq(cpu) !=3D freq) {
-> +                       pr_info("rpcc: CPU%u counts at %lu Hz, CPU%u at %=
-lu Hz\n",
-> +                               cpu, rpcc_cpu_freq(cpu), first, freq);
-> +                       return false;
-> +               }
-> +       }
-> +
-> +       return true;
-> +}
-> +
-> +static bool __init rpcc_sync_init(void)
-> +{
-> +       unsigned int cpu;
-> +       bool ret =3D true;
-> +
-> +       if (num_online_cpus() =3D=3D 1)
-> +               return true;
-> +
-> +       if (!rpcc_same_freq())
-> +               return false;
-> +
-> +       migrate_disable();
-> +       for_each_online_cpu(cpu) {
-> +               if (cpu !=3D smp_processor_id() && !rpcc_sync_cpu(cpu)) {
-> +                       pr_warn("rpcc: could not measure CPU%u, not using=
- rpcc\n",
-> +                               cpu);
-> +                       ret =3D false;
-> +                       break;
-> +               }
-> +       }
-> +       migrate_enable();
-> +
-> +       return ret;
-> +}
-> +#else
-> +static inline u32 rpcc_this_cpu_offset(void)
-> +{
-> +       return 0;
-> +}
-> +
-> +static inline bool rpcc_sync_init(void)
-> +{
-> +       return true;
-> +}
-> +#endif /* CONFIG_SMP */
-> +
 >  static u64 read_rpcc(struct clocksource *cs)
->  {
-> -       return rpcc();
-> +       u32 now;
+> @@ -273,7 +272,8 @@ static struct clocksource clocksource_rpcc =3D {
+>         .mask                   =3D CLOCKSOURCE_MASK(32),
+>         .flags                  =3D CLOCK_SOURCE_IS_CONTINUOUS
+>  };
+> -#endif /* ALPHA_WTINT */
 > +
-> +       preempt_disable_notrace();
-> +       now =3D rpcc() + rpcc_this_cpu_offset();
-> +       preempt_enable_notrace();
-> +
-> +       return now;
->  }
+> +static unsigned long rpcc_freq __initdata;
 >
->  static struct clocksource clocksource_rpcc =3D {
-> @@ -444,7 +658,8 @@ time_init(void)
 >
->  /*
->   * Registered from an initcall rather than time_init(), which runs with
-> - * interrupts disabled, too early to probe for WTINT.
-> + * interrupts disabled, too early to probe for WTINT, and before the
-> + * secondary CPUs are up to have their counters measured.
->   */
->  static int __init init_rpcc_clocksource(void)
->  {
-> @@ -453,9 +668,6 @@ static int __init init_rpcc_clocksource(void)
->                 return 0;
->
->         /* See above for restrictions on using clocksource_rpcc.  */
-> -       if (hwrpb->nr_processors !=3D 1)
-> -               return 0;
-> -
->         if (IS_ENABLED(CONFIG_ALPHA_WTINT)) {
->                 /* Returns at the next interrupt, or traps if unimplement=
-ed. */
->                 wtint(0);
-> @@ -463,6 +675,9 @@ static int __init init_rpcc_clocksource(void)
->                         return 0;
+>  /* Validate a computed cycle counter result against the known bounds for
+> @@ -434,17 +434,41 @@ time_init(void)
+>                        "and unable to estimate a proper value!\n");
 >         }
 >
-> +       if (!rpcc_sync_init())
+> -       /* See above for restrictions on using clocksource_rpcc.  */
+> -#ifndef CONFIG_ALPHA_WTINT
+> -       if (hwrpb->nr_processors =3D=3D 1)
+> -               clocksource_register_hz(&clocksource_rpcc, cycle_freq);
+> -#endif
+> +       /* Registered by init_rpcc_clocksource().  */
+> +       rpcc_freq =3D cycle_freq;
+>
+>         /* Startup the timer source. */
+>         alpha_mv.init_rtc();
+>         init_rtc_clockevent();
+>  }
+>
+> +/*
+> + * Registered from an initcall rather than time_init(), which runs with
+> + * interrupts disabled, too early to probe for WTINT.
+> + */
+> +static int __init init_rpcc_clocksource(void)
+> +{
+> +       /* QEMU uses qemu_cs; time_init() leaves rpcc_freq unset.  */
+> +       if (alpha_using_qemu)
 > +               return 0;
 > +
->         clocksource_register_hz(&clocksource_rpcc, rpcc_freq);
+> +       /* See above for restrictions on using clocksource_rpcc.  */
+> +       if (hwrpb->nr_processors !=3D 1)
+> +               return 0;
+> +
+> +       if (IS_ENABLED(CONFIG_ALPHA_WTINT)) {
+> +               /* Returns at the next interrupt, or traps if unimplement=
+ed. */
+> +               wtint(0);
+> +               if (!alpha_wtint_missing)
+> +                       return 0;
+> +       }
+> +
+> +       clocksource_register_hz(&clocksource_rpcc, rpcc_freq);
+> +
+> +       return 0;
+> +}
+> +device_initcall(init_rpcc_clocksource);
+> +
+>  /* Initialize the clock_event_device for secondary cpus.  */
+>  #ifdef CONFIG_SMP
+>  void __init
+> diff --git a/arch/alpha/kernel/traps.c b/arch/alpha/kernel/traps.c
+> index e2d37585cf1d..fbf2784b680d 100644
+> --- a/arch/alpha/kernel/traps.c
+> +++ b/arch/alpha/kernel/traps.c
+> @@ -218,6 +218,9 @@ do_entArith(unsigned long summary, unsigned long writ=
+e_mask,
+>  /* What handle_entIF() overwrites an unimplemented CALL_PAL WTINT with. =
+*/
+>  #define WTINT_EMULATED 0x47e01400      /* mov 0,$0 */
 >
->         return 0;
+> +/* Set once handle_entIF() has had to emulate CALL_PAL WTINT. */
+> +bool alpha_wtint_missing;
+> +
+>  static void
+>  handle_entIF(unsigned long type, struct pt_regs *regs)
+>  {
+> @@ -250,6 +253,7 @@ handle_entIF(unsigned long type, struct pt_regs *regs=
+)
+>                                         WRITE_ONCE(*pinsn, WTINT_EMULATED=
+);
+>                                 imb();
+>                                 regs->r0 =3D 0;
+> +                               alpha_wtint_missing =3D true;
+>                                 return;
+>                         }
+>                 }
 >
 > --
 > 2.56.1
 >
 
-I tested this on my three-CPU EV67 ES40. With rpcc selected, two
-pinned threads passed CLOCK_MONOTONIC timestamps back and forth for
-one million round trips on each CPU pair (0-1, 0-2 and 1-2). I saw
-no backward steps on any pair.
+With CONFIG_ALPHA_WTINT=3Dy on my three-CPU ES40, I confirmed that
+alpha_wtint_missing was set and the WTINT call in arch_cpu_idle()
+had been patched to 0x47e01400. With the full series applied, the
+kernel switched from jiffies to rpcc at boot.
 
+One question: Is it worth using WRITE_ONCE() and READ_ONCE() for
+alpha_wtint_missing? An idle CPU can set it while the initcall is
+checking it.
+
+Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
 Tested-by: Magnus Lindholm <linmag7@gmail.com>
