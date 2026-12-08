@@ -1,101 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796715772;
-	b=QHunp+WwqeuALSabC6J+OCLjIMUjL/TJB+FcOCrWRnn8vytP9NFQgYNa8LHj0yE2Xs2P
-	 JbvAwYJ3UCzlLRHydhJEwBrEuUV764P+9Ax1SOI4GEgstYw1wVc9OCXT9uVkbspQULfK4
-	 2QAochBW8HswlPix05f5IrGG0SFrR4Uda4KrsWuI0auuC56kloXMg78eRWdYs5KyFT73D
-	 jy5+MN/r9YnIu1INuLKYhJEkYFqJJgMjJnqOLvlREoaxmLTYJ8AMxQ4+eT3t6JtMwc19B
-	 7xPbuiE7f274F4x5YlFJvZjwJCBjqokLZf9oqowlRSRr1PwwCCH6/2zBrSFH2hzJA/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715772;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
-	b=hsjmp+ajkE9QcT6ZvBXehJoNpNrudPha5HYpXVY6qjNYnZjr0CaE4Mt79BV5hHKFWZ1r
-	 CcAploH7U4aQGfTYotC7tpi5gxZBCn8FbIDHM53S8uYrPJqWEh6qY/WFy19IWCl1FoPla
-	 DvQEfFL0ygqFC/xAgOJq2PRraJPAmEDuWaL/dcHTl2/Tu8P1sg4Z94zlvbzdFQGTJcHpG
-	 RRa+xSz5MOILJSOhjC6tgYlWzi310AQ5DuokFTSQNr0t23s103B2BMK2inT94u+XJoca5
-	 yDGYzYpmxo3MEDVJtLUQtujaQoUh2jsYGv8O+q57mRCPMMvHqOBAyBCBCWuIGRMyAkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chLYq+jg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796715849;
+	b=zzrLqX1oN6rDBGtzzwPgYO9Ec8T8hNyOAyaADAkWrqNikt04OX1jOaBPeNtZL7doLbPC
+	 vNsWA2PySXj5c9sgIjOn6uN3gHgIyRKpwRkyV0iSVrEZ/lHHp+8PbU1KcUBdlkEIGrAZJ
+	 Ms19t+nRz+ptG6JeQ0IO5EALAgXfSqosW1Sv7k2egcph42r0eRsrcnRnd3SPzr0bjpNMW
+	 xgftC3eFSQfzt/vTufLpA3cvSb3eVSYK6XyokqhEBZ5yFlnfG1gy6mqwIkK50y5SxSY+B
+	 VjYQycoVT3DsfALkZjIO91gAwDDPMSR5glBzabb080TtjCfKCL71p53VuAlGZ+3Woeg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715849;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
+	b=o3Q/9wR89mXbrZxY589siNw2GmxYhkK1/5gURMPpRA1Ggju0ahvXj2URMYMyJIgzI3r5
+	 Zd/k7LOMEZ9LwFodfB+mMF0zyL4tnI2IjFEPzFbZ9r0iIQvZbvGEzyEJ2pYViJD6ZCEJL
+	 YfJUv+3SKObmf/dblxvmgC9PB813d4+sUH6jASP1USRq3UMwwBwMyi+1oOMur7FdRbMDe
+	 wFSjXR8VASKzkUd7CYdfeDE3UmqA2S5lHhm+cjR4F4PFF6fgFGwC3z+0fjwLsuIvGHT/V
+	 JhdJ3t3eK11WjLn5Cg7XXyl8zByfJxWSJduVNV75G2q5h7LrZrd8TPwlh7TlLv4wULg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27636606A31D
-	for <linux-alpha@vger.kernel.org>; Tue,  8 Dec 2026 07:42:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27636606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D499E606A31D;
+	Tue,  8 Dec 2026 07:44:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chLYq+jg
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c521de65d01so97617466b.1
-        for <linux-alpha@vger.kernel.org>; Mon, 07 Dec 2026 23:42:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796715770; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EA5QoCGzCtn0FLWtWc/zUkYNi32W33+5ijE5DhY7B1lAkkIfbGuQKyMa6oaSWdw57s
-         Q514KlDzg4wUjKaWllcxXBxch6oHENgN5P3JR8q4SIVs9ZMrlPSD6ztcfzCHPGU7VITj
-         /9l0L0UqWb+9xVfXBh16+d1V9sN9mCEAZ18XMEPuuBw78FeQSxM8VE0vwBbOxFxeZcTj
-         07YIaaHbNJVgVoIyamEJRmtknPRk6/Varly5hIzR6Fz59Hz0ALwMcwtdPtH5w3wwh0Qb
-         YoYLD1CNb6e0bXup3lh5a5SFi2PR3KRd86qf6ge5O/38ca8tUyfBM7DlqU8g2HBQLWQ7
-         WXqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
-        fh=mey2j4aaZDjz/orOJKAVLK/UL730/3LvV5bBwz+QIKs=;
-        b=msCroIdSYDo+wcLrwu29IGJYjsJMQxtnp94NA92WDP3nqi+MZt1w88rXZkWFo9lhcd
-         5O7hYEcVtAGD1fqZv0phdQoLXg5P/ydbhMJgHT6GsnuhKbIzs6YlzM/ohvzusn6OmMGa
-         9lkd5IblsrHCtkZ6cLZBIxKoqThBgEnAIQHm7dmJM95O2nJ61gMCO8g+gOI7Hypua0Rx
-         TcRTViP4jm9F3RJn2eMNhZcmA4cyvZGhIrC+xVa14ryomCDhabevsBjFMmee1c8Iy6oQ
-         +fjjvLgtwax7wlXgXZ8LXHehLREVoaIqcfFdKf+igv7jxsfJMfLDu7jdg6xM+DNemLjZ
-         nS/A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796715770; x=1797320570; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
-        b=chLYq+jgtcwnRWg0B5rdmH2A9Q7UHJuw8f6bhI1TwSZtFKN03XTKikkWfR5K/qmNPr
-         qL8JAkD5iO8vPgdvxUS3YzFWJUWmLA8J2x5R/jBsSry0xjK/z/A7q6H1b6apLak83Jwy
-         PHuYZDoy/ZaOtvrfZxPBFRUpIyZ4s3cC6xtpzRv2+G7kHkf13oPH+YiZVC/3fCXeEEUu
-         pJZq7jsQxL5IM00jPekOiGXRQRXbUiRCxgD/rxMyOKP425pwUCPIsltiEZTlE2JsATYI
-         S3thUtl/cngDIyG4DXpa54x5O0+B39t7QH5ZKyIU920JMj0JNB1m9QJzEPHyujzgukIE
-         0duQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796715770; x=1797320570;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UGTITXx19LsZXhpxait8whieJ03vWilaFteD7c8fyWY=;
-        b=vLkqn7TyY94i4Kd3uUUgl98Zgt+Pq0cSIeHfQ0d2QYX0cNPQ+yZ6dbAmdOGhWJNTVd
-         h45rpPuNtsrVPbnGYvmFlELkl5TJvX3FadaSPI0azABhJURxfGuo48OJ8eS7p1lwYRSu
-         EfR3dKdqAh7goSQbdFCmy3WsPNG7bCQrzkFa4oYvPXho1T1hEyrQ0SWH3sNodbVQ/dAp
-         6gVEDRJL8/DCxAf3Q5k1xUPKnaOzkFJqH4WuEQEwz/G+tWkSEqy8/QJFQN8mMUMhQFLL
-         lnoreZ1W8N9qZvHBZCc/vWN+cZZ3dKh14LZTnLgNm+6moyJ4WzcOzLLkxio7tvNB97wX
-         X0cw==
-X-Forwarded-Encrypted: i=1; AL+hErFzloxM142aWVAVbkLYcf31vFAuh4KN/RhIuaCJGIJM09Gyn+KJZ1HoDgdrpecZCkp+Cw648hbS+rkvYA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z84riCap2QBBZKIYI5XC74gBIa0+sxQX3hEiohlusbGwARDBf3r
-	oeLl8z6f7wLiFM0k3JYDmKyYo/37MMpJJPLfNgBMYk0iXXVmHydHkUtOQzImtHMsa9mHGJtUZmX
-	L5mHfTTDBehOdFNSybWP6TxVRJj+DHs9P23D+N5g=
-X-Gm-Gg: AZFdTZcUNVB/jTT0t9jwSh9z6X68zLrYHQEINicOUuIGn94x8J8NNQojPvFGGISErrs
-	YElXpPBy3uHY9N4zCeyqL49l1KZhASOMc4oV8SxAOiZQrsYYxsJEKYiBXNdswyVtlrq4KJz0n3m
-	KPTBXbMjFCrlQs0UzKbCPi11R2bz7Grvqe1TpsXOwlAFIsZTp95ZZpuDdpWAmfk3JNJ8zAx+ll/
-	Wo71+z1lE4CLgoQJ3JfP5FFcH86qZ9oZKiOA2NOTug699bCARHvvova+dYfu58uoxcxLRADxn/p
-	rL/NLZd3QkKYBG/RdDIcFpztTWiuVE0T55bxoxlKjM/mUpP/cM866RQUDuvfLa6PfBODk4HGCp2
-	AfsPBu8e/SHGIBxnejkv3C8FvX4WyrtTE7+27Yl2YCaKM1fB9xfuF2PZ7cVX7RZO2Wjia4ZzAR5
-	UCUpXRVSihHgVOSPFmZf0mJsEA
-X-Received: by 2002:a17:907:60c9:b0:c51:c6e1:3cf4 with SMTP id
- a640c23a62f3a-c5261ecb436mr817248066b.6.1796715770451; Mon, 07 Dec 2026
- 23:42:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI23y3oH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE021F00A04;
+	Tue,  8 Dec 2026 07:43:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796715849;
+	bh=Fds9q1AT2I/k+dwvpoM24++exz356B2+RYGgsXA5EvE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QI23y3oH65n4cgUfXE/Swu419Fi2nQTExYS/HGv5UJlx8s/qXxra4Zd4FnPu6biFD
+	 anB9+OTIQ2jT2L+baGH1Rt0uvEVr3gA06Pnsja49ieUJdfdmHsxkZ4jWb1pDkt+qdC
+	 DJ5UvwTaW2UTzxBTTQT4czvIiygRfY1zso+Az2PD7/K56Q7FIOs2RDhFDNWDwlnhcz
+	 ko0kyRNpHOHSFJw2qL0RLpDsyFuI72jzt6PeTjfYxi0zfQGQwpnP9bAOrsJamwhAJX
+	 eYoR07VAJbdcUwB5OkGg4KhlaOMtstwyfI/ti/rVp1pF7i8Tpr89oV+opUA7EeE6Ev
+	 bgfRSwAHHbyNg==
+Date: Tue, 8 Dec 2026 08:43:49 +0100
+From: Gao Xiang <xiang@kernel.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
+ vendor it instead
+Message-ID: <axe1NAT1WHz_c6xT@XiangdeMacBook-Pro.local>
+Mail-Followup-To: Michal Wilczynski <m.wilczynski@samsung.com>,
+	Juhyung Park <qkrwngud825@gmail.com>,
+	Yann Collet <yann.collet.73@gmail.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-doc@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-s390@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Corbet <corbet@lwn.net>,
+	David Laight <david.laight.linux@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>, Gao Xiang <xiang@kernel.org>,
+	"S. Biplab Raut" <Biplab.Raut@amd.com>, linux-block@vger.kernel.org,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Nick Terrell <terrelln@meta.com>, linux-parisc@vger.kernel.org,
+	linux-mips@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-crypto@vger.kernel.org, linux-alpha@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
+ <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
+ <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -105,184 +141,74 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-alpha-rpcc-smp-v2-0-12c3c524cf34@gmail.com> <20261207-alpha-rpcc-smp-v2-2-12c3c524cf34@gmail.com>
-In-Reply-To: <20261207-alpha-rpcc-smp-v2-2-12c3c524cf34@gmail.com>
-From: Magnus Lindholm <linmag7@gmail.com>
-Date: Tue, 8 Dec 2026 08:42:38 +0100
-X-Gm-Features: Aa3M54pYSz8bF6yWIbMspU-FuHha4ogbf2fbYqEmr7fw-uU9arO5sXKxOOfaCAM
-Message-ID: <CA+=Fv5TGCtwV27+6tXgNj7wvOp=e=-x_NpvAaOVBPFKBECUeew@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] alpha: Use rpcc when WTINT is configured but not implemented
-To: Matt Turner <mattst88@gmail.com>
-Cc: Richard Henderson <richard.henderson@linaro.org>, linux-alpha@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
 
-Hi Matt,
+Hi Michal,
 
-On Tue, Dec 8, 2026 at 3:14=E2=80=AFAM Matt Turner <mattst88@gmail.com> wro=
-te:
->
-> With CONFIG_ALPHA_WTINT, which most SMP configurations enable, the
-> rpcc clocksource is compiled out: CALL_PAL WTINT may slow or stop the
-> cycle counter while the CPU waits for an interrupt. But not every PALcode
-> implements WTINT. Where it does not, the call raises an OPCDEC fault
-> and handle_entIF() patches it into a no-op, so the counter keeps running
-> and the kernel is left on the jiffies clocksource for no reason.
->
-> The Tru64 PALcode in the Marvel (ES47, GS1280) firmware is one of
-> these: its WTINT entry is the same stub as its unassigned CALL_PAL
-> functions, and on an ES47 the call traps.
->
-> Always build the rpcc clocksource and record in handle_entIF() that WTINT
-> had to be emulated. Register the clocksource from a device_initcall()
-> instead of time_init(), which runs with interrupts disabled, and before
-> that call WTINT once with interrupts enabled: where it is implemented
-> it returns at the next interrupt, and where it is not, the emulation
-> says so.
->
-> Signed-off-by: Matt Turner <mattst88@gmail.com>
-> ---
->  arch/alpha/kernel/proto.h |  1 +
->  arch/alpha/kernel/time.c  | 40 ++++++++++++++++++++++++++++++++--------
->  arch/alpha/kernel/traps.c |  4 ++++
->  3 files changed, 37 insertions(+), 8 deletions(-)
->
-> diff --git a/arch/alpha/kernel/proto.h b/arch/alpha/kernel/proto.h
-> index dc4ae0e0ed05..28150670bb83 100644
-> --- a/arch/alpha/kernel/proto.h
-> +++ b/arch/alpha/kernel/proto.h
-> @@ -189,6 +189,7 @@ extern void do_entDbg(struct pt_regs *);
->  struct allregs;
->  extern void do_entUna(void *, unsigned long, unsigned long, struct allre=
-gs *);
->  extern void do_entUnaUser(void __user *, unsigned long, unsigned long, s=
-truct pt_regs *);
-> +extern bool alpha_wtint_missing;
->
->  /* irq_alpha.c */
->  extern void notrace lockdep_on_restore(unsigned long ps, unsigned long i=
-p);
-> diff --git a/arch/alpha/kernel/time.c b/arch/alpha/kernel/time.c
-> index 4d01c392ab14..7a5aa0ce5ac5 100644
-> --- a/arch/alpha/kernel/time.c
-> +++ b/arch/alpha/kernel/time.c
-> @@ -246,7 +246,6 @@ common_init_rtc(void)
->  }
->
->
-> -#ifndef CONFIG_ALPHA_WTINT
->  /*
->   * The RPCC as a clocksource primitive.
->   *
-> @@ -258,7 +257,7 @@ common_init_rtc(void)
->   *
->   * When using the WTINT PALcall, the RPCC may shift to a lower frequency=
-,
->   * or stop altogether, while waiting for the interrupt.  Therefore we ca=
-nnot
-> - * use this method when WTINT is in use.
-> + * use this method when the PALcode implements WTINT.
->   */
->
->  static u64 read_rpcc(struct clocksource *cs)
-> @@ -273,7 +272,8 @@ static struct clocksource clocksource_rpcc =3D {
->         .mask                   =3D CLOCKSOURCE_MASK(32),
->         .flags                  =3D CLOCK_SOURCE_IS_CONTINUOUS
->  };
-> -#endif /* ALPHA_WTINT */
-> +
-> +static unsigned long rpcc_freq __initdata;
->
->
->  /* Validate a computed cycle counter result against the known bounds for
-> @@ -434,17 +434,41 @@ time_init(void)
->                        "and unable to estimate a proper value!\n");
->         }
->
-> -       /* See above for restrictions on using clocksource_rpcc.  */
-> -#ifndef CONFIG_ALPHA_WTINT
-> -       if (hwrpb->nr_processors =3D=3D 1)
-> -               clocksource_register_hz(&clocksource_rpcc, cycle_freq);
-> -#endif
-> +       /* Registered by init_rpcc_clocksource().  */
-> +       rpcc_freq =3D cycle_freq;
->
->         /* Startup the timer source. */
->         alpha_mv.init_rtc();
->         init_rtc_clockevent();
->  }
->
-> +/*
-> + * Registered from an initcall rather than time_init(), which runs with
-> + * interrupts disabled, too early to probe for WTINT.
-> + */
-> +static int __init init_rpcc_clocksource(void)
-> +{
-> +       /* QEMU uses qemu_cs; time_init() leaves rpcc_freq unset.  */
-> +       if (alpha_using_qemu)
-> +               return 0;
-> +
-> +       /* See above for restrictions on using clocksource_rpcc.  */
-> +       if (hwrpb->nr_processors !=3D 1)
-> +               return 0;
-> +
-> +       if (IS_ENABLED(CONFIG_ALPHA_WTINT)) {
-> +               /* Returns at the next interrupt, or traps if unimplement=
-ed. */
-> +               wtint(0);
-> +               if (!alpha_wtint_missing)
-> +                       return 0;
-> +       }
-> +
-> +       clocksource_register_hz(&clocksource_rpcc, rpcc_freq);
-> +
-> +       return 0;
-> +}
-> +device_initcall(init_rpcc_clocksource);
-> +
->  /* Initialize the clock_event_device for secondary cpus.  */
->  #ifdef CONFIG_SMP
->  void __init
-> diff --git a/arch/alpha/kernel/traps.c b/arch/alpha/kernel/traps.c
-> index e2d37585cf1d..fbf2784b680d 100644
-> --- a/arch/alpha/kernel/traps.c
-> +++ b/arch/alpha/kernel/traps.c
-> @@ -218,6 +218,9 @@ do_entArith(unsigned long summary, unsigned long writ=
-e_mask,
->  /* What handle_entIF() overwrites an unimplemented CALL_PAL WTINT with. =
-*/
->  #define WTINT_EMULATED 0x47e01400      /* mov 0,$0 */
->
-> +/* Set once handle_entIF() has had to emulate CALL_PAL WTINT. */
-> +bool alpha_wtint_missing;
-> +
->  static void
->  handle_entIF(unsigned long type, struct pt_regs *regs)
->  {
-> @@ -250,6 +253,7 @@ handle_entIF(unsigned long type, struct pt_regs *regs=
-)
->                                         WRITE_ONCE(*pinsn, WTINT_EMULATED=
-);
->                                 imb();
->                                 regs->r0 =3D 0;
-> +                               alpha_wtint_missing =3D true;
->                                 return;
->                         }
->                 }
->
-> --
-> 2.56.1
->
+On Mon, Dec 07, 2026 at 07:44:55PM +0100, Michal Wilczynski wrote:
+> 
+> 
+> On 12/7/26 11:11, Gao Xiang wrote:
+> > Hi Juhyung,
+> > 
+> > On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
+> >> FYI,
+> >>
+> >> 1. The 'current' macro rename is merged upstream:
+> >> https://protect2.fireeye.com/v1/url?k=ba6d4c94-dbe659a2-ba6cc7db-74fe485cbff1-25b24f9b970be76c&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2112
+> >>
+> >> 2. Latest LZ4 tag causes EROFS decompression corruption.
+> >> I've been personally running latest LZ4 and encountered this recently while
+> >> working on Android.
+> >>
+> >> This was fixed upstream via https://protect2.fireeye.com/v1/url?k=412bb13f-20a0a409-412a3a70-74fe485cbff1-d3e4a4bb5a70934d&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2102
+> >> but not released as a tag yet.
+> >>
+> >> Once other merge concerns are resolved, might wanna ask Yann to drop a
+> >> stable release. I'm sure he'll cooperate if it's for kernel merge.
+> > 
+> > Yes, thanks for catching this.
+> > 
+> > LZ4 v1.11.1 codebase is now broken, it should be fixed before
+> > this series lands into the kernel:
+> >   either this patchset merges the inplace LZ4 fix or
+> >   wait for another new LZ4 release tag.
+> > 
+> > Thanks,
+> > Gao Xiang
+> > 
+> >>
+> >> Thanks,
+> > 
+> 
+> Hi Gao, Juhyung,                                                                                                                                                                                                               
+> Thanks for looking. v3 already carries that fix as patch 11 sets
+> LZ4_DECOMPRESS_INPLACE_MARGIN() to upstream's new + 65 lz4 PR #2104.
+> 
+> Agreed it is cleaner to take it from upstream though. #2104, #2112 and
+> #2230 are all merged, so v4 will pick those upstream commits and drop
+> the override. I've also asked Yann for a release with them in previously
+> closed #2230 PR thread [1].
 
-With CONFIG_ALPHA_WTINT=3Dy on my three-CPU ES40, I confirmed that
-alpha_wtint_missing was set and the WTINT call in arch_cpu_idle()
-had been patched to 0x47e01400. With the full series applied, the
-kernel switched from jiffies to rpcc at boot.
+Thanks, but that is not a blocker for this series.
 
-One question: Is it worth using WRITE_ONCE() and READ_ONCE() for
-alpha_wtint_missing? An idle CPU can set it while the initcall is
-checking it.
+> 
+> Gao, could you have a look at patch 11?
+> 
+> [1] - https://github.com/lz4/lz4/pull/2230#issuecomment-7492288313
 
-Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
-Tested-by: Magnus Lindholm <linmag7@gmail.com>
+Thanks for the explanation, yeah, I checked it,
+that is fine.
+
+It looks okay to me now.
+
+Thanks,
+Gao Xiang
+
+> 
+> Best regards,
+> -- 
+> Michal Wilczynski <m.wilczynski@samsung.com>
+> 
