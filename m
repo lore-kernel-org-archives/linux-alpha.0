@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930924;
-	b=wXmlvkgqkDtXT+vBBqkn6zfgGDGvqWcvIEvX7xZePmSDt7byW9WsZruKDqVY8J7IRnWz
-	 NLk4uViTqxyg25bLAFLLAUC9ps7zxLG4Jgt0VVmL/bFFnbdekn+79oyp7jJYjSiMAUi11
-	 4DeiAEZ70SRSXM5URIddQPOUR74YtI5EYDRzH2I+JRwfxC/uf/rakO+NRKjMRI6iaLl2r
-	 STkzWednd4bTuDJsmrpdUZ2nGjwV8Ov4ZHztmJ+iyXHr/ZvQs5fz/lIHAdqJv1QzkSqxQ
-	 nrBZ3rnvu6KawQF6JftyBmYnTgSXXXoA50mO6C2R9gSXhYIR56h9Ps91v4tZlTEQ2HA==
+	t=1796930929;
+	b=uXGIwkzlrBckT3HbmAVFJqzli2gf+B6RRBtnbn7Z1PC94C1inL3TNw5h1plb9H2M4dwe
+	 +I3xjIMP/3N4QT3dfUPixjaa5cGf9Hj+Ei/O3jmNKy4DlOU4K/uyoKWCdCdoyYvYdr6Rq
+	 t8BUjCRnOJ7x5pKLxYGbUGV2xzexobu21yOaA7rj6l5GjCWWLz3J8pUvxeV0T6k7QZnIJ
+	 yd/0OzijzhY8zXJHCRJuvpGXtxBTDaYIiTGncA88UK61WdC8L9U4w57AcVcdHrs/DlKLC
+	 GGg9BRHn2Oc3vrFu4PNrgXUMT0JdMGvsNbPJzEoQTd12OJnzQIvQMvOp4IM1jnfB1GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930929;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=39u/VmR1MBmEX9PcCanqabgQy+Alt172d9uCG9MtiWw=;
-	b=BNUp/epqh7yZGjj5k0ILeTAkhR69uEfp2MIFEg2e834SUPjjyvZF1kJg6db1egs70rxy
-	 XViwIrRgmfVQy+7WJBcJ3tfvRtI8Q57yKw/KqfdJV/JExa9YOXleFrYugyurtxxqTzZOT
-	 MgAaNj7H7HYKjTzqidbOBfA49xfeoBZtE4CbsY105wfJvjIPz3uFv1zFBUrW9ty0CWWz4
-	 20Be5yPj/EEyYRxNZ/q2b+Ha07l1mGPzASqrn3tGs4+nPG3OZX/sNJ8CiHicVDonh3aQn
-	 upMspXr/fmfwSCgh3tf+YIP9qXxYmjqQzwokDB7GNW0EdCXVcpGTdP2k4Aab/zc6QXg==
+	bh=COyDhy95fzwg+9qEHXCSNQfMV0hw4Ya9WksPvHykLfM=;
+	b=1OpGPOFBntVFSFL9FbyzELGvHdeeyXLraji5fZn9sSbDX9QMu89NdQHSmvOTPIBzQSl6
+	 fYPCEM1ZoNbJBPyMaZqEly+dejUMZyth1Q12sO3h5godPX3WtG6FkX7nHIJk8UMQmshay
+	 TH+PlTjv6y0Ea36vTkLJQBP2t87+b/A9XDy5QWA2v3dODSLcDjkOxEBhyXX4nvtcP7vfI
+	 LqNRBYlzm+Vi2WOI7nLWHP6ovHK1euD+ASRBUeIeiEh0z9ILqOCEJvu1ZvqGqqu+TLovd
+	 ZxuxFaigx21m12fxdTWVxlnm5TEec4Ydk/AsUtSpyPI1aEKxXWZZW5ZGwGO7ib5SaEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GLexZUiz;
-	arc=none smtp.remote-ip=209.85.167.180
-Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3jkBdwW;
+	arc=none smtp.remote-ip=209.85.161.48
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2FA606A693
-	for <linux-alpha@vger.kernel.org>; Thu, 10 Dec 2026 19:28:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C2FA606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDCD60A2619
+	for <linux-alpha@vger.kernel.org>; Thu, 10 Dec 2026 19:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FDCD60A2619
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GLexZUiz
-Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-563a0462094so97080b6e.1
-        for <linux-alpha@vger.kernel.org>; Thu, 10 Dec 2026 11:28:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3jkBdwW
+Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-70bf1671c21so131762eaf.1
+        for <linux-alpha@vger.kernel.org>; Thu, 10 Dec 2026 11:28:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796930922; x=1797535722; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796930927; x=1797535727; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=39u/VmR1MBmEX9PcCanqabgQy+Alt172d9uCG9MtiWw=;
-        b=GLexZUizmwbGcSAiL8DAju6G/1WhmImFL+8Le7E8ii1Gba+WpuzVFBAeyKu9eyrzOa
-         DXVoSwWHGbnvRoWJp80wrqOd6gi3Yw6GNo2OErM1rab6cwhrDZ44f5haqZ6c5GxT3AuI
-         rgOKOXWmCQFgwuyp1VVc0v5Ep5BBAgQTLV2TLfYug1zmo+hCTXvdW8r5sUOtG12xx0fa
-         p4oNgwEEE5YQ07dvW0ZKYZOCczcHxGAwhOOUzTmSZxo9+shOCapA+Oox57a2j3kmgyt5
-         CS8V2BtIR5by9wQtj0RldA6L3qbEk4TbuovWrZuHeuzTuRWJmXQ3GbP/RbltfchQ0Z+1
-         l/JQ==
+        bh=COyDhy95fzwg+9qEHXCSNQfMV0hw4Ya9WksPvHykLfM=;
+        b=q3jkBdwWGW7J0q52q4ReWXwrWhROgHbTQxpGVCPrMWQoGECUtKYafreVTjCHu7JR6b
+         2lGZGa5vWd3WLeym4Q7d6W1GxS6B4mPmQ2B9erRvYmPEkJmCO/IAd6khyP85b1nSRMjg
+         AcC99raeu2ikxkw2gewn0PU/MHry1PF96eJFq4JCBVtHIt5Tiqvc8Us6pI3vR+6UkEJZ
+         3gVkGPTMoUuPnHZiG06HHAyg49xrML5RXgEYp2Y1IRKR2T3K46rKX1cppXpIC+g+B00j
+         3PdaaHuDdP7s1x8EYsbnenAHo9puCJxrJ0NnVlD1VJJzhwL4oXbCEL5zrvzlgcPfOAUH
+         MPhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930922; x=1797535722;
+        d=1e100.net; s=20260707; t=1796930927; x=1797535727;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=39u/VmR1MBmEX9PcCanqabgQy+Alt172d9uCG9MtiWw=;
-        b=U12VbDsVFv5A8bBUKQHNCaWNLUvtNpzqPPQdcjkPoFiaKfFJsH1XKRyPEYueNKxMpU
-         +nDP/n1MweqJMKIFlyrZ+8cEgEUzgwTbttZdAAU1UvpIUg0zjeN9GFq/rfcBKi79WBsB
-         DVYSGKILgHXoChmdLIC0CQwT9Q962/7RUPTWWYmfaUP7LP8nCJ68vAfuaR+tebbCkZXb
-         jG6xfQyl+6URuLnUqIy8fKRklk2eHAqyxiC72Sc8cbdz5sxNQHQahfXMXInxFAb7mJAv
-         xH7Z0GSmBRMDASZuvac6FxUDQ6zi8+ZDUJfgwsOeRr6jDE2uSzh3JKxi0m6HCsfJXvxo
-         p4mw==
-X-Forwarded-Encrypted: i=1; AL+hErE0tqwn+ySr50Yht6byhzyiYoHmgvN2xIZlz60UsGNd8Wr+Brjzy8V7JQv9oy/wVPl8N4LNL3U5AzcbAQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/wOISWqPcUc6d9oUdQVQwM7Q3UYkOgXY6DrMivED0bzP/8ARSG
-	X0ON0AvjbkwheYDmLGjh6zOlNfbCt5xth1ERnQKooLv04DwLh0NR9m0I
-X-Gm-Gg: AZFdTZcSjIU0W0KjwKKNZX4pHxlP2wFsTowf0k7WZPUGztKVOy/rmLCK120uFELklqi
-	TzPTEbvYzfFcRPnSbvtk4BlNAUcbjY+vPVlY7KV76BtFE4NlOzBvgM5Wr4Y0wv6bmtdSNVPkxBf
-	cYPi1HA57xORT+fDXgioMppwKIwaiY4knzPHfW+UEWKsbEA6BCPHaWTZQEGBAewsjCL86+QFYVF
-	wLIXRW64CzgxgrNjJXc4/8Y89ICkw77wU2wSSiswt1e5qzqL90xpHwirdtkPaHs/GKt4/e0Z5xM
-	iYKkD0/teatPA3Qd0Qj9KM2f9vkO9Kw72FqH4LVTuoeYaEaLErmKsXya0ElIRcUyZTTSN1YglRL
-	24FfL60a4GW95p7bNqX/fhBPafNJv63w+c519VARuA3cGtUnKNK090yhpZ4lKUICTlSGMSZD8fw
-	BqwVbGBGA3i/7ZDluYAV5JxtoItL9ctQSHGdkl9Jk8hwJNT3qQxYc02xLWLlbEiwB4K5sMOv4dt
-	Q8GsTQwxalUmOrUnob0WlyVLw7jzQksfe+62brkSvD0nFUgK446k+HmUS0kz8kEJmypUtf9r1kt
-	2Dvp0ZxqnQFurTg/2tZq/aYIlaE/oZzz8CC7NU9Kpq4+XcFE1xFriSLWB5MBa0qE5QVUPBD5Lt0
-	0d4bDyTCGQUljvnmdbYP81tJrpJIeqMF1qGsyx0No4pWd/tKwSOY6+qkCXqjlOkwkup7ZDnB5zs
-	nck1WlYw6r4OWk0LncTMbzbtkOdTupswbVeGgqs/TZxNfIAkm9AR8QjSpSpR7CZKJVxIR9fwsYL
-	AaD
-X-Received: by 2002:a05:6808:19a4:b0:503:8f9d:f11a with SMTP id 5614622812f47-57fc625ae94mr401989b6e.29.1796930922380;
-        Thu, 10 Dec 2026 11:28:42 -0800 (PST)
+        bh=COyDhy95fzwg+9qEHXCSNQfMV0hw4Ya9WksPvHykLfM=;
+        b=n+/6qrCzWzCgNuB29m03YM2lc1jE4/J5+zpednTnC3NrV0lem/u7EXy1h12VF80N0B
+         PBZKQ/31qz8OkuPPG3Y4KXplkftzLALrx0kPE0VFS5AWjgAfa4B8qtTTCCz7sMOs1bVm
+         sMHkZ2IEtAtonfX//WOuWUcQRhkQlXaT7Z1zpGXqcxrFkoJBdEHTYW77VBYGXmttJqq7
+         S5NRUq2ulgLrPmagB/5S0/KMP8S+Y7VsscrEJLEd2KV6mdan1b7Vd3uln76qwLL8DaRD
+         zFjNWLqjyMm0S6Nlu2A4qqkk4NxXhfkC0ciTFHmzbkYS1IdXg8i1PS0X6lFF7yeCYFxJ
+         Nenw==
+X-Forwarded-Encrypted: i=1; AL+hErETdL8czbeuvYm+JcJj1g16tE+lq4DNNMsw8gbAvvxOYcXQ9l7yaE8T/VgbaGUtJCtY7zeKvcPGmqqUCw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/u4sXBTE7iOTkxqRziJPXfnBGlyJsoWgKdjCk4Gw0fKRdNfDlI
+	+uCkXCAIns7MkGsdle+EntPMFsAyyyiRBHywdIdWMmm1aUaw2mJX/AAY
+X-Gm-Gg: AZFdTZcHO3Df+/HnFBiN/V5JsdZPu+OhayOOtJUiaiakeMoB39jCwXKZF37wsXAogmC
+	5RADvc79Vwp7sc8GXeBweCZExHpSGfnwUxV3ITvvyEEoTCWVccvZ1N1j0STc5XXUliSBT2n5FXM
+	DASNZFR8nIh3banSCSdkNf2uPWcsK1OBH0x8XKu69goFMzxIH0ixQrOnQL8WLBWj/jYG7vDMI+J
+	dJ37lt7rNa9I7fk8GeTWzow1nDb/KHiLhShQxe2CcCL/PqaMzZ9D+JKa/xOcdefoQp1z3josIMy
+	iBI7R5+blpI8XlMyRU1dH0DMrvOWlOChiQjS9SIt36rFwr6WsqA7sVv9b5QUqJA1sqxBxpo4hN3
+	4r1flyHIg3g/smgWC1Yy8pAAyAtZz0QYc3CMclTg6v8ge+AzdxD7ofMqSVGdOMmKWtQ2D0N2MBn
+	HpJYKd3SDVSt6U7eivX2XYmRmu2sWUCtKnYjila7xXeUqBGb68u3r53UYdGbHJFwy91fdhA/hdD
+	R7IGs50eB11S0x5ByutVHuqMBT9UmvGubJjg+7CEtgvUnYHMUjCA9O/FOWVc8H8G6ojsI5xBjr+
+	bSDKXkewINwlyuM/0wSIIKNO9vpmnqGi+Pfygotl1719bqBPn8OD2OtLwQb++yRQlvbj3xesyGn
+	uENTiBy223BPMLEizqCcliFs5a6n1yKruwNkVZGHYTQkgqDyySBUodzvQpRkx99+mJoE6xGQ7oO
+	6HvI4pa6Jup13qg4H5KwayD+11FXAymJhrOIoPuAsNhyS1T7COJsEkvFvI+Y9n72mEXUWHzih8M
+	Yj/LRVexnK8a7JTChQF+SypnQ==
+X-Received: by 2002:a05:6820:a28f:20b0:6dd:9701:6305 with SMTP id 006d021491bc7-71c29beca25mr4470643eaf.65.1796930926336;
+        Thu, 10 Dec 2026 11:28:46 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.40
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:28:42 -0800 (PST)
+        Thu, 10 Dec 2026 11:28:46 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 12:28:31 -0700
-Subject: [PATCH v2 1/8] uapi: serial: define framed transmit message ioctls
+Date: Thu, 10 Dec 2026 12:28:33 -0700
+Subject: [PATCH v2 3/8] serial: 8250: implement contiguous framed transmit
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-serial-framed-tx-v1-v2-1-60c1edb6974d@gmail.com>
+Message-Id: <20261210-submit-serial-framed-tx-v1-v2-3-60c1edb6974d@gmail.com>
 References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
 In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, 
@@ -128,188 +128,300 @@ Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-Some serial protocols treat an idle interval as an in-band frame
-delimiter. Ordinary writes cannot express an atomic sequence of frames
-with delays measured from physical transmitter completion.
+An empty 8250 transmit FIFO can take a complete short frame without
+an interrupt-driven refill. Derive the runtime limit from the active
+FIFO configuration and TX load size, and recheck TEMT before loading
+the FIFO. Front ends opt in explicitly.
 
-Define ioctls for submitting ordered opaque transmit frames.
-Each transfer has a post-TEMT guard and an optional minimum duration from
-frame start to its completed boundary. A capability ioctl reports the
-supported frame and message limits. SERIAL_MSG_CAP_RS485 indicates that
-the driver can preserve the framed contract with standard Linux RS-485
-mode enabled.
-
-Use aligned 64-bit fields so native and compat tasks share one layout.
-Reserve flag and padding fields for compatible extensions.
+Keep ordinary TX interrupts and backup polling from consuming data or
+changing RS-485 direction while the framed writer owns the transmitter.
+Wait for ordinary RS-485 TX to release the line before the first guard.
+If a signal interrupts that handoff, restore ordinary TX service so it
+can finish releasing RTS. Keep backup polling armed and preserve IER
+changes made when it services the last ordinary byte.
+Serialize unregister against the writer and clear the opt-in before the
+8250 slot can be reused.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- arch/alpha/include/uapi/asm/ioctls.h   |  2 ++
- arch/mips/include/uapi/asm/ioctls.h    |  2 ++
- arch/parisc/include/uapi/asm/ioctls.h  |  2 ++
- arch/powerpc/include/uapi/asm/ioctls.h |  2 ++
- arch/sh/include/uapi/asm/ioctls.h      |  2 ++
- arch/sparc/include/uapi/asm/ioctls.h   |  2 ++
- arch/xtensa/include/uapi/asm/ioctls.h  |  2 ++
- include/uapi/asm-generic/ioctls.h      |  2 ++
- include/uapi/linux/serial.h            | 42 ++++++++++++++++++++++++++++++++++
- 9 files changed, 58 insertions(+)
+ drivers/tty/serial/8250/8250_core.c |  27 +++++--
+ drivers/tty/serial/8250/8250_port.c | 151 +++++++++++++++++++++++++++++++++++-
+ 2 files changed, 172 insertions(+), 6 deletions(-)
 
-diff --git a/arch/alpha/include/uapi/asm/ioctls.h b/arch/alpha/include/uapi/asm/ioctls.h
-index a09d04b49cc6..cb2a003ddff0 100644
---- a/arch/alpha/include/uapi/asm/ioctls.h
-+++ b/arch/alpha/include/uapi/asm/ioctls.h
-@@ -109,6 +109,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
+index f79306d2f558..2eba25e02603 100644
+--- a/drivers/tty/serial/8250/8250_core.c
++++ b/drivers/tty/serial/8250/8250_core.c
+@@ -223,6 +223,9 @@ static void serial8250_backup_timeout(struct timer_list *t)
  
- #define TIOCSERCONFIG	0x5453
- #define TIOCSERGWILD	0x5454
-diff --git a/arch/mips/include/uapi/asm/ioctls.h b/arch/mips/include/uapi/asm/ioctls.h
-index 16aa8a766aec..9afdc1872f86 100644
---- a/arch/mips/include/uapi/asm/ioctls.h
-+++ b/arch/mips/include/uapi/asm/ioctls.h
-@@ -95,6 +95,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
+ 	uart_port_lock_irqsave(&up->port, &flags);
  
- /* I hope the range from 0x5480 on is free ... */
- #define TIOCSCTTY	0x5480		/* become controlling tty */
-diff --git a/arch/parisc/include/uapi/asm/ioctls.h b/arch/parisc/include/uapi/asm/ioctls.h
-index 74b4027a4e80..7e6ec9049266 100644
---- a/arch/parisc/include/uapi/asm/ioctls.h
-+++ b/arch/parisc/include/uapi/asm/ioctls.h
-@@ -64,6 +64,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
- 
- #define FIONCLEX	0x5450  /* these numbers need to be adjusted. */
- #define FIOCLEX		0x5451
-diff --git a/arch/powerpc/include/uapi/asm/ioctls.h b/arch/powerpc/include/uapi/asm/ioctls.h
-index b5211e413829..063d65e17bf9 100644
---- a/arch/powerpc/include/uapi/asm/ioctls.h
-+++ b/arch/powerpc/include/uapi/asm/ioctls.h
-@@ -104,6 +104,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
- 
- #define TIOCSERCONFIG	0x5453
- #define TIOCSERGWILD	0x5454
-diff --git a/arch/sh/include/uapi/asm/ioctls.h b/arch/sh/include/uapi/asm/ioctls.h
-index 11866d4f60e1..483d634d739a 100644
---- a/arch/sh/include/uapi/asm/ioctls.h
-+++ b/arch/sh/include/uapi/asm/ioctls.h
-@@ -97,6 +97,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
- 
- #define TIOCSERCONFIG	_IO('T', 83) /* 0x5453 */
- #define TIOCSERGWILD	_IOR('T', 84,  int) /* 0x5454 */
-diff --git a/arch/sparc/include/uapi/asm/ioctls.h b/arch/sparc/include/uapi/asm/ioctls.h
-index a8bbdf9877a4..ff84d0091f23 100644
---- a/arch/sparc/include/uapi/asm/ioctls.h
-+++ b/arch/sparc/include/uapi/asm/ioctls.h
-@@ -29,6 +29,8 @@
- #define TIOCSRS485	_IOWR('T', 0x42, struct serial_rs485)
- #define TIOCGISO7816	_IOR('T', 0x43, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x44, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x45, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x46, struct serial_ioc_message)
- 
- /* Note that all the ioctls that are not available in Linux have a
-  * double underscore on the front to: a) avoid some programs to
-diff --git a/arch/xtensa/include/uapi/asm/ioctls.h b/arch/xtensa/include/uapi/asm/ioctls.h
-index 6d4a87296c95..f491ba1907eb 100644
---- a/arch/xtensa/include/uapi/asm/ioctls.h
-+++ b/arch/xtensa/include/uapi/asm/ioctls.h
-@@ -109,6 +109,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
- 
- #define TIOCSERCONFIG	_IO('T', 83)
- #define TIOCSERGWILD	_IOR('T', 84,  int)
-diff --git a/include/uapi/asm-generic/ioctls.h b/include/uapi/asm-generic/ioctls.h
-index cdc9f4ca8c27..0e665b5f7ff8 100644
---- a/include/uapi/asm-generic/ioctls.h
-+++ b/include/uapi/asm-generic/ioctls.h
-@@ -81,6 +81,8 @@
- #define TIOCGPTPEER	_IO('T', 0x41) /* Safely open the slave */
- #define TIOCGISO7816	_IOR('T', 0x42, struct serial_iso7816)
- #define TIOCSISO7816	_IOWR('T', 0x43, struct serial_iso7816)
-+#define TIOCGSERMSGCAPS	_IOR('T', 0x44, struct serial_ioc_message_caps)
-+#define TIOCSERWRITEMSG	_IOWR('T', 0x45, struct serial_ioc_message)
- 
- #define FIONCLEX	0x5450
- #define FIOCLEX		0x5451
-diff --git a/include/uapi/linux/serial.h b/include/uapi/linux/serial.h
-index e6f61538fc28..309a91ea73c7 100644
---- a/include/uapi/linux/serial.h
-+++ b/include/uapi/linux/serial.h
-@@ -187,4 +187,46 @@ struct serial_iso7816 {
- 	__u32	reserved[5];
- };
- 
-+/*
-+ * Serial framed transmit message interface.
-+ *
-+ * A transfer describes one complete, opaque frame.  Drivers advertising this
-+ * interface guarantee that the frame can be queued to hardware without an
-+ * additional idle gap between its characters.  Timing values are in
-+ * nanoseconds.
-+ */
-+/* serial_ioc_message_caps.flags */
-+#define SERIAL_MSG_CAP_RS485	_BITUL(0)
++	if (up->port.framed_tx_active)
++		goto unlock;
 +
-+struct serial_ioc_transfer {
-+	__aligned_u64	tx_buf;
-+	__u32		len;
-+	__u32		flags;
-+	__aligned_u64	guard_ns;
-+	__aligned_u64	min_interval_ns;
-+	__aligned_u64	reserved[2];
-+};
+ 	/*
+ 	 * Must disable interrupts or else we risk racing with the interrupt
+ 	 * based handler.
+@@ -243,18 +246,27 @@ static void serial8250_backup_timeout(struct timer_list *t)
+ 	lsr = serial_lsr_in(up);
+ 	if ((iir & UART_IIR_NO_INT) && (up->ier & UART_IER_THRI) &&
+ 	    (!kfifo_is_empty(&up->port.state->port.xmit_fifo) ||
+-	     up->port.x_char) &&
++	     up->port.x_char ||
++	     (up->em485 && !up->em485->tx_stopped && !up->em485->active_timer)) &&
+ 	    (lsr & UART_LSR_THRE)) {
+ 		iir &= ~(UART_IIR_ID | UART_IIR_NO_INT);
+ 		iir |= UART_IIR_THRI;
+ 	}
+ 
+-	if (!(iir & UART_IIR_NO_INT))
++	if (!(iir & UART_IIR_NO_INT)) {
++		unsigned int old_ier = up->ier;
++		unsigned int changed;
 +
-+struct serial_ioc_message {
-+	__aligned_u64	flags;
-+	__aligned_u64	transfers;
-+	__u32		transfer_count;
-+	__u32		completed_transfers;
-+	__aligned_u64	completed_bytes;
-+	__aligned_u64	initial_guard_ns;
-+	__aligned_u64	timeout_ns;
-+	__aligned_u64	reserved[4];
-+};
+ 		serial8250_tx_chars(up);
++		/* Keep TX service's IER changes when restoring the hardware mask. */
++		changed = old_ier ^ up->ier;
++		ier = (ier & ~changed) | (up->ier & changed);
++	}
+ 
+ 	if (up->port.irq)
+ 		serial_out(up, UART_IER, ier);
+ 
++unlock:
+ 	uart_port_unlock_irqrestore(&up->port, flags);
+ 
+ 	/* Standard timer interval plus 0.2s to keep the port running */
+@@ -753,6 +765,7 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
+ 	uart->port.irqflags     = up->port.irqflags;
+ 	uart->port.uartclk      = up->port.uartclk;
+ 	uart->port.fifosize     = up->port.fifosize;
++	uart->port.framed_tx_max = up->port.framed_tx_max;
+ 	uart->port.regshift     = up->port.regshift;
+ 	uart->port.iotype       = up->port.iotype;
+ 	uart->port.flags        = up->port.flags | UPF_BOOT_AUTOCONF;
+@@ -941,10 +954,14 @@ void serial8250_unregister_port(struct uart_8250_port *uart)
+ {
+ 	guard(mutex)(&serial_mutex);
+ 
+-	if (uart->em485) {
+-		guard(uart_port_lock_irqsave)(&uart->port);
+-		serial8250_em485_destroy(uart);
++	/* Finish any framed message before removing its direction control. */
++	if (uart->port.state) {
++		guard(mutex)(&uart->port.state->port.mutex);
++		scoped_guard(uart_port_lock_irqsave, &uart->port)
++			uart->port.framed_tx_max = 0;
+ 	}
++	scoped_guard(uart_port_lock_irqsave, &uart->port)
++		serial8250_em485_destroy(uart);
+ 
+ 	uart_remove_one_port(&serial8250_reg, &uart->port);
+ 	uart->gpios = NULL;
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 462441237a90..5ea438482471 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -1375,6 +1375,11 @@ static inline void __stop_tx(struct uart_8250_port *p)
+ {
+ 	struct uart_8250_em485 *em485 = p->em485;
+ 
++	if (p->port.framed_tx_active) {
++		serial8250_clear_THRI(p);
++		return;
++	}
 +
-+struct serial_ioc_message_caps {
-+	__aligned_u64	flags;
-+	__u32		max_transfers;
-+	__u32		max_frame_bytes;
-+	__aligned_u64	max_message_bytes;
-+	__aligned_u64	max_guard_ns;
-+	__aligned_u64	max_interval_ns;
-+	__aligned_u64	max_timeout_ns;
-+	__aligned_u64	reserved[3];
-+};
+ 	if (em485) {
+ 		u16 lsr = serial_lsr_in(p);
+ 		u64 stop_delay = 0;
+@@ -1429,6 +1434,9 @@ static inline void __start_tx(struct uart_port *port)
+ {
+ 	struct uart_8250_port *up = up_to_u8250p(port);
+ 
++	if (port->framed_tx_active)
++		return;
 +
- #endif /* _UAPI_LINUX_SERIAL_H */
+ 	if (up->dma && !up->dma->tx_dma(up))
+ 		return;
+ 
+@@ -1536,7 +1544,8 @@ static void serial8250_start_tx(struct uart_port *port)
+ 	/* Port locked to synchronize UART_IER access against the console. */
+ 	lockdep_assert_held_once(&port->lock);
+ 
+-	if (!port->x_char && kfifo_is_empty(&port->state->port.xmit_fifo))
++	if (port->framed_tx_active ||
++	    (!port->x_char && kfifo_is_empty(&port->state->port.xmit_fifo)))
+ 		return;
+ 
+ 	serial8250_rpm_get_tx(up);
+@@ -1686,6 +1695,11 @@ void serial8250_tx_chars(struct uart_8250_port *up)
+ 	struct tty_port *tport = &port->state->port;
+ 	int count;
+ 
++	if (port->framed_tx_active) {
++		serial8250_clear_THRI(up);
++		return;
++	}
++
+ 	if (port->x_char) {
+ 		uart_xchar_out(port, UART_TX);
+ 		return;
+@@ -1908,6 +1922,128 @@ static int serial8250_tx_threshold_handle_irq(struct uart_port *port)
+ 	return serial8250_handle_irq(port, iir);
+ }
+ 
++static unsigned int serial8250_frame_limit(struct uart_port *port)
++{
++	struct uart_8250_port *up = up_to_u8250p(port);
++
++	lockdep_assert_held_once(&port->lock);
++	if (up->dma || port->type == PORT_16C950 ||
++	    !(up->capabilities & UART_CAP_FIFO) ||
++	    !(up->fcr & UART_FCR_ENABLE_FIFO) ||
++	    (up->capabilities & (UART_CAP_HFIFO | UART_CAP_MINI |
++				 UART_CAP_RPM)) ||
++	    (up->bugs & UART_BUG_TXRACE) ||
++	    (up->lcr & UART_LCR_SBC))
++		return 0;
++
++	return min3(port->framed_tx_max, port->fifosize, up->tx_loadsz);
++}
++
++static int serial8250_handoff_frame_tx(struct uart_port *port, bool synced)
++{
++	struct uart_8250_port *up = up_to_u8250p(port);
++	struct uart_8250_em485 *em485 = up->em485;
++
++	lockdep_assert_held_once(&port->lock);
++	if (!serial8250_frame_limit(port))
++		return -EOPNOTSUPP;
++	if (!uart_lsr_tx_empty(serial_lsr_in(up)))
++		return -EAGAIN;
++	if (em485 && (!up->rs485_start_tx || !up->rs485_stop_tx))
++		return -EBUSY;
++	if (em485 && em485->active_timer)
++		return -EAGAIN;
++
++	if (!synced) {
++		/* Backup polling may have restored THRI after its cache was cleared. */
++		up->ier &= ~UART_IER_THRI;
++		serial_out(up, UART_IER, up->ier);
++		return 0;
++	}
++	if (em485 && !em485->tx_stopped) {
++		__stop_tx_rs485(up, 0);
++		if (em485->active_timer)
++			return -EAGAIN;
++	}
++	return 0;
++}
++
++static void serial8250_release_frame_tx(struct uart_port *port)
++{
++	struct uart_8250_port *up = up_to_u8250p(port);
++	struct uart_8250_em485 *em485 = up->em485;
++
++	lockdep_assert_held_once(&port->lock);
++	if (em485 && !em485->tx_stopped && !em485->active_timer) {
++		/* The handoff was interrupted before ordinary TX released RTS. */
++		serial8250_set_THRI(up);
++		__stop_tx(up);
++	}
++}
++
++static int serial8250_write_frame(struct uart_port *port, const u8 *buf,
++				  size_t len, ktime_t *start)
++{
++	struct uart_8250_port *up = up_to_u8250p(port);
++	unsigned int limit = serial8250_frame_limit(port);
++	size_t i;
++
++	if (!limit)
++		return -EOPNOTSUPP;
++	if (!len || len > limit)
++		return -EMSGSIZE;
++	if (port->x_char || !uart_lsr_tx_empty(serial_lsr_in(up)))
++		return -EBUSY;
++
++	serial_out(up, UART_TX, buf[0]);
++	*start = ktime_get();
++	for (i = 1; i < len; i++)
++		serial_out(up, UART_TX, buf[i]);
++	port->icount.tx += len;
++
++	return 0;
++}
++
++static int serial8250_prepare_frame(struct uart_port *port)
++{
++	struct uart_8250_port *up = up_to_u8250p(port);
++	struct uart_8250_em485 *em485;
++
++	guard(uart_port_lock_irqsave)(port);
++	if (!serial8250_frame_limit(port))
++		return -EOPNOTSUPP;
++	em485 = up->em485;
++	if (!(port->rs485.flags & SER_RS485_ENABLED) || !em485)
++		return 0;
++	if (em485->active_timer || !em485->tx_stopped)
++		return -EBUSY;
++
++	em485->tx_stopped = false;
++	up->rs485_start_tx(up, true);
++
++	return 0;
++}
++
++static int serial8250_finish_frame(struct uart_port *port)
++{
++	struct uart_8250_port *up = up_to_u8250p(port);
++	struct uart_8250_em485 *em485;
++
++	guard(uart_port_lock_irqsave)(port);
++	em485 = up->em485;
++	if (!(port->rs485.flags & SER_RS485_ENABLED) || !em485)
++		return 0;
++	if (em485->active_timer)
++		return -EBUSY;
++	if (em485->tx_stopped)
++		return 0;
++
++	up->rs485_stop_tx(up, true);
++	em485->tx_stopped = true;
++
++	return 0;
++}
++
+ static unsigned int serial8250_tx_empty(struct uart_port *port)
+ {
+ 	struct uart_8250_port *up = up_to_u8250p(port);
+@@ -2444,6 +2580,13 @@ void serial8250_do_shutdown(struct uart_port *port)
+ 
+ 	serial8250_clear_fifos(up);
+ 
++	scoped_guard(uart_port_lock_irqsave, port) {
++		if (port->framed_tx_failed && up->em485 && !up->em485->tx_stopped) {
++			up->rs485_stop_tx(up, false);
++			up->em485->tx_stopped = true;
++		}
++	}
++
+ 	/*
+ 	 * Read data port to reset things, and then unlink from
+ 	 * the IRQ chain.
+@@ -3174,6 +3317,12 @@ static const char *serial8250_type(struct uart_port *port)
+ 
+ static const struct uart_ops serial8250_pops = {
+ 	.tx_empty	= serial8250_tx_empty,
++	.frame_limit	= serial8250_frame_limit,
++	.handoff_frame_tx = serial8250_handoff_frame_tx,
++	.release_frame_tx = serial8250_release_frame_tx,
++	.write_frame	= serial8250_write_frame,
++	.prepare_frame	= serial8250_prepare_frame,
++	.finish_frame	= serial8250_finish_frame,
+ 	.set_mctrl	= serial8250_set_mctrl,
+ 	.get_mctrl	= serial8250_get_mctrl,
+ 	.stop_tx	= serial8250_stop_tx,
 
 -- 
 2.53.0
