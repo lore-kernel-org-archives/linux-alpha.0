@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796936700;
-	b=MnsH9Wjc7/RwrCiLuhf/Nr3LAljktlmZdz2dyT7mrVCrQtuwVVxds/+E2wQBhyJ+d4Px
-	 5ZQtFk4Ec5uI0OFgnYQ1Tq43OuXd9Qp+NGrxN8s7zKzAn88zTs02GT3pFf+DqNckKfAFD
-	 SSl2N5H96gFpPHwZFrNhFqGjoCrVCPNFwljUQlnjCy2VlG7IfFxRYW9RoAhfCjBHfWK5X
-	 FpiHBTMrTZJUh530wJYw43ZTaKIs0vg/lOWGsFiTpiFmFQ74DZJvjqMYTKgqY770hRlWm
-	 TvPKWfZeW5DKK5C9UqBswmaWJKG2DTqCehDBnI8tsU1z2Y5QGtmFuFPvefgn9yLxBZw==
+	t=1796936704;
+	b=PVjUZzu5/9/AtjdewEydG3OkwCFetn/KMsEIXf8RaRfqMtbYmXLSvSM4Bo1WMVxA9/i0
+	 yE598yA4f+9vW9jfy64vNmo42YI+AfzlHJhyldW6PPZWK+T3MS3fhwO2IRrPzrrdxgv0b
+	 Oe2gKyyDPna2On6r9EdnA3kHbu4GAr09+JokKJazvhgj5YCEwn7z/cBRpvQNY2gW9J2uz
+	 rr1AZjv2JitgX/rsgWWcDn8TEFrKgRJrDcGNFenjeYMtDqtIoXRTWkVElAFMMOqi7e+V+
+	 iKilp4hZ4Hu+jXXvE8MvEgup/XDf7sizYFAQFKlu2uRIl+CRErKve4oL5DrMhq9r2yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796936700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796936704;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=ufoQSZ+GwSDjS7OOOPh3V5iC0P04A0ahCC9l9jPcP0Y=;
-	b=CyjdXvXqCfRLJrKWPal6qlHoI+zFS9ziWt+C7pDoBHJAallB4drYtCyq/GMmdOIw8aJ1
-	 n+7jiNmJfn+E8BXVm25swom4jsEl3ic6ytxIZGVercJk8ODuOgNSoF9U4O8LB2/eCKbBX
-	 mf3WkRdPnutByCjHyjFXGMsL8MZdICJM/Ib/QO9USCDAIyUPwR4Eir9pnjL4CEGKf4Z25
-	 SpskJ8rpkFLOII82wDBxaOW7GpTuE2+Z7G+fmIRfAG7/BiIVvm6WSRF9T0+alyt74g5gE
-	 KDmzUsjgSIBfgD3An0SUGZ2LZqP48dFBNx9QuKT+1D5TJeFQmw3HpGbtK5uAF19VJhg==
+	bh=G6WC+kPOd2ch9DjsleOESBG5TKKMkR89+c5yeQns/1A=;
+	b=PG+jrZ998xgR7tNZ1yXSG/jM8kqSKXsLukwlP5X7Vdaz6qgcSSwgKiacO+5QkExS2nea
+	 boSMZCrYTuGWJ+0wn/Ie77wPfFdV73rUMwp5Z57fF8mFwEFWOS1FQqbNrxIB80xIBHxjA
+	 bx5NVWtk/lJp15w0LmqIZaHsxZUli6AE0OWo+vXKdSYwTLNNYteSPD7vnD7+xHgfntZSJ
+	 L0qz/g8V7lTy4TWFB5oiZeAA7gFS5KQkUs2eQEKuEwSvPv8GU1A4WXXj/6w13/5eyRag7
+	 yq826C2Gwi6ShsxG5ZDR4o1Mfu6+nA08mxyhyUeiZ6WjGW4NtB4E3dzesjMe2Bf2AvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=F2OuAaAQ;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Bi4gVQHA;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B119260A380B;
-	Thu, 10 Dec 2026 21:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B119260A380B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F3660A2615;
+	Thu, 10 Dec 2026 21:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F3660A2615
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=F2OuAaAQ
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Bi4gVQHA
 Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210449euoutp02642c9779ac2179348889386025152caf~wAGYeCPtY0166201662euoutp02R;
-	Thu, 10 Dec 2026 21:04:49 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261210210449euoutp02642c9779ac2179348889386025152caf~wAGYeCPtY0166201662euoutp02R
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210501euoutp01fb2ffd6405dea61c21e69b76a4c092f9~wAGi4dRAX2042420424euoutp01J;
+	Thu, 10 Dec 2026 21:05:01 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210501euoutp01fb2ffd6405dea61c21e69b76a4c092f9~wAGi4dRAX2042420424euoutp01J
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796936689;
-	bh=ufoQSZ+GwSDjS7OOOPh3V5iC0P04A0ahCC9l9jPcP0Y=;
+	s=mail20170921; t=1796936701;
+	bh=G6WC+kPOd2ch9DjsleOESBG5TKKMkR89+c5yeQns/1A=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=F2OuAaAQM+2BUchX0YX5B3oCECdXlsueWJLLRNj9zHPOQC3BkiV0Si+2rWuPHRYBc
-	 uf6sv4Fj8mVvq1fbm9qdZSp/I+5A9VGrpeeueICF2hZKvPEpcdBRFth4eWlnDNJAhm
-	 4Yua5miCozcOlE0qBVf9CKbsCTZD36GogEoUALBs=
+	b=Bi4gVQHAeBQZq4IYL6qMxt+B1O8kUNtNL4p8HdWD+aZHI+Fe+FaQAa1xsQbgvslVq
+	 Ux6xiJLC5x9ItVBMSC+FJXHC125uCcheMGU3Db2gowfBvpORPBXCe0iK4YM8DKtC9g
+	 39XsO4bQgczbKBLL0D5nxHRhQL9IGA3T1ywO8Ntg=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210449eucas1p178da160be7d4eba7a811b0d006cc5356~wAGX_MNf22378023780eucas1p1o;
-	Thu, 10 Dec 2026 21:04:49 +0000 (GMT)
+	20261210210459eucas1p1a4d14764b5b0a2d101e81a891c86d6ad~wAGhx0LDf1822218222eucas1p1S;
+	Thu, 10 Dec 2026 21:04:59 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210447eusmtip26eec674926025d9ee8a3d9e1e57ca981~wAGWDiyRm2762327623eusmtip2U;
-	Thu, 10 Dec 2026 21:04:47 +0000 (GMT)
+	20261210210457eusmtip2e6c4f46dec1331ecbef1365e5189c636~wAGf6u_Eo0680006800eusmtip2H;
+	Thu, 10 Dec 2026 21:04:57 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Thu, 10 Dec 2026 22:04:31 +0100
-Subject: [PATCH v4 07/18] lib/lz4: take upstream's larger in-place
- decompression margin
+Date: Thu, 10 Dec 2026 22:04:36 +0100
+Subject: [PATCH v4 12/18] arch: boot: put the LZ4 freestanding headers on
+ the decompressor path
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -67,7 +67,7 @@ List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lz4-vendor-upstream-v4-7-3e06db958eee@samsung.com>
+Message-Id: <20261210-lz4-vendor-upstream-v4-12-3e06db958eee@samsung.com>
 In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -99,64 +99,128 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2589;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5612;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=F+5TpG9PxoebTHieKHNU7UdB29zuT3uMzKg8gi6aHSc=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC98PsNR99S072We52frKv3N+HlzyKa14y7HD+1nTv
-	1x7/MimuqOUhUGMg0FWTJHl7MZoI8l/DE/Ljz/+BTOHlQlkCAMXpwBMhOc6w18hxxuBxl2MmgGJ
-	f/5zl5pZbNb+d6YnoLXg7sZPG906Cqcx/C8ymSdlWubAqJooq/Y0plbwxu3n+4/5Jsv+vfj4v+Q
-	+dnYA
+	bh=bsU+P7yDKHnHCy4+ZxSQTDOJqsi+3G5ixsli4D4CWtA=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC98v5tPxDfPcek5McW/ExMVVnRpGTbXX+56fEHeur
+	A8UT1/bUcrCIMbBICumyHJ2Y7SR5D+Gp+XHH/+CmcPKBDKEgYtTACaSkcnIsNA12/9qwMfT0ju1
+	WcqFNnmc7xUsUJI6b/bRxSrwdmjXU4b/9YUKMbOT3pfPWnwpVFPPWe0O99S0G/2mCs3MH0PDjJ9
+	wAQA=
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261210210449eucas1p178da160be7d4eba7a811b0d006cc5356
+X-CMS-MailID: 20261210210459eucas1p1a4d14764b5b0a2d101e81a891c86d6ad
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210449eucas1p178da160be7d4eba7a811b0d006cc5356
+X-RootMTR: 20261210210459eucas1p1a4d14764b5b0a2d101e81a891c86d6ad
 X-EPHeader: CA
-X-CMS-RootMailID: 20261210210449eucas1p178da160be7d4eba7a811b0d006cc5356
+X-CMS-RootMailID: 20261210210459eucas1p1a4d14764b5b0a2d101e81a891c86d6ad
 References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-	<CGME20261210210449eucas1p178da160be7d4eba7a811b0d006cc5356@eucas1p1.samsung.com>
+	<CGME20261210210459eucas1p1a4d14764b5b0a2d101e81a891c86d6ad@eucas1p1.samsung.com>
 
-erofs decompresses a pcluster in place when the slack after the output
-is at least LZ4_DECOMPRESS_INPLACE_MARGIN(compressed size). v1.11.1
-defines it as (compressedSize >> 8) + 32, but its fast decode loop, on
-by default for x86, arm64 and ppc64 (and riscv64 with fast misaligned
-access), copies matches in 64-byte steps since v1.11.0 and can
-overwrite input it has not read yet: of 172410 valid streams laid out
-as erofs does at exactly that margin, 3660 fail to decode, none with
-the fork. Images mkfs.erofs built did not hit this, but nothing in the
-format rules it out.
+lib/decompress_unlz4.c pulls lib/lz4/lz4_decompress.c into the pre-boot
+decompressor on alpha, arm, mips, parisc, s390 and x86. A later patch
+makes that file include the vendored LZ4 sources, which include ISO C
+headers that -nostdinc does not provide, so put lib/lz4/freestanding on
+the include path first.
 
-Upstream has since raised the margin to (compressedSize >> 8) + 65, the
-exact bound for its 64-byte copies, which takes a 4K pcluster's margin
-from 48 to 81 bytes. Take that change: upstream commit 3d5c81017890
-("lz4: in-place decompression : enlarge LZ4_DECOMPRESS_INPLACE_MARGIN()"),
-lz4 PR #2104 by Yann Collet, on upstream's dev branch after v1.11.1,
-applied to upstream/lz4.h unmodified; its NEWS entry and unit test are
-left out. Nothing builds upstream/ yet. The next re-sync to a release
-that has the change replaces this patch.
+Only the one object that includes decompress_unlz4.c gets it, so the
+rest of each boot directory keeps -nostdinc's view.
 
-Link: https://github.com/lz4/lz4/pull/2104
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- lib/lz4/upstream/lz4.h | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ arch/alpha/boot/compressed/Makefile  | 3 +++
+ arch/arm/boot/compressed/Makefile    | 3 +++
+ arch/mips/boot/compressed/Makefile   | 4 ++++
+ arch/parisc/boot/compressed/Makefile | 3 +++
+ arch/s390/boot/Makefile              | 3 +++
+ arch/x86/boot/compressed/Makefile    | 3 +++
+ 6 files changed, 19 insertions(+)
 
-diff --git a/lib/lz4/upstream/lz4.h b/lib/lz4/upstream/lz4.h
-index e69ae5627dcee63f71c0a4e42c4c8c58f337426c..1aceecf63030d2102c669856a0e5d3aeb5e3b968 100644
---- a/lib/lz4/upstream/lz4.h
-+++ b/lib/lz4/upstream/lz4.h
-@@ -684,7 +684,9 @@ int LZ4_compress_destSize_extState(void* state, const char* src, char* dst, int*
-  * so it's possible to reduce memory requirements by playing with them.
-  */
+diff --git a/arch/alpha/boot/compressed/Makefile b/arch/alpha/boot/compressed/Makefile
+index 16119a13e53a3556ac5de3759f1e18d33c8a901e..804539143e1730e029bdb8da9baeda4d82da1f4e 100644
+--- a/arch/alpha/boot/compressed/Makefile
++++ b/arch/alpha/boot/compressed/Makefile
+@@ -23,6 +23,9 @@ KBUILD_CFLAGS += -pipe -mcpu=ev4 -mno-fp-regs -ffixed-8
+ KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING -D__DISABLE_EXPORTS
+ KBUILD_CFLAGS += $(CC_FLAGS_DIALECT)
+ KBUILD_AFLAGS := $(KBUILD_CFLAGS)
++# misc.c includes decompress_unlz4.c, which builds the vendored LZ4
++# sources; they include a few ISO C headers -nostdinc drops.
++CFLAGS_misc.o += -I$(srctree)/lib/lz4/freestanding
  
--#define LZ4_DECOMPRESS_INPLACE_MARGIN(compressedSize)          (((compressedSize) >> 8) + 32)
-+/* The distance between input and output shrinks by the expansion of incompressible data, up to (compressedSize >> 8) + 2 bytes,
-+ * and must stay larger than the 63 bytes the decoder can write beyond a copy : margin = (compressedSize >> 8) + 2 + 63 (+32 up to v1.11.1) */
-+#define LZ4_DECOMPRESS_INPLACE_MARGIN(compressedSize)          (((compressedSize) >> 8) + 65)
- #define LZ4_DECOMPRESS_INPLACE_BUFFER_SIZE(decompressedSize)   ((decompressedSize) + LZ4_DECOMPRESS_INPLACE_MARGIN(decompressedSize))  /**< note: presumes that compressedSize < decompressedSize. note2: margin is overestimated a bit, since it could use compressedSize instead */
+ # The stub has no sanitizer or coverage runtime. arch/alpha/lib/lib.a is
+ # built with the kernel's instrumentation and -mcpu=, so build private
+diff --git a/arch/arm/boot/compressed/Makefile b/arch/arm/boot/compressed/Makefile
+index 43cef718d3162d04307f19b54a0fbe439ff5e9b9..8c223d73274559c97913ae8d9e2579b856d008c1 100644
+--- a/arch/arm/boot/compressed/Makefile
++++ b/arch/arm/boot/compressed/Makefile
+@@ -76,6 +76,9 @@ targets       := vmlinux vmlinux.lds piggy_data piggy.o \
+ 		 head.o $(OBJS)
  
- #ifndef LZ4_DISTANCE_MAX   /* history window size; can be user-defined at compile time */
+ KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING
++# decompress.c includes decompress_unlz4.c, which builds the vendored LZ4
++# sources; they include a few ISO C headers -nostdinc drops.
++CFLAGS_decompress.o += -I$(srctree)/lib/lz4/freestanding
+ 
+ ccflags-y := -fpic $(call cc-option,-mno-single-pic-base,) -fno-builtin \
+ 	     -I$(srctree)/scripts/dtc/libfdt -fno-stack-protector \
+diff --git a/arch/mips/boot/compressed/Makefile b/arch/mips/boot/compressed/Makefile
+index a892aa1e1b31eecbb64f5d7250754eced7a02cab..f36ffe4b512003fcf605eddbfff4c7e5cda45c55 100644
+--- a/arch/mips/boot/compressed/Makefile
++++ b/arch/mips/boot/compressed/Makefile
+@@ -30,6 +30,10 @@ endif
+ KBUILD_CFLAGS := $(KBUILD_CFLAGS) -D__KERNEL__ -D__DISABLE_EXPORTS \
+ 	-DBOOT_HEAP_SIZE=$(BOOT_HEAP_SIZE) -D"VMLINUX_LOAD_ADDRESS_ULL=$(VMLINUX_LOAD_ADDRESS)ull"
+ 
++# decompress.c includes decompress_unlz4.c, which builds the vendored LZ4
++# sources; they include a few ISO C headers -nostdinc drops.
++CFLAGS_decompress.o += -I$(srctree)/lib/lz4/freestanding
++
+ KBUILD_AFLAGS := $(KBUILD_AFLAGS) \
+ 	-DBOOT_HEAP_SIZE=$(BOOT_HEAP_SIZE) \
+ 	-DKERNEL_ENTRY=$(VMLINUX_ENTRY_ADDRESS)
+diff --git a/arch/parisc/boot/compressed/Makefile b/arch/parisc/boot/compressed/Makefile
+index a7fc7d424c00e2cf0cc0a62504d96c9438c6020e..f5396f804a704c5b5d5a6d1fbf938e868c8bec0a 100644
+--- a/arch/parisc/boot/compressed/Makefile
++++ b/arch/parisc/boot/compressed/Makefile
+@@ -12,6 +12,9 @@ targets += $(OBJECTS) sizes.h
+ 
+ KBUILD_CFLAGS := -D__KERNEL__ -O2 -DBOOTLOADER
+ KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING
++# misc.c includes decompress_unlz4.c, which builds the vendored LZ4
++# sources; they include a few ISO C headers -nostdinc drops.
++CFLAGS_misc.o += -I$(srctree)/lib/lz4/freestanding
+ KBUILD_CFLAGS += -fno-strict-aliasing
+ KBUILD_CFLAGS += $(cflags-y) -fno-delete-null-pointer-checks -fno-builtin-printf
+ KBUILD_CFLAGS += -fno-PIE -mno-space-regs -mdisable-fpregs -Os
+diff --git a/arch/s390/boot/Makefile b/arch/s390/boot/Makefile
+index e8e43ae80dd52a734a30bb7d16a66ae56ff1dd9b..63aa62bcbf05a495dafe05b7701554460623b2eb 100644
+--- a/arch/s390/boot/Makefile
++++ b/arch/s390/boot/Makefile
+@@ -21,6 +21,9 @@ KBUILD_AFLAGS := $(filter-out $(CC_FLAGS_MARCH),$(KBUILD_AFLAGS_DECOMPRESSOR))
+ KBUILD_CFLAGS := $(filter-out $(CC_FLAGS_MARCH),$(KBUILD_CFLAGS_DECOMPRESSOR))
+ KBUILD_AFLAGS += $(CC_FLAGS_MARCH_MINIMUM) -D__DISABLE_EXPORTS
+ KBUILD_CFLAGS += $(CC_FLAGS_MARCH_MINIMUM) -D__DISABLE_EXPORTS
++# decompressor.c includes decompress_unlz4.c, which builds the vendored LZ4
++# sources; they include a few ISO C headers -nostdinc drops.
++CFLAGS_decompressor.o += -I$(srctree)/lib/lz4/freestanding
+ KBUILD_CFLAGS += $(call cc-option, -Wno-default-const-init-unsafe)
+ 
+ CFLAGS_sclp_early_core.o += -I$(srctree)/drivers/s390/char
+diff --git a/arch/x86/boot/compressed/Makefile b/arch/x86/boot/compressed/Makefile
+index e73ef522496e13ca926e6184a6d2b2265b3d3380..92c0303c8e05c8a3d8e24f836032b1f4c77d75d6 100644
+--- a/arch/x86/boot/compressed/Makefile
++++ b/arch/x86/boot/compressed/Makefile
+@@ -30,6 +30,9 @@ KBUILD_CFLAGS += -fno-strict-aliasing -fPIE
+ KBUILD_CFLAGS += -fno-jump-tables
+ KBUILD_CFLAGS += -Wundef
+ KBUILD_CFLAGS += -DDISABLE_BRANCH_PROFILING
++# misc.c includes decompress_unlz4.c, which builds the vendored LZ4
++# sources; they include a few ISO C headers -nostdinc drops.
++CFLAGS_misc.o += -I$(srctree)/lib/lz4/freestanding
+ cflags-$(CONFIG_X86_32) := -march=i386
+ cflags-$(CONFIG_X86_64) := -mcmodel=small -mno-red-zone
+ KBUILD_CFLAGS += $(cflags-y)
 
 -- 
 2.34.1
