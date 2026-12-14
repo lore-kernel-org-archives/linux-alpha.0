@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797234567;
-	b=kTJlRTHID5gc7Cxss4qS4uCgmQLr11PQdN5cIedEC72NMfHp2096KQF+xk4bimK2AOGA
-	 4meXrstpgQV0DsfVXxVdSQXTqUrVNeviQvlR4sbCPuywIXWltwUtmwQK+2NXCYqGCc1k0
-	 8ANL5YJpaxrPVUJsoRpn6hV9HkRZwG2rRL1M8DbEscEjSoe3o+ADNjMALd+mh1GAQlyRS
-	 h5At0Mf7PAqQ9cgprBnBhIHFN8jKywdUkL+7WA9bZh62Ssu+bswB5FXJ+EcK7xomlCvaf
-	 nI+wqTT8RXGpjv1WlsEKXBtCjitvKxVuQx2ZoB7VPrtjqMxXufuSWjGUgMCX8AaHGrg==
+	t=1797236424;
+	b=OxA9gJDp1142SxlE3VU2+gRsIkGFey5dhsE0VV8eIHC003vT8yp8Eiz+/aYDkwmeCblL
+	 4ckDwfZigcUDI22UZbpAawAuHiS6704qqC1MOgWbweSh+Ux8lXskNrUwx+cDa7pektMJA
+	 pwksR1MlHPTvxKKpgA9v+DcNkkcR5s1fzQfTWrxVMIcdcjUoZdQG0VuYuSRkXaQcnZTC6
+	 wXxVLkdwVVuUPJayYEUsKXSf0xdg5fYFakyD0DSJWJi5x3K31CZaq+uDgQDeK+uQP7vMN
+	 wdae4QwI/XWlnjLAEJ91CxUMs8X8tS5lPflT4W3GkJtv5wK6D5Iv7GqsnFaDELw+mPw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236424;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=l7dtPT2IkqVmP5iL2kaRb7se79e/CihseKajt8/oXSo=;
-	b=UPMV6K5XtCd4oHJRLYw2tlnp8Mzlv4zuReFkFVQ2xLC0I60UICXqXeX+bTTVSsBpKZXF
-	 m+gwyphTCFg6RA3Tf9AH7IBRobNlfrWGadNQ/lLnKxzoPU0g8JLmj3SWrlR4sYofX6FUd
-	 rPOxvIj3PsG+e4R3X7ijQ2U5FqoaQ9+Q2+kixlkzeERnytoxXp50gzOUxhpMY1UOd/0S7
-	 3aP0VLKccrgZDImny8t/YI6wkmGVAhl4k8PStPzDglv4SRRGiHLFP5BKKYi8n8FWBLPt2
-	 oirobM6sgbpcqF8G4bZEqhsbgukAkns3mXwUB9hkLPMHzbLkI87IzdIobjrfqXOUSsQ==
+	bh=uygSItDMfysgDjknkV2EoTsnfrpuc06gtWF7hiyd6Tg=;
+	b=YYWvgk0jLCzda640Ngo+xrIFm9LCeBEDYF5xtFyNv8zjt6SPdXn++/QxhKi3cXsdtAIC
+	 ahwd7GAPuycpyeMuN2Dbf2+jUG4fcHqW5Nh2UDyMWMBGNlt22KmXgx9rJ8x3a7+8Y609C
+	 s9/FvsBOpj8TDaUdbxXhpqcuLUb/uw/KIwUGouJolztPvp/vcSSOfhsAsfPCbwX8NDWa2
+	 PSpEwQrubcgTlJwwjeljICJPw0DkzKNK4J47DVKogJEGrsmiIhIBu5u7FKSirttys480u
+	 Q/4dLQaY6u4g7Y2CyMq6M+/nZw/wY48FVmJlX1yn3rCkPtaojLSdtc4ya6U5L73WWTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+L0g7Un;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qys94Bpp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD68E606A331
-	for <linux-alpha@vger.kernel.org>; Mon, 14 Dec 2026 07:49:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD68E606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86401606A32D
+	for <linux-alpha@vger.kernel.org>; Mon, 14 Dec 2026 08:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86401606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+L0g7Un
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5198302d38so434472766b.0
-        for <linux-alpha@vger.kernel.org>; Sun, 13 Dec 2026 23:49:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797234565; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qys94Bpp
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55725f83eeso426442766b.0
+        for <linux-alpha@vger.kernel.org>; Mon, 14 Dec 2026 00:20:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797236422; cv=none;
         d=google.com; s=arc-20260327;
-        b=YLI+yINLCx1xkCU2SQkQ3kMxF+NM2V/U6W+4eSsMfkGRTa0D1lq0PrlrQZpjUwlOvj
-         a2GobK93K6C4XyUfJdq1JNBfXSMlHMHhACbAKi3jqL2J9WNvtdWZsbqMrqHptEQMQ0wb
-         LlzTx/8xiz9EPIwHXK/HQKCBl3riJDZkTAKWPcpRbUi0zJv9SWxwTZhhsxxE31ZRGXnI
-         9BGXnCY1wG2n3fM/scC3liQhVrhp9wEbWJGMA7nsVP2iN40rRLtFjj4zk2FA3saD5saE
-         HzWfkc81qHXISddwjk2jFaFqjb+q4VesT/Rl9TH/UoNIBI9ywMm14HFnLth/0GrIZpFl
-         6msw==
+        b=KHwdF+z3uwociZtCFgroC1zmsZkwVa2f3SKsj8JPDcEVVv6GhWsCnLzCb2JOoJeSEv
+         2MXlMDlBePqcw6Kh+xHfXFXznKSCMhPDNXI3o7HdkNrYmvf+qNMKKV/Jqok3BS4EXcd5
+         vHBwfstcwYr+wHaQFgZn22a+6oBSjCWgVENm6mbpqav+xHm7SWS/aQYG726YY0YqTCYE
+         oBVKAHJX9sK8/dqWCXSbx1NZM9qj9L0hw19po7rTWJwHYTBk/3hFeILIyBbjgo69Wz7Z
+         PG9ZQSKQXwGjDEH0ltwMi6c8sIAWlblScMeRw/KtJl10G3ATGA1RQiwLVKCYraX2Nk9l
+         upDA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=l7dtPT2IkqVmP5iL2kaRb7se79e/CihseKajt8/oXSo=;
-        fh=+6/zHYG7Udzv8l8CmlrdD+/f69O0f8wYgyJhPj/l0mA=;
-        b=a2lNAul/AyThVc+a+c4VbxGqXT7PhWyysBsF/lpkQ4GMu3UKpRR4Ws/bOhDP8zihx/
-         8wf6BPiErhFDbd/rd2B/ACwxcIsmrVx4EFirp6zSaHEQ1mSvAmJbOVpqMgm9sKzQOHte
-         TL4Hpyf8E0y2ZGhkPuwkf76EIfbenSfN28XU7bvV2U5TDwNQG+COt5dPB4c9TQ7Af19K
-         FZYQyTqnJtK5X05KmrGYr5Z3NcryctHUdSHDRzSOYKhPVZKvJXxn0oKjVL20wxlss3sj
-         7bS8XfzDqVXcFCStx4fUy7H8pymyPm0drs/kLzKGXys+nRdvZcgFkKXQmwuwFdsVSw71
-         9gzw==;
+        bh=uygSItDMfysgDjknkV2EoTsnfrpuc06gtWF7hiyd6Tg=;
+        fh=uwgmF6csIOL+/iWD59ARmwnVC4ePINBU7FTH7NKFiAg=;
+        b=aoYZe5NmF7LbnOpmEsbF1KV9YhzcomVCO8hCBj6cCA3cIOG7/pa7m8Rnzj/wTZk0nI
+         qp7q7VsszNU5YC1lR1N/mqRmIwcYY5uLFF1D43aEhdfyPUGauHaLlQZl+7ciFqJvrkTi
+         KEQ918owdnIYwg4iaoXBSkB4D1NJi4fY3TBPncoy/X3DRzSddzlA3d9gCHkGXRdVCde2
+         8fkfFzKwl9FECmDuMdmrau0dhE7r7GGmiRw1gZf7zfjAWf1M+SwZgWNF45UxOzuLYN+K
+         W5KL2HmofDzJ3P9SalK6/J7pBZWKIKVEufCzii1dpmwezAvSx2cDg9jzKgfjeHCu8zfD
+         ebfA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797234565; x=1797839365; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797236422; x=1797841222; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=l7dtPT2IkqVmP5iL2kaRb7se79e/CihseKajt8/oXSo=;
-        b=s+L0g7UnpzTi4z7c1q6WtSMSoFFOe65Cp6f9k6ZmN7bxWsumnKUGaFf1fZhEkVtshV
-         ggbFmHd9Y75aDvO3/zmbQmJs3niQYbpf8QAqyPu9JXsX8hjTQoe/mZAM4L34GI6Ad+/5
-         3+xLqzh28k3gaEX4LL3F7kPT62qWs6M9odWJOpJR5gEBMkenainaI2ApEB+rt0f55iy3
-         EYciGATfsAAQiB9oVEs0qaGWk1JwwF95bUOQ+vyfZn9MnXVORGigj/PwFrNVUhV5JiYf
-         frtDrlEedqbs6XjaeR8CRaAskFqZTgz+QygrGnCnSIqWXyzdVQkWNdL7nusei/Uxsm6F
-         tSOA==
+        bh=uygSItDMfysgDjknkV2EoTsnfrpuc06gtWF7hiyd6Tg=;
+        b=Qys94BppGEMmP87CgjjSM28ulGw1j/j7X5eQmbNmhemFNm4XdAXfcMvg6NYa2ZFHBJ
+         DLHV/1lb3zE2GFaHxbnowZHS3Zg0f6NeP98WOJCrxpRjp9HrXMIOTplAeCbgjUihYXoC
+         cYjheiJRYiDDsaFkn7oTEtlV99x0hODOxT0Tqcg7ENPTooIiKxP9rf8fMwdjk7gshKEy
+         ezBiq+xnUmpC7L1b5i2slnlscx+nxy2eSEaHZDVSsyXvVGZkTZFueLDYDY+vYdMpatua
+         e1RQ+RGVgpxEo3TMUMMGxGSFiU8NsQw3z9k4I4j6JhnCf3BF2LbvheXP0l6JmRIAwFh3
+         amfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797234565; x=1797839365;
+        d=1e100.net; s=20260707; t=1797236422; x=1797841222;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=l7dtPT2IkqVmP5iL2kaRb7se79e/CihseKajt8/oXSo=;
-        b=gzotA531UC2qOP8Lt9OXPmsjby9Hu6hgPKn0T5axlbfBnMbLHlvHSt3E8Q6mAFDY3U
-         l6E4G5FPJmsE+idjDCD7ZlmRx/JZHZRBCas7aI9n/0e2ZvMzSX+BIL1udBLONFs4mjxX
-         BxheSa7R60YwnLVwtCuMxFvhHiPKEg+Dz/3WZ6ICruqFcg2EqEAlCwBpQMFV6f/y6qc3
-         h0aRhVgAAPuEifUljR3oTO6OexcvWUO/vAoYHF2wvopDXrIOAiHJlQ5dtN72s9LTeJ9t
-         8BZwC7BwU8hQ90W3qwWLk3eCYNTPw1pAuEXMmuOB6JHcL+Sho8w09+wXO9ufnjLCxqiJ
-         awOQ==
-X-Forwarded-Encrypted: i=1; AL+hErED36XVNjSi2GcMUW8KS32yyk6Vg/WIsDCArjASuCT7FyIEg5O4C4P9IUf+sgWu78tAJFfglXaIkfW68A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHk/3dvw9n7oDD36cf8tUXLNsUpoesvDeaUtsfwgOwySHshvnkn
-	unStlBgI4qVmDKI3KiQwbZFJoEboGG4PzgHldx8MVlAf6xUY5TppD27nhkS360EsyHmLNIjndP4
-	xnzA+pkC864GD10CqPvlx1VSew5WBO1U=
-X-Gm-Gg: AZFdTZeoiobbIOVGx/2U+7NUvczI2BT9xCkQtbVPjrFMVHuDTspOSv7xfB/9GwuTcG1
-	3olzHrvGheT9SBzhW3OEFGi46b7fbBOW+acYIzOX2XSUt+hfRmfpQS3ClEw1yR6LXVC0QH2pXC8
-	PC4tYgX0kYOqCIKobmEBVzVYuEJxKNChc2mnN1bTTvQNmBCeUitbivv55vMFFeIQmiUYISHb0zS
-	VUbb+7izN+BrfW81iU+rsrKpjG5Opyhm0XmQa61gU25Hfg/bvlSGQ4lvD6ZDHJwfAN6/JW3EST7
-	/oooopyEy4Vr2v1QVTgayOWXnks9KvrazHbFwNB6zvGN3H9iocFdvEIMAtU176caioHLGRy4gBK
-	LWHVABWbb9prhAxD92oaVJu9HYJ5F7b3VhE24vEtRd8MSlagk0xKZ9q//2vzq6KHfI0RJCw==
-X-Received: by 2002:a17:907:c23:b0:c50:aa10:d898 with SMTP id
- a640c23a62f3a-c55edb27b94mr415367166b.26.1797234564677; Sun, 13 Dec 2026
- 23:49:24 -0800 (PST)
+        bh=uygSItDMfysgDjknkV2EoTsnfrpuc06gtWF7hiyd6Tg=;
+        b=Wj6DaQC8wQ8wyMI6j1ZxoD/sr7n9QXEEA7+xSpai4/jy9qlAjRLIqyIS6KH2MQQM1Q
+         S4Cj4G/YWrwBuPfL/Nbmhnrztz6/w4PTPQ0YZmGlQJFXrPV1fpPNQYIH61vbQfx9JP0G
+         uDTDbhZ+dXvgdRG9YYAj9hce2wccidkC9QQnOJ9FgHxITJdCaDKaMIyt2Z9wa6jraJm0
+         z815aFy2jQIPP897DyP9HaN5q0BJqvYAaOVXrtAC5skrEZJJ0hX3NSO47Oa6nGQ+ab2t
+         smsztNwrboXXfLIUTv6sQAIsigtB/dEfvpw1YiGemsftt2nMNk4OhE/epG970sBzUbUg
+         GeBQ==
+X-Forwarded-Encrypted: i=1; AL+hErF1apmwbh/vAdrC96qmEDA3r5+CJTdwtSH7ubjOJVOyvu0ZbKJMJeLRNWN1AUfzrsZUUe/a6bTYVKHC7Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8WYNtEPkShnTZsV4xtoIQIn4VN1Eu5hKZp5py6htRGBwi4AHgV
+	UjKFENtFPhwVPc3J/k3PZPxpNMcKFpHWI90XknSTXCecy5z5IfD0JIC3NfW/YpqBcuDTPofeZZv
+	+qmMQMiyMRkdXAkKeWJChlSOoUUlrXbI=
+X-Gm-Gg: AZFdTZcXbJA3zlhunTuAVc/o7mG2RqoL8HOKMjLJYZqx2/OGZ1FO1wpSKYZLNZPJyaH
+	uNKP9sWzdoEtM3/n67uTx27MUnni743EYpvZvJglFRmictSUtZLiI4uoFymqUwMe6cFSiTljDd6
+	yoMp3MQLDaJ7yeAezErbMiQgldo2a6l7jtG4KFWMyj9deLRgPwXk1ZT7MQehbP+C76XybfI2d4p
+	VEWgZm48bn8wpqCWomKkCV1PkK1Bxh37RfezP8H4kmsuMVx2kHaY91pLcg6qA0c9a3XP0BhEuEa
+	U9ammQQqwyC5LWwXOuS8fFbi8xy0peDzHGV33DX5wSaDgIt+t+Dd0GS2CjXxjzsrAHez01pdmhS
+	Vth6wQUSkSqQ7agx7Rn+YBaYtvKTbMPEwCx34PEeBxXu0ipP9kOEWGGF1PlHiVL/Xw3yw/A==
+X-Received: by 2002:a17:907:2d29:b0:c51:5f6:cf70 with SMTP id
+ a640c23a62f3a-c55ed8d892bmr406931966b.1.1797236421798; Mon, 14 Dec 2026
+ 00:20:21 -0800 (PST)
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -104,13 +104,13 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213-marvel-pal-rendezvous-fix-v2-0-3d848b6ea719@gmail.com> <20261213-marvel-pal-rendezvous-fix-v2-2-3d848b6ea719@gmail.com>
-In-Reply-To: <20261213-marvel-pal-rendezvous-fix-v2-2-3d848b6ea719@gmail.com>
+References: <20261213-marvel-pal-rendezvous-fix-v2-0-3d848b6ea719@gmail.com> <20261213-marvel-pal-rendezvous-fix-v2-1-3d848b6ea719@gmail.com>
+In-Reply-To: <20261213-marvel-pal-rendezvous-fix-v2-1-3d848b6ea719@gmail.com>
 From: Magnus Lindholm <linmag7@gmail.com>
-Date: Mon, 14 Dec 2026 08:49:14 +0100
-X-Gm-Features: Aa3M54oqTKsy1IrcC84rfSd_Jr93ISgfI6dwfqV_M0mFI6EiYKGbEigcSDGOvEw
-Message-ID: <CA+=Fv5SvFURYNbnKD_F-0X23ofRgS=nTEp511sMhU-bfAiTX+Q@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] alpha: marvel: keep the console's periodic IO7 reads
+Date: Mon, 14 Dec 2026 09:20:10 +0100
+X-Gm-Features: Aa3M54pmFdceLBPclCUg_6wMn_uOg4DxcKz9xzfx2rXMYEhmTYLhI25bBt1F_sM
+Message-ID: <CA+=Fv5SUVjsUo2BSbJOGzW05kwgzwT__wEgSCE9xzF=H1GFtsA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] alpha: marvel: clear the console CPU rendezvous flag
 To: Matt Turner <mattst88@gmail.com>
 Cc: Richard Henderson <richard.henderson@linaro.org>, linux-alpha@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
@@ -119,174 +119,124 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi Matt,
 
+
 On Mon, Dec 14, 2026 at 2:28=E2=80=AFAM Matt Turner <mattst88@gmail.com> wr=
 ote:
 >
-> With the console rendezvous flag at physical 0x140 set, the primary CPU's
-> UNIX PALcode does more on each 128th interval-timer tick than release the
-> parked CPUs. Before sending RBOX_IREQ<23>, it walks the console's
-> galaxy_iop_mask (the EV7s with an IO7 attached), and for each one it
-> executes mb and reads POx_SCRATCH on ports 0-3, discarding the values. A
-> final mb follows. Clearing the flag to avoid the rendezvous deadlock stop=
-s
-> these reads as well.
+> The SRM console leaves a CPU rendezvous flag set in its shared area at
+> physical 0x140 when it boots the OS. While it is set, the UNIX PALcode's
+> interval timer handler checks it every 128 ticks: the primary CPU (the
+> one named at physical 0x100) sends RBOX_INT<23> to the other CPUs in the
+> console's bitmap, and every other CPU acknowledges RBOX_INT<23> and then
+> spins in PALcode until RBOX_INT<22> (HALT) or <23> is set again.
 >
-> Nothing in the console, the PALcode or Tru64 says why it does them, and
-> they change no IO7 state. Do the same reads from a timer pinned to the
-> console's primary CPU (physical 0x100) every HZ / 8 jiffies, which is 128
-> ticks at HZ=3D1024.
+> So a secondary CPU stops at an arbitrary instruction on its own 128th
+> tick, until the primary's 128th tick releases it. On an ES47 the two
+> ticks are about 1 ms apart, once every 129 ms. If the primary is
+> meanwhile spinning with interrupts disabled on something the parked CPU
+> holds, it never takes that tick and both CPUs hang for good. The parked
+> CPU ignores the CMM's HALT, no machine check is logged, and the CMM
+> eventually reports "EV7 n ... needs to be reset". A parent reaping
+> CLONE_VM children with wait4() on both CPUs of an ES47 reliably gets
+> there: one CPU parks inside wait4's tasklist_lock read section while the
+> other spins in write_lock_irq(&tasklist_lock) from release_task(),
+> exit_notify() or copy_process().
 >
-> Start the timer on every SMP Marvel boot, not only when Linux found the
-> flag set and cleared it. The console does not set the flag again on a
-> warm boot, so after shutdown -h and a boot from the SRM prompt the flag
-> is already clear and the PALcode does no reads either. Linux cannot tell
-> that case from a console that never set the flag, and the reads are
-> harmless, so it does them in both.
+> The console's show_version() sets the flag during power-on
+> initialization to
 >
-> marvel_io7_poke=3D0 on the command line leaves the reads off. Writing 0 t=
-o
-> /sys/module/kernel/parameters/marvel_io7_poke at run time stops them
-> without removing the timer.
+>         !!(vg_controllers || mc_controllers || datafire_found)
+>
+> that is, when it found a graphics controller, a Memory Channel adapter
+> or a Digi DataFire SYNC 2000 card (PCI IDs 114f:0021 and 114f:0022).
+> There is no test of the OS type, and machines without one of those
+> devices never have the flag set. The ES47 used here has a Radeon 7500 on
+> AGP (1002:5157, subsystem 1002:013a), which the console's probe table
+> counts in vg_controllers.
+>
+> Clear the flag from marvel_init_arch(), before the interval timer
+> starts. No CPU can be parked yet, so there is nothing to release. Only
+> SMP kernels need it.
+>
+> The console computes the flag only during power-on initialization, so
+> once it has been cleared, halting to SRM and booting again starts both
+> CPUs with it still clear.
+>
+> With the flag cleared this way, an ES47 ran the workload above for 30
+> minutes on both CPUs. Without it, the same machine hangs within about
+> 30 seconds, and writing 1 back to 0x140 on a running machine wedges it
+> again.
 >
 > Signed-off-by: Matt Turner <mattst88@gmail.com>
 > ---
->  Documentation/admin-guide/kernel-parameters.txt | 10 ++++
->  arch/alpha/kernel/core_marvel.c                 | 69 +++++++++++++++++++=
-++++++
->  2 files changed, 79 insertions(+)
+>  arch/alpha/kernel/core_marvel.c | 35 +++++++++++++++++++++++++++++++++++
+>  1 file changed, 35 insertions(+)
 >
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentat=
-ion/admin-guide/kernel-parameters.txt
-> index 0b3c140babd9..aab913e0e9dd 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -3773,6 +3773,16 @@ Kernel parameters
->                         different yeeloong laptops.
->                         Example: machtype=3Dlemote-yeeloong-2f-7inch
->
-> +       marvel_io7_poke=3D
-> +                       [ALPHA,SMP] On Marvel, do the console's periodic
-> +                       POx_SCRATCH reads of each IO7 from a timer on the
-> +                       console's primary CPU. The PALcode does these rea=
-ds
-> +                       only while the console's CPU rendezvous flag is s=
-et,
-> +                       and Linux clears the flag at boot. Default is 1; =
-0
-> +                       disables the timer.
-> +                       The parameter can also be changed at run time, bu=
-t
-> +                       setting it to 1 has no effect if it was 0 at boot=
-.
-> +
->         maxcpus=3D        [SMP,EARLY] Maximum number of processors that a=
-n SMP kernel
->                         will bring up during bootup.  maxcpus=3Dn : n >=
-=3D 0 limits
->                         the kernel to bring up 'n' processors. Surely aft=
-er
 > diff --git a/arch/alpha/kernel/core_marvel.c b/arch/alpha/kernel/core_mar=
 vel.c
-> index f534de843bb6..33157324125a 100644
+> index d2e1e45cdf1e..f534de843bb6 100644
 > --- a/arch/alpha/kernel/core_marvel.c
 > +++ b/arch/alpha/kernel/core_marvel.c
-> @@ -1188,3 +1188,72 @@ static int __init marvel_env_init(void)
->                                                                -1, NULL, =
-0));
+> @@ -444,11 +444,46 @@ marvel_specify_io7(char *str)
 >  }
->  device_initcall(marvel_env_init);
-> +
-> +#ifdef CONFIG_SMP
+>  __setup("io7=3D", marvel_specify_io7);
+>
 > +/*
-> + * With the flag set, the primary's PALcode also reads POx_SCRATCH on ev=
-ery
-> + * IO7 port on each 128th tick. The reason is unknown. Clearing the flag
-> + * stops the reads, so do them from a timer on the same CPU at the same
-> + * rate, unless marvel_io7_poke=3D0.
+> + * The console leaves a CPU rendezvous flag at offset 0x140 in its share=
+d
+> + * area. While it is set, the PALcode parks every secondary CPU at an
+> + * arbitrary instruction on its 128th interval-timer tick, until the pri=
+mary's
+> + * own 128th tick. Clear it before the timer starts, when no CPU can be =
+parked
+> + * yet.
 > + *
-> + * Start the timer whether or not this boot found the flag set. A warm b=
-oot
-> + * after Linux cleared it finds it clear, and the PALcode does no reads =
-then
-> + * either. Reading POx_SCRATCH changes no IO7 state, so doing the reads =
-on a
-> + * machine whose console never set the flag costs only the timer.
+> + * The PALcode finds the area through a base address at offset 0x1a8 of =
+its
+> + * per-CPU scratch area, which Linux cannot read. The UNIX PALcode never
+> + * writes that slot, so the console sets it. Console V7.3 on an ES47 set=
+s it
+> + * to 0, so the area starts at physical 0, and the other fields read the=
+re
+> + * (the primary CPU ID at 0x100, the CPU bitmap offset at 0x130) agree.
 > + */
-> +static bool marvel_io7_poke =3D true;
-> +core_param(marvel_io7_poke, marvel_io7_poke, bool, 0644);
+> +#define MARVEL_CONSOLE_RENDEZVOUS      0x140UL
 > +
-> +#define MARVEL_CONSOLE_PRIMARY         0x100UL
-> +#define MARVEL_IO7_POKE_INTERVAL       (HZ / 8)        /* 128 ticks at H=
-Z=3D1024 */
-> +
-> +static struct timer_list marvel_io7_poke_timer;
-> +
-> +static void marvel_io7_poke_fn(struct timer_list *t)
+> +static void __init
+> +marvel_clear_console_rendezvous(void)
 > +{
-> +       struct io7 *io7;
-> +       int port;
+> +       unsigned long *flag =3D phys_to_virt(MARVEL_CONSOLE_RENDEZVOUS);
+> +       unsigned long old;
 > +
-> +       if (READ_ONCE(marvel_io7_poke)) {
-> +               /* Same sequence as the PALcode: mb, the port reads, mb. =
-*/
-> +               for (io7 =3D NULL; (io7 =3D marvel_next_io7(io7)) !=3D NU=
-LL; ) {
-> +                       mb();   /* order earlier stores before the reads =
-*/
-> +                       for (port =3D 0; port < IO7_NUM_PORTS; port++) {
-> +                               io7_ioport_csrs *csrs =3D IO7_CSRS_KERN(i=
-o7->pe, port);
-> +
-> +                               (void)csrs->POx_SCRATCH.csr;
-> +                       }
-> +               }
-> +               mb();   /* complete the reads */
-> +       }
-> +       mod_timer(t, jiffies + MARVEL_IO7_POKE_INTERVAL);
-> +}
-> +
-> +static void __init marvel_start_io7_poke(void)
-> +{
-> +       unsigned long primary;
-> +
-> +       if (!marvel_io7_poke) {
-> +               pr_info("marvel: not doing the console's periodic IO7 rea=
-ds\n");
+> +       if (!IS_ENABLED(CONFIG_SMP))
 > +               return;
-> +       }
 > +
-> +       primary =3D READ_ONCE(*(unsigned long *)phys_to_virt(MARVEL_CONSO=
-LE_PRIMARY));
-> +       if (primary >=3D nr_cpu_ids || !cpu_online(primary))
-> +               primary =3D smp_processor_id();
+> +       old =3D READ_ONCE(*flag);
+> +       if (!old)
+> +               return;
 > +
-> +       pr_info("marvel: doing the console's periodic IO7 reads on CPU %l=
-u\n",
-> +               primary);
-> +       timer_setup(&marvel_io7_poke_timer, marvel_io7_poke_fn, TIMER_PIN=
-NED);
-> +       marvel_io7_poke_timer.expires =3D jiffies + MARVEL_IO7_POKE_INTER=
-VAL;
-> +       add_timer_on(&marvel_io7_poke_timer, primary);
+> +       pr_info("marvel: clearing console CPU rendezvous flag (%lx)\n", o=
+ld);
+> +       WRITE_ONCE(*flag, 0);
+> +       mb();   /* the store reaches memory before the timer starts */
 > +}
 > +
-> +static int __init marvel_io7_poke_init(void)
-> +{
-> +       if (alpha_mv.init_arch =3D=3D marvel_init_arch)
-> +               marvel_start_io7_poke();
-> +       return 0;
-> +}
-> +late_initcall(marvel_io7_poke_init);
-> +#endif
+>  void __init
+>  marvel_init_arch(void)
+>  {
+>         struct io7 *io7;
+>
+> +       marvel_clear_console_rendezvous();
+> +
+>         /* With multiple PCI busses, we play with I/O as physical addrs. =
+ */
+>         ioport_resource.end =3D ~0UL;
+>
 >
 > --
 > 2.56.1
 >
 
-The additional explanation of the console base addresses my concerns
-from v1. The early initialization also avoids the race associated
-with clearing the flag after the secondary CPUs have started.
-
-Looks good to me.
+Thanks for the update, for this patch:
 
 Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
