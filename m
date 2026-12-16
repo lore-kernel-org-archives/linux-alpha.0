@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321202;
-	b=WWmtItrs0R6tKrMKdtv60mFK+mckt4WB96HjcB58n5H8AnSWRQ76lwR9NJSv+i5MqJbu
-	 9B7unma8YxK3WhV5XR7R4EO9EJ1Tzh/HRZd6NqbcP9aSW/PJ9dI40zMaYrdVW9dY83Dw8
-	 Oe3aetR7Ov4QT+FM/W4OXPhk68GUpDGxSoM13lVrUe1RNyrfupa3F2p1jvLTnPueTDjIJ
-	 a/vvDzgDYBTjZRe+2zq1+jJmNi/m3hyoVztML9HUxXM3wHf1CD9Etj2y456d+sW7ec8P8
-	 zJemMbB6AOqZ/UgUOgXg57vkmvJJ7s4QpdKB1/5OSVemBj31TbRU4V6Pqhw8CbzjpGw==
+	t=1797442732;
+	b=not5MhLyb5E/X12Ucqio4XHRGTIDSIazOpJAeyaEZVSlo+Fc3ymWwUEyR4AjaRO3TMdI
+	 TtGYOKqxqcGbs2Qn0HSQi7fLV5ahfMZJXFsCmpvloxWvU8cuUPCUrTRBbVFPThS2PpzEz
+	 NNqUFpCBzzwjAhyxTJ72AehJBAhJ4HOqZ9qA9xq9rlWNky5622Wo1vlZk9KM5UH3qo8u/
+	 A88pbSZKdCffgjSpWGHvqWODtPNMcQFej7Gq3NJZFGzMsVqdmTr7GTpfs4IEEhmovnTCF
+	 mWC4Zxg/uVvq+tBTZOP+Ua7iEddXtK5ri3e8jEScMAUn3a7zt880DJx8BNuL0j0pawg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321202;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=z21IAGP80t/JbuqA1axYbSGSWIsqXMdPek567TyLfpE=;
-	b=4hK2Cs57Bl/tCJ3v22zcHXdTDJDhs710py2sGkpTTshVzcEC40HdwAMy9TR4c30vBS21
-	 L/bBHTQHjOx6iy17cJ6ZOkTqnTVigSlVfY4aBE3JKuGxc95AVEVMTHl2GyBIMiTbyOswE
-	 bLjXw1U3gfgtLs3lvVsYWtCY1hUBmoRT0MtpLWxtgvSv/cFzyzASQaw0tOgkF1Qt+kbcz
-	 ReIuI4UuxLfkExYw6RyafP2WLx3ss48qaV6h7QjxdKPQGtMOOEDVgjB8IkBGNwCbrYpvX
-	 oeNx5Cq6kY37pzXinrpOFrLzssr/5ysELCuENUwFSrbHbew18nBKGY2AHNeqAfeztDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442732;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=1LvHMawEpDw7KFk8EYHJl3qUyaCFSluITeFW0a6pZIs=;
+	b=qACZND/H142jOELtYH6K1hDSrI6DATarOQGTfDSMSmxr4TZteeDUgvy/l1Wy6Xk9eQ6X
+	 E+4pwTjWL5/c5TH0XSJwhFmAuQ+AiT6lEfcj4Ldkc7esoaUwsdiS4yglYwI49k2VSNbXJ
+	 ++57eNpE3dk+m5Fsqdid6zudaPmtUXV3nFY6EDC51K7tQkpWengSUsIWPbVq9tsrO5Wti
+	 NtCGroMaclQ02oX5AbiX6Oi3z18Xd8M0/bUli/hfyYKMZR/10G0lUZf61uxA7XHEXcSpL
+	 YKhWMpDRhhWpw+H+PTTH0rTQXf4RQaqwSb7JbUNzpv4Frj91tv1wZwdO3cOPUk3ipbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J8wKv0ot;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHLDcneG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C952606A31D
-	for <linux-alpha@vger.kernel.org>; Tue, 15 Dec 2026 07:53:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C952606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0837606A32C;
+	Wed, 16 Dec 2026 17:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J8wKv0ot
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797321200;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=z21IAGP80t/JbuqA1axYbSGSWIsqXMdPek567TyLfpE=;
-	b=J8wKv0otWIwtNrx/uFrEPx6Ge4lW+XvUTkghQuNhVkZARzeKJRr2E+di/GO+TsYLZT316K
-	T/s9EJiAWxudc5Teiigg2hp9WFskt1RzFTpr9LMo59UQkM7TMbiNuTwL8MNW1Lktg+3VtC
-	zX5wB8GAiFIExxty3UGpq3dSTQUJGxI=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-621-VweYzMRVOPiJR2x304vYfQ-1; Tue,
- 15 Dec 2026 07:53:16 +0000
-X-MC-Unique: VweYzMRVOPiJR2x304vYfQ-1
-X-Mimecast-MFC-AGG-ID: VweYzMRVOPiJR2x304vYfQ_1797321195
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DD01A1800354;
-	Tue, 15 Dec 2026 07:53:14 +0000 (UTC)
-Received: from thuth-p1g4.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EC4141800286;
-	Tue, 15 Dec 2026 07:53:12 +0000 (UTC)
-From: Thomas Huth <thuth@redhat.com>
-To: Magnus Lindholm <linmag7@gmail.com>
-Cc: Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>,
-	linux-alpha@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Arnd Bergmann <arnd@arndb.de>
-Subject: [PATCH] alpha: Replace __ASSEMBLY__ with __ASSEMBLER__ in the linkage.h header file
-Date: Tue, 15 Dec 2026 08:53:11 +0100
-Message-ID: <20261215075311.69404-1-thuth@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHLDcneG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37371F01565;
+	Wed, 16 Dec 2026 17:38:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797442732;
+	bh=1LvHMawEpDw7KFk8EYHJl3qUyaCFSluITeFW0a6pZIs=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=CHLDcneGZrq9aSf2uhloDjLkgZfde/tOkfoOhTaIlfS7f31dvIKt9Ng0PI1jYzNd8
+	 kP+H8VwLnnV65DMwucZ/hPki+wO3lhXJOU01e31m26Vuka/gMlWD0g3irXj2ByAjgE
+	 4U4EfOG2rdYFr8G8wN87NuqOksKHhs1kbGxweyfXtOGVBQa5i7dFZHE2OcKg1+2tSS
+	 7ewXgxWiXTGtvAbgIpnosrc56pgj8otlrT0I55o2JNWtxt/hlqmu4q9yop9sCv6AHO
+	 UlFIQ2ldYa4E3xpOO73yGj/CtVKKHCZCzWprCteYT8AHk/fjw0BVZinHHT1hN7VdmQ
+	 rZNTkqWAD8cyQ==
+From: Namhyung Kim <namhyung@kernel.org>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, Matt Turner <mattst88@gmail.com>
+Cc: linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+ Magnus Lindholm <linmag7@gmail.com>, 
+ Richard Henderson <richard.henderson@linaro.org>, 
+ linux-alpha@vger.kernel.org
+In-Reply-To: <20261016-alpha-perf-tools-regs-v2-1-406c9628320a@gmail.com>
+References: <20261016-alpha-perf-tools-regs-v2-1-406c9628320a@gmail.com>
+Subject: Re: [PATCH v2] perf regs: Add alpha support
+Message-Id: <179744273194.1161411.14588154128910314421.b4-ty@b4>
+Date: Wed, 16 Dec 2026 09:38:51 -0800
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -77,41 +66,24 @@ List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-While the GCC and Clang compilers already define __ASSEMBLER__
-automatically when compiling assembly code, __ASSEMBLY__ is a
-macro that only gets defined by the Makefiles in the kernel.
-This can be very confusing when switching between userspace
-and kernelspace coding, or when dealing with uapi headers that
-rather should use __ASSEMBLER__ instead. There are currently
-some efforts going on to standardize on the __ASSEMBLER__ macro
-that is provided by the compilers, thus let's use this macro
-in the linkage.h header, too.
+On Fri, 16 Oct 2026 22:02:54 -0400, Matt Turner wrote:
+> Add the alpha perf register tables so that -I/--user-regs and
+> --call-graph dwarf work.
+> 
+> r9-r15 cannot be sampled and are left out of the mask. Perf register
+> numbers 0-30 are the DWARF numbers. The pc is DWARF 64, the column GCC
+> uses as the alternate return address column on alpha, so libdw's
+> frame_nregs is 65.
+> 
+> [...]
 
-Signed-off-by: Thomas Huth <thuth@redhat.com>
----
- This is a fix for the patch "alpha: Use symbol assignment in SYM_END"
- that can currently be found in linux-next. Feel free to squash it into
- that patch if that's more convenient.
+Applied to perf-tools-next, thanks!
 
- arch/alpha/include/asm/linkage.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Best regards
+Namhyung
 
-diff --git a/arch/alpha/include/asm/linkage.h b/arch/alpha/include/asm/linkage.h
-index a3f0302c92d00..275de8ac693bb 100644
---- a/arch/alpha/include/asm/linkage.h
-+++ b/arch/alpha/include/asm/linkage.h
-@@ -6,7 +6,7 @@
- #define SYSCALL_ALIAS(alias, name)					\
- 	asm ( #alias " = " #name "\n\t.globl " #alias)
- 
--#ifdef __ASSEMBLY__
-+#ifdef __ASSEMBLER__
- /* Alpha uses .set for assembler options, not symbol assignments. */
- #define SYM_END(name, sym_type)				\
- 	.type name sym_type ASM_NL			\
--- 
-2.56.1
 
