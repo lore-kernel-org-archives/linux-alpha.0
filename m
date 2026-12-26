@@ -1,64 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897079;
-	b=u5dbymxHUrOeNJqdBevXJhPYPgfbMKCj7aKfPUVqsJluO2Xaq0+serzeG712z7Id3E3Y
-	 tQW+r3H//tepP4foSCZewilHK1ABDx1ul26uL3uHudBkrE6db+Fb2nRNXETX/gjhaapuu
-	 6MIzxTWXC/AY+NAWQ2K229vw4Oj11Dx8X5iukIZwcoMHZB6MQ1H9VteA8mVXChxzS+vbn
-	 uNK8QmvwHFN9DaYXFrI/mduL/hBaWoYPG/vHHY7mBVl+0Q8nLcaK2XAGUXQ63F4VAX1jz
-	 JG0KhEnQ+OA5HgG7RDD5dFdNOETMSBSCbbKFWwkOCfGF7LZRFoYket9IECOeFxIdkIQ==
+	t=1798305861;
+	b=RhyAsD4WhpPDuEz71266ZKGE1J2FsJiW6P5/Ac2KmzJlagEcPqi3zq9JK7YIrplip6Ux
+	 Krsm+YTLyvBeKGmn7rje8Oyi6/Rdv5iYoqWNTkXIQwzgK9/dNU8KMiDraMjkgXdRE6pdr
+	 +NDDgh0yX6rhVChpQ+c+heOZTqdTbc1QKSLdZsfTHpw2zcAFkXUss1+xz7di09rcIGBpI
+	 p5UVeF4MxXMlT5IBrn36V9f8TmxPZ0tPGa+OhiooMj7Sg872pKFhtlWoZqVbUJVUkJ1P6
+	 ykAFs6mnodXw7s+oW2c1utne1BFBRtkwC63IAnMZ/2nOchs/4mGCrjGVPJaLAlQ+hXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897079;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=YGQAVPPCIJGoKBXne07l0mMHX5GQYcfYoi5qYQYpaHI=;
-	b=1rf/2sjqIV1PJyXXkuy1Jf2noOYSTABRjRfQhCAz5F7Y6JUXc6D0FSYuS1m8ylW9oPM5
-	 VaDZ6nrm88YGYNCEZlcoVhY2lTwRn3ONt0fE9qKRgXxNUmoIX6+ecbn1AC5xxb1bzGjYZ
-	 aDFRuRN8gGw+GMX5U5Wl4BkNZrdN7s/6p27hdEEWPpuSdMF+UnljpAYp5Y36fznfydImm
-	 jl1d7gO2tIVt9TD6/yr4xlroynvnpuKbMiYE4MWeFI+VdSD1sQ98b8cL8aFWVPglsf0+N
-	 21I3pQIzXZ8MJmN4/hfdlWztPNOZDJx6ZJ720JMVmTFfGVil4jDlEAdAb4xZU3MjMTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798305861;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tfLWhneuLL0AlimVk/3WnQ/F0cXZosLjpOSd1c392Tk=;
+	b=IorlI9F0bCbVCxF0kLHkRDCi5K3qnfPccACHyFiLtIyYf3jt5WVE1kqcJAnnevkTfga9
+	 OLEvZpkVuwh1Z/738SwK0r4jxW42HnLrbs+ZrdcbyK/S0vk864ukx37Quydl/eXZ6J53P
+	 rTElLjWMUpsoynt6sJr03kAmEANch/ER+eARGra7neQ8ImKEyScKMhmZPOyxpGuUbNz9l
+	 HjAYcEA1ftTjEjG4f9zSq6OnN/GPgkuD2HzOF5D+TYxFKJhugsTiYE9c/TWIy+6g5bECR
+	 i1e1LB+VohXgYNbpl++4/FLehxfcpZ4JzSb9kfK4jl7eWhNElrExg9uY8JTxi1HkNHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aejo1tHq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0tFSK+e6;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60130606A333;
-	Mon, 21 Dec 2026 23:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F3C606A31A
+	for <linux-alpha@vger.kernel.org>; Sat, 26 Dec 2026 17:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F3C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aejo1tHq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AA7D1F000DA;
-	Mon, 21 Dec 2026 23:51:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897079;
-	bh=YGQAVPPCIJGoKBXne07l0mMHX5GQYcfYoi5qYQYpaHI=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=aejo1tHqogZRrdAjFA/9gzDRfbj51PdlePsaGG3Om8obx3tDuWAFVg1i7Y7YXbW2N
-	 VzrVTAAQc/v+y6t/lyHeMotU0FVfBKYNDUqTpL0gjpDCfluQK8ugMW2qG80CVHUjYG
-	 akWR6LiClqm3WYVWhCZxXHfUbJpIE6sHmRmipl+Tj39rhc5tiaKcfDRSzqaEvZQgQ4
-	 jyUT01VApe+f29Z5bVaXz7JDPkbrgkK3no/0j7pRMZ//Hsc1DhCJuQ4ru93WnzLXf6
-	 Ka8CLY8Uw+v226r0Wi+RzYK4/J82pK14iU43jILWgdKmEIajsnNe75r4YheDEViyXD
-	 5kUH/VJYSl7zg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 2D95B3809A0D;
-	Mon, 21 Dec 2026 23:51:19 +0000 (UTC)
-Subject: Re: [GIT PULL] alpha updates for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <ayZNJRQEnIL-0G4O@z440.darklands.se>
-References: <ayZNJRQEnIL-0G4O@z440.darklands.se>
-X-PR-Tracked-List-Id: <linux-alpha.vger.kernel.org>
-X-PR-Tracked-Message-Id: <ayZNJRQEnIL-0G4O@z440.darklands.se>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/lindholm/alpha.git tags/alpha-for-v7.5-tag
-X-PR-Tracked-Commit-Id: cd78cfa52d91ff74db1799c26933796de0689747
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 7b67bac3c60e3ff3e7292cd7b2b39bb22f347fec
-Message-Id: <179789707798.470419.3339823737720978823.pr-tracker-bot@kernel.org>
-Date: Mon, 21 Dec 2026 23:51:17 +0000
-To: Magnus Lindholm <linmag7@gmail.com>
-Cc: torvalds@linux-foundation.org, linmag7@gmail.com, richard.henderson@linaro.org, mattst88@gmail.com, namhyung@kernel.org, m.szyprowski@samsung.com, kuba@kernel.org, linux-alpha@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0tFSK+e6
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38af265f23cso8906962eec.1
+        for <linux-alpha@vger.kernel.org>; Sat, 26 Dec 2026 09:24:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798305860; x=1798910660; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tfLWhneuLL0AlimVk/3WnQ/F0cXZosLjpOSd1c392Tk=;
+        b=0tFSK+e6sadR1HZijEOeI2k4eRHbFBoTL20QubDG391QV2ZLOwBexzFPWUvaGZvrWW
+         yOp+5ae5IshUQ+l8bhAiWQUKrzitHPlM2kl4ZlDGKyBvdKgKJBxR9XCKrflVuHqv3C3k
+         0zkhYD5KcILAp+ojwPr1WdYsYK2lR2NbvLq5KN++A+1+2DHSky9mybbIIe05U0iCOrJ0
+         ltI3T5cDYMpbS2MhmtMGvOpbaYuNN24qDpYwnGE01awZ7PNyY29EuwdVZBOis8pEsPG3
+         oZOCsBkAxOHVtB7h/AQWxLjRph8MbKpfevLUxMqOWWqVE5rO1WuCDaCJcye17DxtvRWd
+         Tlog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798305860; x=1798910660;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tfLWhneuLL0AlimVk/3WnQ/F0cXZosLjpOSd1c392Tk=;
+        b=jDmiqcohWTIc04ZxwWY+UMMjE8FON7+uYGzIwzxV1HiqRwZ544wj4Xh2Lt5Wd07pm3
+         p0YZ7ouR+eRUTLtsvgko75V9UcutLFfSn/RZEnSJrHzd6YZVNfTbnjiGIiqfs9rIkSKm
+         gnabGCCI2l1N+qCG2WvO/a0scyfRRgPIY4HDEp9WgmTg9PEPcxouWCPTnNi3+1JJCrsa
+         Z1m1qj9J6zVe9WFBBasxdbMtWuIwAuNq+fKQ3UpOObBIlX5c+hJOZ65RDJytgsQyCXD1
+         AK6dRKq4Wo6987mYCR1uFmkryBIavAjwjr0pj4EYj0gxybzP5UC2pMYQXjZqsFIsligS
+         vIig==
+X-Gm-Message-State: AB4q+uGLLn9XSO3RLLIC53wap6yXfEGUE2Hv9HBxv+PHHg8gj3PJwet6
+	jJxGMQU2t1T8JRZgHL/2E/UxVRwIeWdNoONGuilzSUTu7W9jzWpYrIIt
+X-Gm-Gg: AZFdTZfzXk33I75QDnYcUN+MheL9bIkT7HdYSSaKDhonlUhAcNRHWY5IVIw4GJJxhSw
+	knNcubvj2i5K5DEXCoQbLH9hn3HuPZvMdZo79XTgyRNPL5s60baQ3OAvrkrvujCUhncyxQFNvVq
+	3WB+bWnbfJnGN42jF4WwwaU+NlqTB5ULDWv6OOPPRa7IMFvINNTMvzndCvWRa4DMCiQQj+LRMsu
+	SbC4KxCLmNwwv9ZNUoqh5T3AyP4zPcvpQ3SpzpMhF27vXJrfDyBcEYZh5f3Xf7iqfhAlJvJ4IS5
+	bZo8/QDz5rQrQFRAIUXs2vzgPtfLv2UPEjIWYvk9l0js18vFuLMA1DBN5GdAE2pEOJvR6CwHbQ8
+	OQeCHH/QQ0lBVlKoCombveRYzyUJVT0Wo0qmnDMEAb46l5nh4EIZqvHyjmH7CSyuPsh1kry6QP4
+	LH8WpYwxkDNyuoeOMDjL0UCZ208RT1MTim5JhJCVZvXBGYuQk2RgUvXgoTek7ZW/Y4jz+W5bCxQ
+	NcSnigCmBKCGwbKDGwixJc4qiM/XiXsW8WwiU6Cl1ahcBQeF96kyid2S3qKifp0prmgzpTTqV7/
+	ziuHMDSVPdOBwdz6U0HAC4TNe3QM/3GcNuR6QqhwncEcrx99IHsKU7HoPEM/A+RASCTZGRyFbmK
+	1cGiwGPk9YtpINXFa/Dr1qVhEojFwvP17OCKnGMUR8jlW406Q0Q==
+X-Received: by 2002:a05:701a:699f:10b0:1b5:f642:c9ac with SMTP id a92af1059eb24-1c9b8b31eb3mr13957852c88.19.1798305860115;
+        Sat, 26 Dec 2026 09:24:20 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm71412900c88.0.2026.12.26.09.24.17
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 26 Dec 2026 09:24:19 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: mattst88@gmail.com,
+	linmag7@gmail.com
+Cc: linux-alpha@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] alpha: use min() in tsunami_console_data_log()
+Date: Sat, 26 Dec 2026 22:53:58 +0530
+Message-ID: <20261226172413.4783-1-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
+In-Reply-To: <20261104150328.33387-1-sinha.aryan03@gmail.com>
+References: <20261104150328.33387-1-sinha.aryan03@gmail.com>
 X-Mailing-List: linux-alpha@vger.kernel.org
 List-Id: <linux-alpha.vger.kernel.org>
 List-Post: <mailto:linux-alpha@vger.kernel.org>
@@ -67,16 +97,17 @@ List-Subscribe: <mailto:linux-alpha+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-alpha+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-alpha+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The pull request you sent on Sat, 19 Dec 2026 10:23:49 +0100:
+Hi Matt, Magnus,
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/lindholm/alpha.git tags/alpha-for-v7.5-tag
+Gentle ping on this one, it is there on the list from 4th November and I did
+not get any reply on it. It fixes a warning which was reported by the kernel
+test robot.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/7b67bac3c60e3ff3e7292cd7b2b39bb22f347fec
+It is still applying fine on next-20261221. Can you please have a look when
+you are free? Thanks & enjoy the weekend.
 
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Thanks,
+Aryan
