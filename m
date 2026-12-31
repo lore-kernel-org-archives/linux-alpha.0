@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721188;
-	b=jEwPgdsopo8A5xghnrfS6jlQoMSPP1rUTRj6i0l5EjGn4fTvejb6opPweJdcqeQaPozj
-	 iqe938VZdV+hMWo0aMPQEMcXWNxn9VWOZ+fWxktop2xzeUJZXPSZwqC6ZARBj7l3YSJ+7
-	 4/s3FCtzaoHYAtbTXgnKXmhD6j2+lJk6TdrSenrnMvP6/Jv0zg/3XxUVKTaFgBiQgO2P4
-	 O/DtEaII70DjAN4zqX8+Bj5tLZOxcwDdfAywibFj9Mfs9J3xKHVEWfPITgQK5fJH/FgB9
-	 Sba1Ih9/GUQWyp8HgwkL5ekrTMEqZ4/sGeUXShag058/vLFCKsZkZLNw6UZBUHe5v2w==
+	t=1798721189;
+	b=Pl5D5KyFGkSIdTKH1TH8V+zEFomZJxu5z1Bfh4udkuLPdmVh2zlWOTwEmxhPzgAQhm8W
+	 g5Li1Pb+BeGpRZE+YNPBgg7O7z6iJypRnpZn7ICHsoMTsXUlcSRMSGytwO/WVKqISISqU
+	 17PYL34GbItkhr5yhtXj8XtXzjaidT9KySyIuu2qldOuE+ath1bATCcIqlZ7Agj6ivq94
+	 DBZEzBDHlH1EAplDJ29DqB2OfuOt59Pb0sNvkCl4FRZ5AMtnLKkpFhra1JvKIISLYFFKi
+	 RBdFkoxAZe+vOvxMEWmaCDKYLRhrl9RvJdUXf/tTZb4DPiFU1rhoDs0M5SKo4E6lGzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721189;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kzIJc9iLx3gCtsR7JbyjQlw2kfRgHNA2raQBUSB+EPQ=;
-	b=yjnpkEilIvuqiDIksg7s55J+j/yZk5iFN7a+y+6yARn0VSR5HsUSQ68q80udexFgp9N0
-	 GUU/FkkSXXknH9mCm91x6gHFHgGz36N3GY2DJTKvt6f/DRzZhGj3MfsYgRuzPZfSXI7IM
-	 NjJy4pn+MoFLCgTgmLmDUv60oXdW1gLWEHQ6v+7V4uDmCcudMP75fG1aQ3tu/YPyFq+cB
-	 3b6CDa8KahVmfpQi6ltW8jg/KO2bmk24Gh2q+0xFOKTEudGBZ+FFp+A0CIRiD9WuzMdpN
-	 ZpDbZy9O817VUEN//d9yZUoQYu7n/q2q0vF32FJqkQTpuHMGoElsDM/b6S3HwIhY2nw==
+	bh=31PLra2GzzsAvb8Z6YukJWKKI42J4gFOsNCL4v1z7Dg=;
+	b=UV+6wju2bWgLJeZSChjtPjcvgKH2he0nATYZ0G6w7F61GK07M58BXCJi7QX93+2czmx2
+	 oEBiFZgJQ4I8C5rMyj/AG7Lls1RhVLt/pAL1J5+ucazMlX40itFfRT6281WlpA0jKw82A
+	 zMA/gsODzMp9arTJkoeXqSKdbW7p1A4LRWyB9UTi4PI849wkPYi3lQgCtj4A7BniK4Xjx
+	 WjGIm6eN9K5Cf9glSBUq7DT6WdUBjSI/9fcmdXGB65ssRkjycQdnYle9bvcoqxLHpfvf3
+	 krTV3ggn7fkNJn4YHxSD78KZn6URHJx6L3BiplYICs/ubZDxSUoRqh3GZ5ACzjqvyUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qPXme9+d;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMhT9FGA;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2979E606A6A1
-	for <linux-alpha@vger.kernel.org>; Thu, 31 Dec 2026 12:46:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2979E606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5111D606A686
+	for <linux-alpha@vger.kernel.org>; Thu, 31 Dec 2026 12:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5111D606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qPXme9+d
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5552e47aa3so1065003066b.3
-        for <linux-alpha@vger.kernel.org>; Thu, 31 Dec 2026 04:46:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMhT9FGA
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c56ac34384bso1122994966b.0
+        for <linux-alpha@vger.kernel.org>; Thu, 31 Dec 2026 04:46:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721186; x=1799325986; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798721188; x=1799325988; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kzIJc9iLx3gCtsR7JbyjQlw2kfRgHNA2raQBUSB+EPQ=;
-        b=qPXme9+deBZ7WSPGAvRcCHZjBFaxxQ//I5UEeQP8T3NTAPK8D87bSoOnXRlibOkQzb
-         L9NvLR3wQMQtthdgMlls+At0fEnsniD2VBPvykvjjc/1uQxXicypnpV+dOsSwxKgPvg4
-         WA33NRzxNzJeEoxaWb0clz1ZV1NZgjcBiSHMQKsfDO0mXFDoK7P/mqKk79Z8Qhs9QeA0
-         OJIP8eXmJVytli9eGMuB1RWAC4yROrP6lo5M//rLv9Yv1EV+GV+luwwcDfe+xp6FtrfY
-         kLyKze5CVlUIUwjegGR/MjENK3KmjoCqQ+5owsyV+vayJSAuE3A85gfaGr7p3PF6Vpjp
-         CynA==
+        bh=31PLra2GzzsAvb8Z6YukJWKKI42J4gFOsNCL4v1z7Dg=;
+        b=iMhT9FGAGBXVTLVauTbBMdLWaclvk7nmnsXUW9nAUJRKCsncUHWQ0hPAtYiBYQ77fN
+         uuJ68a+czZKJoCO/bvEJbyE9EKPdePtOPQu7k40ELzbJ8s49mRjUlzGNv54e84SZeQdR
+         OI4Uu0FG3CN6ZsCFrdlpvlFY6pibQxBY6iBP+PPrqgipto+zsPW4GsIHHTgqvrAhFLT6
+         L2cXd6duNPetEsbDekCNVNLbh1x8CNup3OtqYOd284q1pZowrclJ9ZtaJNO9zxEq51Iu
+         YoVbF/qGEBkedtfM3h0+swCrvz27YZDLD1hqpSN9CyGjq0JLkgM6xSY3jL8xjXZxoLay
+         R+dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721186; x=1799325986;
+        d=1e100.net; s=20260707; t=1798721188; x=1799325988;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kzIJc9iLx3gCtsR7JbyjQlw2kfRgHNA2raQBUSB+EPQ=;
-        b=r6HlMwbnSrFw69nw4D98OV5LprGxSoM0raDMsV0vBSq1c4zwiCeDuNMVol0qw9sIff
-         zPpRX5+FkQ9MABUqUxB+QKybNujeRg8vQ/VbO6ASYmGQt18kpvyj0BW+9tHbZVRgviJf
-         MWVz9dlgGpi0hHBcoyTVmjJbpF2TPwe7BnGClFzhvjVqyp1krmzmyIbT6lpvrEiQXhXZ
-         4oTBcyIIsOA0hzd5/HMgWT6rq3LmkYHu+lfmS/vNnkgedSEBjfWeafHQnHNV10Pr1zlS
-         sbHsCSi5jBuBKSVz47U26P/KySFRqaO5HiNUPM5Oxo+AQvbC/eN6BDL2HUHmsKXsAI3a
-         E65g==
-X-Forwarded-Encrypted: i=1; AL+hErFu1qlKyjw5R3Z9IdRh8PUCklsBkbZLB9rIwYbMuPDTCOaw+sovw3k/RB+PsbKMQYrU36Hgc6TgGB4phg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFu3fl7NPkyFzjMUgHfRjVsspH/gd+kLTb67ZNazuT6W/6LFb+O
-	vC2wZhVj6JyvBL9TtbdwWRT7fua1fA+3fBxx4JHcSSNlXOXP3+sMw2o6QT25//tY
-X-Gm-Gg: AZFdTZeauAcKuJyabquE7qDRNH4BrsZer8JN5YODf/GROIRpY6jrD5LGKi2ke+TRdDz
-	BgPJ7shxxyVUrtW2CdJHl2+Mxo+58ff1fSFfiToa+cDAJzp8E8r+1w1a8GqFpoTjPrAPLA5fd4l
-	snJeuy+8/y9qsZK9Xh7d4eZLL8HZko+CqqHfaFr08vQLGWBgeNgt1bC+awyUzvBg9LauC9EUwdH
-	JUasCjmECAtCk3YT+imivg0UrEa+qTYBN1GT84CEu/wW5RPy8jlFn0CzIc964i5/O+/hxuWB03p
-	NBv8Tjoxw1rqZo88dHaQW9ZnIdQNb2WjOcR3ztWdIKP/QRo0B6w87GgnLy4kNX6+XTVR1PGHchr
-	cLTe5P56C/7+x43xy0LKTY5uFdoC84/cXbolrEGpzkCiEmRlUb4pmhlgaRWQohaqgFHJ/UypYI9
-	NKq4dM5xz91dRsuCsXPxcyG9JokN+pglwSMIbAsDtByCbcU58qvEvp4XNCHp3y/xZM0z9nwHPiZ
-	VNh+VitdMgWThpdcqm45eh6HSMXbeUvQ1YGuVRZdIcQbA9BzgPTfyMe/7BUkeEHAQOWpySq5AGw
-	oI5IyCu4zkXVLtL/RUeZEYJ8+FJ9b8MH2P/XUKgxaFZInZUdEyLlghp+e8VOCKV6IK2lH5wIVHY
-	sTw8Q8Mk2/VXhEI3JnMeMz0BV1SPa7V40VUfPwg==
-X-Received: by 2002:a17:906:4788:b0:c50:521f:13de with SMTP id a640c23a62f3a-c59ea82a2a3mr1958861066b.35.1798721186488;
-        Thu, 31 Dec 2026 04:46:26 -0800 (PST)
+        bh=31PLra2GzzsAvb8Z6YukJWKKI42J4gFOsNCL4v1z7Dg=;
+        b=dxgSbXKLHO8QSJh39C2aVX5quzwvyCPfOOdKa5N2Ew/IPAUnCsapKKY00r87WnEEmI
+         B5Qf1woopqGk8Vdgq5ANv+lsNli39sTCwGZ2VrbIQYCS6R7lL7Qxa0POrdIQUFDEiFQ5
+         9fJehbekx/AgqytX4WcOhDvzLL6oE9npy7m5yRSji+GxFYFASwkzUSmr5Z+dOkrLr3Z9
+         t5YHsPjFN4Uw7PPvwsOazLsgsbKWVc4YFLVN6RbWJEdcwE1YLeXi4CbAonDbP0i8MHUP
+         gPEywk6u3AxFiayqrwgJkHfR9B+AwiNmloNXgBJli89F8NDN3LwEh7CHvPZJujaOy6vd
+         /aIA==
+X-Forwarded-Encrypted: i=1; AL+hErHYo7P7DSnFOtv/Ozq1F6U18sEG4SYjHKQR2wgYZCOOKlrKk7zQ02C/9vDGP/6K0Fsp/DqV68Tb4JWqMg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4GiImH4YmuHUGghIn2cY6HGp6ZT56loOkHNZ0yNkSNprzBCKk
+	PyJabCaD2Z0cc/zRDGNnZ1GZaImGL85c3tzxZm7O3CHNNTTETUj7ikwq
+X-Gm-Gg: AZFdTZdSxHdjbAqdmyp+5jRx7LGEPEKUikpyljr3DIYH7LWJabiwkaoErJeTh9kRHhG
+	TlrXCQL4Cjcqj8H5k+E+Mp6zmUQ3+VyI6m2cVklTgAtpdXSVSDYlcovdeZUpShL4pnKFaIqglKo
+	mgG8GRVA3oe/qzBjq1zfDrrJ+Ha3gwfBis1TE4vTVl32KjVGDvgHTO+TNF6thz0SldZ8KjABJ/B
+	nAHlU6aIGZ2vVxKg6hiQu3oKhQV0CjfxHK0tgShKKRj9O+wFUCuZBwe3N0uKsYcGSlMV3xg/mZU
+	bm5ZRACNWKE3O3dveLH0FQePagWOqzjqd1Pk188WZVbYD/ONZMOpof6VQ7At20Nl/lt0RyZlHfB
+	QzcvWi7inWP6NExgxgk1vVAehnhNJEgaddftZfD2KV2iRE8N6USXxtqELY5kzDKvXw8MiYBt0nQ
+	IqS1wvWinGQc2jMvbks2zwBBWUMzcPoDl8ypNvWh74ymnACc4n5+/+NtRojgvjfc+FTd0molwuY
+	EM04kSawdxA+Ut3yl2TCB5aCyHzgcYOhNyQTmMW9JTyvzndSE5er2IIjWfkW6YlXvSOKPDNjm7E
+	W+vPKhTxzFLUmLCTteHHbWjpx6+3w0uOzEXOBR9f3DjM1MgOs7i42g0XkBI3kJDqO5dZnthTbIZ
+	LuHeg9pLob2Oj/3gHc16TK1jHxhfk73q5diR4uw==
+X-Received: by 2002:a17:906:730e:b0:c56:cc8e:ea46 with SMTP id a640c23a62f3a-c59ea5fc95dmr1893026966b.1.1798721187749;
+        Thu, 31 Dec 2026 04:46:27 -0800 (PST)
 Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.25
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:46:25 -0800 (PST)
+        Thu, 31 Dec 2026 04:46:27 -0800 (PST)
 From: Magnus Lindholm <linmag7@gmail.com>
 To: richard.henderson@linaro.org,
 	mattst88@gmail.com,
@@ -87,9 +87,9 @@ To: richard.henderson@linaro.org,
 	linux-hardening@vger.kernel.org
 Cc: linmag7@gmail.com,
 	kees@kernel.org
-Subject: [PATCH 4/8] alpha: issue write hints earlier in the EV6 fill loops
-Date: Thu, 31 Dec 2026 13:45:26 +0100
-Message-ID: <20261231124614.1639465-5-linmag7@gmail.com>
+Subject: [PATCH 5/8] alpha: avoid hinting an already cleared line in __clear_user()
+Date: Thu, 31 Dec 2026 13:45:27 +0100
+Message-ID: <20261231124614.1639465-6-linmag7@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261231124614.1639465-1-linmag7@gmail.com>
 References: <20261231124614.1639465-1-linmag7@gmail.com>
@@ -104,123 +104,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The EV6 fill loops prepare the next wh64 address two cache lines
-beyond the current store. The hint issues one iteration later, so
-it leads the stores by one line. Increase that lead to three lines
-for memset, __memset16 and __constant_c_memset, the same lead that
-ev6-clear_page.S uses.
+The EV6 clear loop computes the address for the next iteration's
+wh64. With fewer than three full lines left, it selects the
+current line as the fallback. By the time the hint issues, the
+loop has already zeroed that line and moved on to the next one.
 
-wh64 leaves its whole 64-byte block UNPREDICTABLE (Alpha Architecture
-Reference Manual, 4.11.11), so only hint a line that the loop will
-overwrite completely. Use lda to compute the address four lines from
-the current pointer. Require 40 quadwords, including the eight in the
-target line, before selecting it. Otherwise keep hinting the next
-iteration's own line. Keep the initial hint and the existing loop
-layout. Only two instructions per entry point change.
+WH64 can leave the contents of the entire 64-byte block
+UNPREDICTABLE (Alpha Architecture Reference Manual, section
+4.11.11). The loop must overwrite the line after issuing the hint.
 
-To check the limit, the fill tests were also run under QEMU with each
-wh64 replaced by stores that trash the hinted line. They pass, and
-fail if the limit is lowered to 39 quadwords.
+Use the next line as the fallback, as the EV6 memset loops do.
+The loop repeats only when at least two full lines remain, so the
+next line is always in range when the hint issues. Compute its
+address in a spare nop slot and keep the store order and exception
+handling unchanged.
 
-On an AlphaServer ES40 (EV67), the kernel routines in a userspace
-harness took about 34% less time for aligned 4 KiB streaming fills
-on each of two CPUs. Across four fill patterns and five offsets,
-median time fell 23% at 1 KiB and 35% at 8 KiB. Hot buffer medians
-were essentially unchanged.
+A user-space test on an ES40 and under QEMU replaced wh64 with
+stores that clobber the hinted line. Of 6,184 quadword-aligned
+clears, 4,872 failed before the change and none failed afterwards.
+With real wh64 instructions, both versions passed those cases.
 
-There is a trade-off for medium streaming fills. Median time rose
-2% at 384 bytes and 7% at 448 bytes. Choosing the distance by size
-avoided that slowdown but cost about 3% on hot 128-640 byte fills.
+Claude found the problem and proposed the fix. OpenAI Codex
+assisted with the patch and testing.
 
-OpenAI Codex assisted with the patch, testing and analysis.
-
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
 ---
- arch/alpha/lib/ev6-memset.S | 32 ++++++++++++++------------------
- 1 file changed, 14 insertions(+), 18 deletions(-)
+ arch/alpha/lib/ev6-clear_user.S | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/arch/alpha/lib/ev6-memset.S b/arch/alpha/lib/ev6-memset.S
-index 89d7809da4cc..2e784a4673c8 100644
---- a/arch/alpha/lib/ev6-memset.S
-+++ b/arch/alpha/lib/ev6-memset.S
-@@ -28,6 +28,14 @@
-  * is worth it.
+diff --git a/arch/alpha/lib/ev6-clear_user.S b/arch/alpha/lib/ev6-clear_user.S
+index af776cc45f91..35f8f8b58055 100644
+--- a/arch/alpha/lib/ev6-clear_user.S
++++ b/arch/alpha/lib/ev6-clear_user.S
+@@ -124,10 +124,10 @@ $bigalign:
+  * staggered fashion, we can still do this loop in 5 fetches
+  * The worse case will be doing two extra quads in some future execution,
+  * in the event of an interrupted clear.
+- * Assumes the wh64 needs to be for 2 trips through the loop in the future
+- * The wh64 is issued on for the starting destination address for trip +2
+- * through the loop, and if there are less than two trips left, the target
+- * address will be for the current trip.
++ *
++ * The next iteration issues the hint computed here.  Hint two lines
++ * ahead if both remain to be cleared, otherwise hint the next line.
++ * Never hint a line we have already cleared.
   */
- #include <linux/export.h>
-+
-+/*
-+ * Computed one iteration early, so the hint leads the stores by 192 bytes.
-+ * wh64 may trash the line, so all of it must be inside the fill.
-+ */
-+#define WH64_OFFSET	256
-+#define WH64_QUADS	((WH64_OFFSET + 64) / 8)
-+
- 	.set noat
- 	.set noreorder
- .text
-@@ -151,19 +159,15 @@ $bigalign_b:
- 	 * Scratch registers available: $7, $2, $4, $1
- 	 * we know that we'll be taking a minimum of one trip through
-  	 * CWG Section 3.7.6: do not expect a sustained store rate of > 1/cycle
--	 * Assumes the wh64 needs to be for 2 trips through the loop in the future
--	 * The wh64 is issued on for the starting destination address for trip +2
--	 * through the loop, and if there are less than two trips left, the target
--	 * address will be for the current trip.
- 	 */
- 
- $do_wh64_b:
- 	wh64	($4)		# L1 : memory subsystem write hint
--	subq	$3, 24, $2	# E : For determining future wh64 addresses
-+	subq	$3, WH64_QUADS, $2 # E : Entire target line in range?
- 	stq	$17, 0($5)	# L :
  	nop			# E :
- 
--	addq	$5, 128, $4	# E : speculative target of next wh64
-+	lda	$4, WH64_OFFSET($5) # E : Target of next wh64
- 	stq	$17, 8($5)	# L :
- 	stq	$17, 16($5)	# L :
- 	addq	$5, 64, $7	# E : Fallback address for wh64 (== next trip addr)
-@@ -329,19 +333,15 @@ $bigalign:
- 	 * Scratch registers available: $7, $2, $4, $1
- 	 * we know that we'll be taking a minimum of one trip through
-  	 * CWG Section 3.7.6: do not expect a sustained store rate of > 1/cycle
--	 * Assumes the wh64 needs to be for 2 trips through the loop in the future
--	 * The wh64 is issued on for the starting destination address for trip +2
--	 * through the loop, and if there are less than two trips left, the target
--	 * address will be for the current trip.
- 	 */
- 
- $do_wh64:
- 	wh64	($4)		# L1 : memory subsystem write hint
--	subq	$3, 24, $2	# E : For determining future wh64 addresses
-+	subq	$3, WH64_QUADS, $2 # E : Entire target line in range?
- 	stq	$17, 0($5)	# L :
  	nop			# E :
+@@ -146,7 +146,7 @@ $do_wh64:
+ 	EX( stq_u $31, 16($16) )	# L :
+ 	subq	$0, 16, $0	# E : U L L U
  
--	addq	$5, 128, $4	# E : speculative target of next wh64
-+	lda	$4, WH64_OFFSET($5) # E : Target of next wh64
- 	stq	$17, 8($5)	# L :
- 	stq	$17, 16($5)	# L :
- 	addq	$5, 64, $7	# E : Fallback address for wh64 (== next trip addr)
-@@ -517,19 +517,15 @@ $bigalign_w:
- 	 * Scratch registers available: $7, $2, $4, $1
- 	 * we know that we'll be taking a minimum of one trip through
-  	 * CWG Section 3.7.6: do not expect a sustained store rate of > 1/cycle
--	 * Assumes the wh64 needs to be for 2 trips through the loop in the future
--	 * The wh64 is issued on for the starting destination address for trip +2
--	 * through the loop, and if there are less than two trips left, the target
--	 * address will be for the current trip.
- 	 */
+-	nop			# E :
++	addq	$16, 64, $6	# E : Fallback address for next wh64
+ 	EX( stq_u $31, 24($16) )	# L :
+ 	EX( stq_u $31, 32($16) )	# L :
+ 	subq	$0, 168, $5	# E : U L L U : two trips through the loop left?
+@@ -155,7 +155,7 @@ $do_wh64:
+ 	subq	$0, 16, $0	# E :
+ 	EX( stq_u $31, 40($16) )	# L :
+ 	EX( stq_u $31, 48($16) )	# L :
+-	cmovlt	$5, $16, $3	# E : U L L U : Latency 2, extra mapping cycle
++	cmovlt	$5, $6, $3	# E : U L L U : Latency 2, extra mapping cycle
  
- $do_wh64_w:
- 	wh64	($4)		# L1 : memory subsystem write hint
--	subq	$3, 24, $2	# E : For determining future wh64 addresses
-+	subq	$3, WH64_QUADS, $2 # E : Entire target line in range?
- 	stq	$17, 0($5)	# L :
- 	nop			# E :
- 
--	addq	$5, 128, $4	# E : speculative target of next wh64
-+	lda	$4, WH64_OFFSET($5) # E : Target of next wh64
- 	stq	$17, 8($5)	# L :
- 	stq	$17, 16($5)	# L :
- 	addq	$5, 64, $7	# E : Fallback address for wh64 (== next trip addr)
+ 	subq	$1, 8, $1	# E :
+ 	subq	$0, 16, $0	# E :
