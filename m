@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721192;
-	b=5rhrxqKfVk/V0HxKW/DFvY/UNW5rZmTpoKRRSaNEX7KqkvgmjtwC0JAF9HSDksXDJO4l
-	 g2m1tMiDIOYhLXiFa0zyMOoXapxvkmX8ayqtYl/R0n6s+9aql8z+HM3yMru26j33la7dj
-	 OUrxtKjI8x2J2GoTMCSyECS0b14cqD1O9PPRu8Bs4/LAeZSgiUS81gCd40Po5hqmxkuOu
-	 BzEU/8QphYuvO/ggmJhwjkwYwfYSMMZ/Osfc9z0V3VxVGiZvhzl6VoZYw4twRlY1czlZ5
-	 txlZJD5nQ/xpWIE+jSExVR+ziTIJGEfKHaCYxGYW16ngRijpICRW9DJB5Bnw4YKRS5Q==
+	t=1798721193;
+	b=J5OFR29QTfuf3iUsm6fogq3FSN1OWcfYDuRmFPZ+XiiaQpktUXYAUYuUDT29AUjZz6xO
+	 RiPfDjgm5H8TsExDGH2K6OjhQw4UsGCZpvMl3xMmsTq/2gYD7BJbVJrJNWJ9g9gq1pi7h
+	 LT8qGC38T10hvyD82QdW4+3zQVSpuMNdpEs3p/lD8aPVzcmge56N78oDdwQbMb6aQQnpW
+	 bPOdfeFfAsdzpZ/oUJ78Z1DoPchbtr3U3iT61IxTztI2J2WbND9UlEZ5WCAwtGyRPjp/s
+	 MojtH2QNoNhRg7dozMS/C1TSfj4VqXf1LmSo/0uSmTm6vIsRiftRqoHnkvgIAJC9X9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721193;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4onybvXs4hJFcTXGoGKR7SdbazLcQwQ/M4gg3cmETLM=;
-	b=X9HVH27JTiWMjfO+oPWPyxTUAQs2U3jwX3u7UaG4WVl3KzZhY3UEmoAnQYiM3eYFAIrD
-	 H/4Es6PuoCA4XKXRzf58L1Nj8JiNDYrcHh2RXgsqSeY43tHzgGib9WIi+drNubBtvZ03b
-	 yqT4ppvPxg6IOmSwGheasg2HVqg1+iXXpAEmwLVpjupCaRCcEshNBFnMyt07qWDoWzHmu
-	 /bNSLIYUDL8G04a1s3edUDZdcx+vHYiXvuCY7x0YdkPTBxWo4C9Jk3deGAFvPBRVvooIB
-	 DTolXsIwsE9PNxtymkGWHTnfqewUBFLYbN0gUwFA2FdnOyJPJ8GfVYZI+9ZotvSph1A==
+	bh=bV6qrPlA/Lm2HMM8bN868WXzNfFX06bIGnVZV43YVAQ=;
+	b=EmEgNq+vPe7aatV9Qk87iUr4pgJ+Z6xEFROR+qs3mwpsMF/behZ37x5wQQao0ZSauwiX
+	 zu6bHq/1+f3YcE5Vgf2qToQaONCoVP7AiYHJHI2CJ9JLXBPpLQz4Uj9eZ3895DBX3qEYn
+	 wnsNt06MrkHTWfAa9IKKeS2/K7il2nmB6EOOs98wyclj34Vhun1rPN9zGLL9bAqAE8KJY
+	 7qa1k1pQhnIQvTLaIPBzqLnM2hnl2VE3CVan0gSkw7XWzfLnNQl7+1GC0XTvqepjZR+eL
+	 BpZi2ahtAWwmOTZI39c0wloGiQL9Z8Ik/f6gtxTx2D+3+YfCnIwyOvU4Ks3emELLlgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j1D8gUWB;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8evtTS+;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4EB9606A6B5
-	for <linux-alpha@vger.kernel.org>; Thu, 31 Dec 2026 12:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4EB9606A6B5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DA460A260F
+	for <linux-alpha@vger.kernel.org>; Thu, 31 Dec 2026 12:46:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6DA460A260F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j1D8gUWB
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5a9c790146so98924066b.2
-        for <linux-alpha@vger.kernel.org>; Thu, 31 Dec 2026 04:46:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8evtTS+
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c559930c761so1028558566b.2
+        for <linux-alpha@vger.kernel.org>; Thu, 31 Dec 2026 04:46:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721190; x=1799325990; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798721191; x=1799325991; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4onybvXs4hJFcTXGoGKR7SdbazLcQwQ/M4gg3cmETLM=;
-        b=j1D8gUWB1lmwG4RAfIPf7Bz5xFjhob1cUt8mpTiK1MA6w5PN7vvkm0dBcfikaTVICk
-         AxtVRQMsm4pknNfWdAdWxZJA9XKP3Xhn788xSPFCKxKKe3NcEVCGmagsZZnJtHYG3Vkk
-         AjCB1JJgrQTDyD893ARRAr7DozGyrJ2VeDTZqeAyveOd5n+OPa4x1Vs+KYyhT2jDsiGK
-         odOCLdC+boWtMFIwDP1i9ISLqcndasH20zTOW/AfmA60XG+8EZgrm3sLXdNC/YOY6g6g
-         0QQzxKdyQ7xQDXSzr/EypWBXfETZtamen8niODbMIeUvK5Ij9OoSFRjxgzMIDkl1Fl55
-         nrjQ==
+        bh=bV6qrPlA/Lm2HMM8bN868WXzNfFX06bIGnVZV43YVAQ=;
+        b=E8evtTS+EYVl1EdcnCEcu3VDwctzzvPLX9GxEKX95YnjwahusAMX23wrNPvi31cAL3
+         Y8iAmfor+ixfWMJ+R/RH+maVv6lVNhEvCCvrtx+PJHQoq3TgeEsGksLCXUrLbwwHaC4U
+         jK94hFqnb8URTHPPNFdQv0o6TCjO4UVGpsKQinar37UtULZl2absY3sKHFbk2sRk43N+
+         dHj8eMkv+CZ7k3+kGnEwal3fFCEbcaDmYgot5dP3n7qTZFxluChCSBBFsXbQIY0x5nQM
+         pw5jac5fLnSKSeRxNu+spzSPtnelyfP+vWmigK8VUAihAzE+o+4MTPZ/GvfE3RD8xbLS
+         Q4aQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721190; x=1799325990;
+        d=1e100.net; s=20260707; t=1798721191; x=1799325991;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4onybvXs4hJFcTXGoGKR7SdbazLcQwQ/M4gg3cmETLM=;
-        b=YAbI4S0uTaLDcG0dJtwJ6L78QM5DwGFcyq69RssZPouP0zZx+2Im8kyfECSOoKv7+8
-         tN79genyRnyBZ5HCPK68WMi17sVCPii85kOSeh5zWhp/V46D73t1awqVaoyrnFXnlCki
-         CwZjKuB19gdbWcCgquxhZvtlxjuRnfk2QsxGYpOtQi3BOh2zSG09kWCUaasLWxCpYnKI
-         PgvPP/6JhzAHgZaAjWNzDFg52bFWUoitYVxHuHOIBJvVopIR2qYxaiN34GbQ5ngioHKy
-         0CVMRHAV+nvHGLUIzEZ98Dh19rhd2pGAS5VmfG848oYwe37WEcqmJEps/GMwT6aFGbu0
-         uFlw==
-X-Forwarded-Encrypted: i=1; AL+hErFp9xolns0pgRHKilIxJLPs6Afj5L7WjdFNaiggZMizR9yzKS5tVuXgRpmgKhTQNGpZmqJSJ35FevOw8g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAOVwKyyDiQCuk+zhqgZW/tlC+jiC/KdBit7oYbjjtu5E8O3S4
-	MzmXGbsHrG/V3m7aIueg8Hqzz3b09i5h4TmGa73PtaDEJaF2NPzsXWcK
-X-Gm-Gg: AZFdTZcmt2ynAv7axuvdu15O9CMvj3FN4X/jPcGbFphcr2oGXwwTG50X59EyJWkT9uV
-	g8Oh26XJrNmwMCGJG09o23zLfkuOh9LgmUTMeJsc6/LQf2PJY2leXgbVV0fKCDp2pTR43TAD1Bx
-	o4TRLXBQhNKpxzXzPStLMOfdfnC2q5dGaZnFhlmFO3UDfQqCh8NQiiBH8nnd6cLSCXlZkrbhUok
-	g3Vb+IuPYJlsO+GxfvxeF0kh6AscUPZBoaaGHR0Agg3r+t/VN5pP7y7U4kBN1SPF5e3R//Wg83u
-	nCpA2IobnNbslZlNoYXAMaKYjJ2v2stKzkhTuN4i+6bwwISV9sI1dz4ro07nd+18CifKVw9RFtP
-	2IwLgYiqI+DEpDTVY3IM/MzqWGK52sUoHviAzqArvIpn689IFtkQrGjQafkbXEc9IaB6HOGZg0X
-	iNmAm70Hd9wcluvMetkpAU9uokcJg9dKvYKNBjhGJCgBIcjSRIOaU3TlW6b0g4YYYNaolk6jgQD
-	1lS/cMND92fQ/6pcpJ4JCCiBOPbJHZZgLOyBpPDWQBQeijgkRNPyyT1DbO8bCZWOiHJgT1ADBTd
-	yCewyMR6Lyidfz7l30B3zRcLWOxSlqeZB1ybGMwrSIeti5bxmPAZuq6JwkDfWk60mSzLt0slX76
-	wxhdKv6i6QJpAreRF
-X-Received: by 2002:a17:906:a49d:b0:c27:420b:7c79 with SMTP id a640c23a62f3a-c59ea957a55mr1676531266b.48.1798721189980;
-        Thu, 31 Dec 2026 04:46:29 -0800 (PST)
+        bh=bV6qrPlA/Lm2HMM8bN868WXzNfFX06bIGnVZV43YVAQ=;
+        b=YI/jVVIkNvzs6QBHUr0eIe54/L6VbjrRif6LzQ43vm6wZB9YI39k6uuKukH2EKCah+
+         kKVObe0ziz/7LE6ZccvAFRed+J5BdRX5tGdIFfnTO0NB2wjy41TdUl94CnkXsCm5DRzx
+         8EhZiFx3DM77hwpC+mHAFwakQqasQ4XN+USJHuOMNMtn17q/INEG+bPiFIg5Dr9Z2oIF
+         Dm8Btnj9zsoHVOjrDL3yaiR5wDArz6tnkVzmgqUP2VKhONhm3QSufcNaNgpJ74L3fZUm
+         mzoTEjJg4NNcDS1SlEhU2CBr7Yt8aZmJw2KfkgzcQp4z7fjYkaRYq5b62aiFpyHqx5FI
+         egMQ==
+X-Forwarded-Encrypted: i=1; AL+hErEDOiZ8CSyx2h6VIcnGM2LzULrlJHT5xV6jpcjz/oV+p+4TtJ71w64J+HEh9f9BKxsWr1bjqcotakj4LQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzWmkQuk3MqGYEv8ZnADXiMyLjMN7dAXQNoKW6clBKTmlxNNCs
+	lNzdU4a0cNt/++mnSeR0kosouBKNbUZNyZhVsojTUCWA8NQIy9RYEwqu
+X-Gm-Gg: AZFdTZdKy54POpCB3+kpJiBFWZYr/VaA0CM3exkMoaGevs6OmiygtVDymJYAUz5mMo1
+	AWPxdXLKvZM+t14BQMCtvfBWNZRGz0xKdnRgwYeDJMg4WSQLfrQhKJ2jtnKxL6amlSjNRT5aPQV
+	F4eV79S0bW/9Pvh5nKgk6DS/0rkWiYzmTok2XmuCQJHAffR7AYpo6CYmkfV8GVvostENCO7DT6o
+	sBh34nkCIeya5pw9++xop3/ImX0oHut9KnOSUTdOsO1ZM/R6avg0X6uwvWEoDMXplTM7CThN8Ru
+	thddkvVsAcemkUwyH0dd6GVM7Q6nSQIVP+/i1OuV32I4LqzOuenJRgLpncKQWcoKheCy9za+wmJ
+	c+QIfLHz3RsImI+MxcLKhTPDNyOmXcsJCz2MCceavP07gOOHGVx8RJlkuudHXrsIRZskE/wHmDt
+	HrjYar8B8r5dccBWqsxcr06iXwUxrXJleCiUlLElWqqGkSnSnM68k9NOHw+ELh19vvGjJmgiYlX
+	ZWD58PEe0RFmv+jxwuyBcvwnN2sV6s/KTRBKV8j6fahK1wE/yhKk/CPxnVQoLlwI52CHzY16+ly
+	hdcpLWO2wOHZzyzl9NGammMfVtx/yKIgm3qm5W6TCaM8FdQzk4sNTnHY7OmKg7a0aeoKS96ffzf
+	Y46T+Co5MU9oNfh/E
+X-Received: by 2002:a17:906:7307:b0:c56:cc8e:ea5a with SMTP id a640c23a62f3a-c59ea5fc8c6mr1677619366b.3.1798721190969;
+        Thu, 31 Dec 2026 04:46:30 -0800 (PST)
 Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.28
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:46:29 -0800 (PST)
+        Thu, 31 Dec 2026 04:46:30 -0800 (PST)
 From: Magnus Lindholm <linmag7@gmail.com>
 To: richard.henderson@linaro.org,
 	mattst88@gmail.com,
@@ -86,11 +86,10 @@ To: richard.henderson@linaro.org,
 	linux-alpha@vger.kernel.org,
 	linux-hardening@vger.kernel.org
 Cc: linmag7@gmail.com,
-	kees@kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 7/8] alpha: clear the trailing bytes in __clear_user()
-Date: Thu, 31 Dec 2026 13:45:29 +0100
-Message-ID: <20261231124614.1639465-8-linmag7@gmail.com>
+	kees@kernel.org
+Subject: [PATCH 8/8] kunit/usercopy: check that clear_user() clears the exact range
+Date: Thu, 31 Dec 2026 13:45:30 +0100
+Message-ID: <20261231124614.1639465-9-linmag7@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261231124614.1639465-1-linmag7@gmail.com>
 References: <20261231124614.1639465-1-linmag7@gmail.com>
@@ -105,44 +104,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The non-EV6 version of __clear_user() clears $0 before using it
-as the byte count for mskqh. With a count of zero, mskqh leaves
-the loaded quadword unchanged. Even a one-byte read from /dev/zero
-into an aligned buffer can report success without clearing the byte.
-inotify terminates names with clear_user(), so a reader whose buffer
-is only 4-byte aligned can get a name without its NUL. GENERIC
-kernels use this version on every CPU.
+clear_user() must zero every byte it is asked to and leave the bytes
+around them alone. No KUnit test checks this for unaligned ranges.
+Both Alpha versions got the trailing bytes wrong, each in its own way.
 
-Move the clr past the final store. This gives mskqh the remaining
-byte count and preserves it for the exception handler if the store
-faults. The separate EV6 implementation is unaffected.
+Try every offset within 64 bytes with lengths from 0 to 320, and check
+the cleared range and the bytes on both sides.
 
-An AlphaServer 4000 (EV56) reproduced the failure with /dev/zero.
-A user-space test of the assembly found 63,448 mismatches in 72,768
-calls before the change and none afterwards.
+Without the __clear_user() fixes, the test fails on Alpha at offset 1,
+length 8 with the EV6 version and at offset 0, length 1 with the other
+one. With them it passes under QEMU on DP264 EV67, DP264 EV6 and
+GENERIC. It also passes on UML, i386 and x86_64.
 
-OpenAI Codex found the problem and assisted with testing.
+Claude wrote the test and ran it.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
 Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
 ---
- arch/alpha/lib/clear_user.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/tests/usercopy_kunit.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/arch/alpha/lib/clear_user.S b/arch/alpha/lib/clear_user.S
-index 848eb60a0010..c0edd86de244 100644
---- a/arch/alpha/lib/clear_user.S
-+++ b/arch/alpha/lib/clear_user.S
-@@ -60,10 +60,10 @@ $tail:
- 	ret	$31, ($26), 1	# .. e1 :
+diff --git a/lib/tests/usercopy_kunit.c b/lib/tests/usercopy_kunit.c
+index 80f8abe10968..4615417fbcf4 100644
+--- a/lib/tests/usercopy_kunit.c
++++ b/lib/tests/usercopy_kunit.c
+@@ -171,6 +171,40 @@ static void usercopy_test_copy_struct_from_user(struct kunit *test)
+ 		    "copy_struct_from_user(usize > ksize) gives unexpected copy");
+ }
  
- 1:	EX( ldq_u $5, 0($16) )	# e0    :
--	clr	$0		# .. e1 :
- 	nop			# e1    :
- 	mskqh	$5, $0, $5	# e0    :
- 	EX( stq_u $5, 0($16) )	# e0    :
-+	clr	$0		# .. e1 :
- 	ret	$31, ($26), 1	# .. e1 :
++/* Test that clear_user() zeroes the requested bytes and nothing else. */
++static void usercopy_test_clear_user(struct kunit *test)
++{
++	struct usercopy_test_priv *priv = test->priv;
++	char __user *umem = priv->umem;
++	char *kmem = priv->kmem;
++	const size_t size = 512;
++	size_t start, len;
++
++	KUNIT_ASSERT_GE_MSG(test, priv->size, size, "buffer too small");
++
++	/* Cover every offset in a cache line and every number of tail bytes. */
++	for (start = 0; start < 64; start++) {
++		for (len = 0; len <= 320; len++) {
++			memset(kmem, 0x5a, size);
++			KUNIT_ASSERT_EQ_MSG(test, copy_to_user(umem, kmem, size), 0,
++					    "legitimate copy_to_user failed");
++			KUNIT_ASSERT_EQ_MSG(test, clear_user(umem + start, len), 0,
++					    "clear_user(start=%zu, len=%zu) failed",
++					    start, len);
++			KUNIT_ASSERT_EQ_MSG(test, copy_from_user(kmem, umem, size), 0,
++					    "legitimate copy_from_user failed");
++
++			KUNIT_ASSERT_TRUE_MSG(test, is_zeroed(kmem + start, len),
++					      "clear_user(start=%zu, len=%zu) left data",
++					      start, len);
++			memset(kmem + start, 0x5a, len);
++			KUNIT_ASSERT_NULL_MSG(test, memchr_inv(kmem, 0x5a, size),
++					      "clear_user(start=%zu, len=%zu) cleared too much",
++					      start, len);
++		}
++	}
++}
++
+ /*
+  * Legitimate usage: none of these copies should fail.
+  */
+@@ -321,6 +355,7 @@ static struct kunit_case usercopy_test_cases[] = {
+ 	KUNIT_CASE(usercopy_test_invalid),
+ 	KUNIT_CASE(usercopy_test_check_nonzero_user),
+ 	KUNIT_CASE(usercopy_test_copy_struct_from_user),
++	KUNIT_CASE(usercopy_test_clear_user),
+ 	{}
+ };
  
- __clear_user:
